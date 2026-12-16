@@ -42,7 +42,7 @@
 			/>
 		{/if}
 		<div aria-hidden="true" class='song-title' style={`
-			font-size: ${$viewport.isSmallish ? '16px' : '24px'}; 
+			font-size: ${$viewport.isSmallish ? '16px' : '36px'}; 
 			text-shadow: ${textShadow(2, 1)}; 
 			${noWrapTitle ? 'white-space: nowrap; ' : ''} 
 			margin-${rightAlign ? 'right' : 'left'}: ${audioFile ? 6 : 0}px;

@@ -584,29 +584,40 @@ const stepsWithoutText = {
 	// Explore mode
 	youDecide: {
 		searchAndFilterState: {
-			...SEARCH_AND_FILTER_BLANK_STATE
+			...SEARCH_AND_FILTER_BLANK_STATE,
+			typesTreatedAsNonLoveSongs: LOVE_SONG_TYPES.filter((t) =>
+				[
+					// LOVE_SONG_TYPE_CONSTANTS.serenade,
+					// LOVE_SONG_TYPE_CONSTANTS.heartache,
+					// LOVE_SONG_TYPE_CONSTANTS.pursuit,
+					// LOVE_SONG_TYPE_CONSTANTS.itsComplicated,
+					// LOVE_SONG_TYPE_CONSTANTS.goodRiddance,
+					// LOVE_SONG_TYPE_CONSTANTS.sexualConfidence,
+					// LOVE_SONG_TYPE_CONSTANTS.loveSongForTheSelf
+				].includes(t)
+			)
 		},
 		visualEncodings: {
 			...VISUAL_ENCODING_BLANK_STATE,
 			showAggregateSnakeChart: true,
 			// a little extra strenth helps keep the chart a bit clearer
 			forceXStrength: 8,
-			forceYStrength: 2,
-			songAnnotations: {
-				offsetAnnotations: [
-					{ song: "Lean On Me", year: 1972, offsetToThisYear: 1975 },
-					{
-						song: "You've Got A Friend",
-						year: 1971
-						// rightAlign: true
-					},
-					{
-						song: "That's What Friends Are For",
-						year: 1985,
-						offsetToThisYear: 1990
-					}
-				]
-			}
+			forceYStrength: 2
+			// songAnnotations: {
+			// 	offsetAnnotations: [
+			// 		{ song: "Lean On Me", year: 1972, offsetToThisYear: 1977 },
+			// 		{
+			// 			song: "You've Got A Friend",
+			// 			year: 1971
+			// 			// rightAlign: true
+			// 		},
+			// 		{
+			// 			song: "That's What Friends Are For",
+			// 			year: 1985,
+			// 			offsetToThisYear: 1995
+			// 		}
+			// 	]
+			// }
 		},
 		showLoveSongChange: true,
 		isEndingSandboxStep: true

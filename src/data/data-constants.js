@@ -105,10 +105,14 @@ export const TEXT_SHADOW_COLOR_MAP = {
 		variables.color["text-shadow"]["love-song-for-the-self"]
 };
 const HEX_OPACITY_POSTFIX = "40"; // 25% opacity
+const PLATONIC_LOVE_OPACITY_POSTFIX = "FF"; // 100% opacity
+
 export const UNSELECTED_LOVE_SONG_TYPE_COLOR_MAP = Object.fromEntries(
 	Object.entries(LOVE_SONG_TYPE_COLOR_MAP).map(([key, value]) => [
 		key,
-		`${value}${HEX_OPACITY_POSTFIX}`
+		key === LOVE_SONG_TYPE_CONSTANTS.platonicLove.toString()
+			? `${value}${PLATONIC_LOVE_OPACITY_POSTFIX}`
+			: `${value}${HEX_OPACITY_POSTFIX}`
 	])
 );
 
