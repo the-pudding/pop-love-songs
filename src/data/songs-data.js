@@ -1,4 +1,4 @@
-import rawSongsData from "$data/pop-love-songs-data-through-september-2023.json";
+import rawSongsData from "$data/pop-love-songs-data.json";
 
 // NOTE: update these if you ever expand the data range
 export const MIN_DATE = 1958.59;
@@ -6,7 +6,7 @@ export const MIN_DATE = 1958.59;
 // 	(acc, song) => Math.min(acc, +song[SONG_DATA_COLUMNS_ENUM.date_as_decimal]),
 // 	Infinity
 // );
-export const MAX_DATE = 2023.75;
+export const MAX_DATE = 2026.97; // last chart week in the data: 2026-12-19
 // 	rawSongsData.reduce(
 // 	(acc, song) => Math.max(acc, +song[SONG_DATA_COLUMNS_ENUM.date_as_decimal]),
 // 	-Infinity
