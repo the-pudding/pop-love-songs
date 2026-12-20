@@ -7,8 +7,6 @@
 // The text may contain HTML. Love song types are styled by class name (e.g. <span class=serenade>), see app.css.
 // In a figCaption, SIXTIES_PERCENT and MODERN_PERCENT are replaced with the percentages on the chart (see figCaption.js).
 //
-// TODO when the branch data-through-2026 is merged: in dataMethods, change the link to the Claude prompt from
-// blob/data-through-2026/ to blob/main/. The file is not on main before that.
 export default {
 	title: "Is the Love Song Dying?",
 	description:
@@ -68,7 +66,7 @@ export default {
 			title: "How did you decide which type each of the 5,300 songs is?",
 			paragraphs: [
 				"We can’t read 5,300 songs’ lyrics ourselves, so we taught an AI model our categories. For the first release, in 2024, we labeled a lot of songs by hand and had GPT4o do the rest (<a href=https://github.com/the-pudding/pop-love-songs/blob/main/GPT%20prompt%20used%20to%20label%20love%20song%20types.md target=_blank>here’s that prompt</a>).",
-				"For this December 2026 update, we relabeled every song from scratch with a newer model, Claude Sonnet 5.5. <a href=https://github.com/the-pudding/pop-love-songs/blob/data-through-2026/Claude%20prompt%20used%20to%20label%20love%20song%20types.md target=_blank>You can read the full prompt on GitHub</a>: it has our definition of each category, the boundaries that are easy to get wrong, and dozens of songs we labeled as examples. Because of the relabeling, numbers differ from the first release, even for older songs.",
+				"For this December 2026 update, we relabeled every song from scratch with a newer model, Claude Sonnet 5.5. <a href=https://github.com/the-pudding/pop-love-songs/blob/main/Claude%20prompt%20used%20to%20label%20love%20song%20types.md target=_blank>You can read the full prompt on GitHub</a>: it has our definition of each category, the boundaries that are easy to get wrong, and dozens of songs we labeled as examples. Because of the relabeling, numbers differ from the first release, even for older songs.",
 				"For each song, the model read the full lyrics and answered small factual questions first: Who is singing to whom? Are they together? Who is hurting? Then it explained its reasoning, quoted the lines it relied on, and only then picked a category. When it wasn’t sure, it read the song again, up to three more times. A few dozen of the hardest songs were settled one by one, some by us and some by Claude.",
 				"Along the way we had to settle what our own categories mean. Begging someone to stay? <span class=heartache>Heartache</span>, however determined they sound. A crush who doesn’t know it yet? <span class=pursuit>Pursuit</span>, because something could still happen. Giving a friend advice about <i>their</i> love life? Not a love song, because the singer isn’t part of the relationship. Neither are songs about loving friends and family.",
 				"How accurate is it? On 81 songs with a label from us, the model picked the same category 79% of the time, and agreed on whether it was a love song at all 93% of the time. Most disagreements are songs that straddle two categories."
