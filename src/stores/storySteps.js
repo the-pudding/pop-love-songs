@@ -387,9 +387,8 @@ const stepsWithoutText = {
 			...VISUAL_ENCODING_BLANK_STATE,
 			songAnnotations: {
 				offsetAnnotations: [
-					// TODO: add audio clips for these two (audioFile)
-					{ song: "You've Really Got A Hold On Me", year: 1963 },
-					{ song: "Creep", year: 1994 },
+					{ song: "You've Really Got A Hold On Me", year: 1963, audioFile: "youve-really-got-a-hold-on-me" },
+					{ song: "Creep", year: 1994, audioFile: "creep" },
 					{ song: "In My Feelings", year: 2018, audioFile: "in-my-feelings" }
 				]
 			}
