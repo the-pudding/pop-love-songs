@@ -25,7 +25,10 @@
 		getArrayOfPerformers(song)
 	);
 
-	$: ariaLabel = `"${displaySongName}" by ${performerNames} (released ${Math.floor(rawYear)})${$currentStoryStep.showTotalWeeksInTop10InSongInfo ? `, ${song[SONG_DATA_COLUMNS_ENUM.total_weeks_in_top_10]} weeks in Top 10` : ''}`
+	$: weeksInTop10 = song[SONG_DATA_COLUMNS_ENUM.total_weeks_in_top_10];
+	$: weeksLabel = `${weeksInTop10 === 1 ? 'week' : 'weeks'} in Top 10`;
+
+	$: ariaLabel = `"${displaySongName}" by ${performerNames} (released ${Math.floor(rawYear)})${$currentStoryStep.showTotalWeeksInTop10InSongInfo ? `, ${weeksInTop10} ${weeksLabel}` : ''}`
 </script>
 
 <!-- For more efficient screen reading UX, we hve the audio player (when it exists) provide the aria-label, rather than having to land first on the parent with the aria-label, then descend to the button -->
@@ -70,7 +73,7 @@
 	{/if}
 	{#if $currentStoryStep.showTotalWeeksInTop10InSongInfo}
 		<div aria-hidden="true" class='weeks-in-top-10' style={`text-shadow: ${textShadow(1, 0.5)}; text-align: ${rightAlign ? 'right' : 'left'};`}>
-			<b>{song[SONG_DATA_COLUMNS_ENUM.total_weeks_in_top_10]}</b> weeks in Top 10
+			<b>{weeksInTop10}</b> {weeksLabel}
 		</div>
 	{/if}
 </div>
