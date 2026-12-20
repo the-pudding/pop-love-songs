@@ -76,7 +76,7 @@ export default {
 			title:
 				"Besides what you did by hand and with an LLM, where did you get your data?",
 			paragraphs: [
-				"From <a href=https://github.com/utdata/rwd-billboard-data/blob/main/data-out/hot-100-current.csv target=_blank>this scrape of weekly Billboard Hot 100 rankings</a> we looked at songs from August 1958 to early October 2026. The last 11 weeks, through the chart of December 19, 2026, come from <a href=https://github.com/mhollingshead/billboard-hot-100 target=_blank>a second scrape</a>. There are 5,306 songs. Those still in the Top 10 in December 2026 will keep adding weeks.",
+				"From <a href=https://github.com/utdata/rwd-billboard-data/blob/main/data-out/hot-100-current.csv target=_blank>this scrape of weekly Billboard Hot 100 rankings</a> we looked at songs from August 1958 to the chart of December 19, 2026. Weeks that scrape is missing or gets wrong, and the last 11 weeks, come from <a href=https://github.com/mhollingshead/billboard-hot-100 target=_blank>a second scrape</a>; <a href=https://github.com/davidnmora/hot100 target=_blank>our cleaned weekly table</a> combines the two. There are 5,313 songs. Those still in the Top 10 in December 2026 will keep adding weeks.",
 				"We used GPT to split out individual artists from the credit of each song (and did the newest ones by hand). We merged some names where there was variation in the same artist’s name or spelling (eg Jay-Z and JAY-Z)."
 			]
 		},
