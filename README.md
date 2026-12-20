@@ -1,6 +1,6 @@
 # Pop Love Songs (from Svelte Starter)
 
-Copy is pulled from [this Google Doc](https://docs.google.com/document/d/1d91fsbTEka05gGgrNgZARjCbX0ANM8C_FWB-9gqPgeE/edit).
+All text lives in `src/data/copy.js`. Edit it there. (The first release pulled it from a Google Doc; the link is in that file.)
 
 This [starter template](https://github.com/the-pudding/svelte-starter) aims to quickly scaffold a [SvelteKit](https://kit.svelte.dev/) project, designed around data-driven, visual stories at [The Pudding](https://pudding.cool).
 
@@ -12,7 +12,6 @@ This [starter template](https://github.com/the-pudding/svelte-starter) aims to q
 ### Features
 
 - [Lucide Icons](https://lucide.dev/) for simple/easy svg icons
-- [ArchieML](http://archieml.org/) for micro-CMS powered by Google Docs and Sheets
 - [Style Dictionary](https://amzn.github.io/style-dictionary/) for CSS/JS style parity
 - CSV, JSON, and SVG imports
 - SSR static-hosted builds by default
@@ -76,16 +75,6 @@ Run `npm run style` to regenerate the style dictionary.
 ### Custom Fonts
 
 For locally hosted fonts, simply add the font to the `static/assets` folder and include a reference in `src/styles/font.css`, making sure the url starts with `"assets/..."`.
-
-## Google Docs and Sheets
-
-- Create a Google Doc or Sheet
-- Click `Share` -> `Advanced` -> `Change...` -> `Anyone with this link`
-- In the address bar, grab the ID - eg. "...com/document/d/**1IiA5a5iCjbjOYvZVgPcjGzMy5PyfCzpPF-LnQdCdFI0**/edit"
-- paste in the ID above into `google.config.js`, and set the filepath to where you want the file saved
-- If you want to do a Google Sheet, be sure to include the `gid` value in the url as well
-
-Running `npm run gdoc` at any point (even in new tab while server is running) will fetch the latest from all Docs and Sheets.
 
 ## Structural Overview
 

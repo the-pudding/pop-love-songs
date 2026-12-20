@@ -1,6 +1,6 @@
 <script>
 	import Modal from '../helpers/Modal.svelte';
-    import copy from "$data/copy.json";
+    import copy from "$data/copy.js";
 
 	import DownloadDataLink from './DownloadDataLink.svelte';
 	

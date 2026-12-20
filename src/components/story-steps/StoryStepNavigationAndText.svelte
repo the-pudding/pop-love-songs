@@ -23,7 +23,7 @@
         }
     }
 
-    // Find button in gDoc text that opens modal
+    // Find button in story text (copy.js) that opens modal
     let showModal = false;
     let container;
     const addModalOpenButtonListener = () => {

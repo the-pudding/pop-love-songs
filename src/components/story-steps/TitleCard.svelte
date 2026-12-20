@@ -2,7 +2,7 @@
     import { tweened } from 'svelte/motion';
     import { cubicOut } from 'svelte/easing';
     import { onMount } from 'svelte';
-    import copy from '$data/copy.json';
+    import copy from '$data/copy.js';
     import viewport from '$stores/viewport';
     import { textShadow } from '$utils/styling';
     import { TITLE_CARD_BACKGROUND_IMAGE } from './images';

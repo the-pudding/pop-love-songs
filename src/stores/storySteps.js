@@ -2,7 +2,7 @@ import { derived, writable } from "svelte/store";
 import viewport from "./viewport";
 import previous from "./previous";
 
-import copy from "$data/copy.json";
+import copy from "$data/copy.js";
 import {
 	SONG_DATA_COLUMNS_ENUM,
 	LOVE_SONG_TYPE_CONSTANTS,
@@ -387,16 +387,9 @@ const stepsWithoutText = {
 			...VISUAL_ENCODING_BLANK_STATE,
 			songAnnotations: {
 				offsetAnnotations: [
-					{
-						song: "Will You Love Me Tomorrow",
-						year: 1961,
-						audioFile: "will-you-love-me-tomorrow"
-					},
-					{
-						song: "Quit Playing Games (With My Heart)",
-						year: 1997,
-						audioFile: "quit-playing-games-with-my-heart"
-					},
+					// TODO: add audio clips for these two (audioFile)
+					{ song: "You've Really Got A Hold On Me", year: 1963 },
+					{ song: "Creep", year: 1994 },
 					{ song: "In My Feelings", year: 2018, audioFile: "in-my-feelings" }
 				]
 			}
@@ -475,22 +468,43 @@ const stepsWithoutText = {
 		showLoveSongChange: true
 	},
 
-	// Sexual Confidence
+	// Love song for the self
+
+	introducingLoveSongForTheSelf: {
+		searchAndFilterState: {
+			...SEARCH_AND_FILTER_BLANK_STATE,
+			typesTreatedAsNonLoveSongs: [LOVE_SONG_TYPE_CONSTANTS.sexualConfidence],
+			selectedLoveSongTypes: [LOVE_SONG_TYPE_CONSTANTS.loveSongForTheSelf],
+			columnsToFilterVisibilityOn: [SONG_DATA_COLUMNS_ENUM.love_song_sub_type]
+		},
+		visualEncodings: {
+			...VISUAL_ENCODING_BLANK_STATE,
+			songAnnotations: {
+				offsetAnnotations: [
+					{ song: "I Am Woman", year: 1972, audioFile: "i-am-woman" },
+					{ song: "Unpretty", year: 1999, audioFile: "unpretty" },
+					{ song: "Flowers", year: 2023, audioFile: "flowers" }
+				]
+			}
+		}
+	},
+	loveSongForTheSelfInContext: {
+		searchAndFilterState: {
+			...SEARCH_AND_FILTER_BLANK_STATE,
+			typesTreatedAsNonLoveSongs: [LOVE_SONG_TYPE_CONSTANTS.sexualConfidence]
+		},
+		visualEncodings: {
+			...VISUAL_ENCODING_BLANK_STATE,
+			showAggregateSnakeChart: true
+		},
+		showLoveSongChange: true
+	},
+
+	// Sexual Confidence (the final reveal)
 
 	introducingSexualConfidence: {
 		searchAndFilterState: {
 			...SEARCH_AND_FILTER_BLANK_STATE,
-			typesTreatedAsNonLoveSongs: LOVE_SONG_TYPES.filter(
-				(t) =>
-					![
-						LOVE_SONG_TYPE_CONSTANTS.serenade,
-						LOVE_SONG_TYPE_CONSTANTS.heartache,
-						LOVE_SONG_TYPE_CONSTANTS.pursuit,
-						LOVE_SONG_TYPE_CONSTANTS.itsComplicated,
-						LOVE_SONG_TYPE_CONSTANTS.goodRiddance,
-						LOVE_SONG_TYPE_CONSTANTS.sexualConfidence
-					].includes(t)
-			),
 			selectedLoveSongTypes: [LOVE_SONG_TYPE_CONSTANTS.sexualConfidence],
 			columnsToFilterVisibilityOn: [SONG_DATA_COLUMNS_ENUM.love_song_sub_type]
 		},
@@ -512,59 +526,18 @@ const stepsWithoutText = {
 			}
 		}
 	},
-	sexualConfidenceInContext: {
-		searchAndFilterState: {
-			...SEARCH_AND_FILTER_BLANK_STATE,
-			typesTreatedAsNonLoveSongs: LOVE_SONG_TYPES.filter(
-				(t) =>
-					![
-						LOVE_SONG_TYPE_CONSTANTS.serenade,
-						LOVE_SONG_TYPE_CONSTANTS.heartache,
-						LOVE_SONG_TYPE_CONSTANTS.pursuit,
-						LOVE_SONG_TYPE_CONSTANTS.itsComplicated,
-						LOVE_SONG_TYPE_CONSTANTS.goodRiddance,
-						LOVE_SONG_TYPE_CONSTANTS.sexualConfidence
-					].includes(t)
-			)
-		},
-		visualEncodings: {
-			...VISUAL_ENCODING_BLANK_STATE,
-			showAggregateSnakeChart: true
-		},
-		showLoveSongChange: true
-	},
-
-	// Love song for the self
-
-	introducingLoveSongForTheSelf: {
-		searchAndFilterState: {
-			...SEARCH_AND_FILTER_BLANK_STATE,
-			selectedLoveSongTypes: [LOVE_SONG_TYPE_CONSTANTS.loveSongForTheSelf],
-			columnsToFilterVisibilityOn: [SONG_DATA_COLUMNS_ENUM.love_song_sub_type]
-		},
-		visualEncodings: {
-			...VISUAL_ENCODING_BLANK_STATE,
-			songAnnotations: {
-				offsetAnnotations: [
-					{ song: "I Am Woman", year: 1972, audioFile: "i-am-woman" },
-					{ song: "Unpretty", year: 1999, audioFile: "unpretty" },
-					{ song: "Flowers", year: 2023, audioFile: "flowers" }
-				]
-			}
-		}
-	},
-	didLoveSongForTheSelfTipTheScales: {
+	didSexualConfidenceTipTheScales: {
 		searchAndFilterState: {
 			...SEARCH_AND_FILTER_BLANK_STATE,
 			visibleButNotSelectedLoveSongTypes: LOVE_SONG_TYPES.filter(
-				(t) => t !== LOVE_SONG_TYPE_CONSTANTS.loveSongForTheSelf
+				(t) => t !== LOVE_SONG_TYPE_CONSTANTS.sexualConfidence
 			)
 		},
 		visualEncodings: {
 			...VISUAL_ENCODING_BLANK_STATE,
 			showAggregateSnakeChart: true
 		}
-		// showLoveSongChange: true
+		// No showLoveSongChange: the next step reveals the percentages
 	},
 
 	theLoveSongIsActuallyRising: {
@@ -651,11 +624,11 @@ const unprocessedStorySteps = [
 	steps.introducingGoodRiddance,
 	steps.goodRiddanceDoesNotTipTheScale,
 
-	steps.introducingSexualConfidence,
-	steps.sexualConfidenceInContext,
-
 	steps.introducingLoveSongForTheSelf,
-	steps.didLoveSongForTheSelfTipTheScales,
+	steps.loveSongForTheSelfInContext,
+
+	steps.introducingSexualConfidence,
+	steps.didSexualConfidenceTipTheScales,
 
 	// Conclusion:
 	steps.theLoveSongIsActuallyRising,

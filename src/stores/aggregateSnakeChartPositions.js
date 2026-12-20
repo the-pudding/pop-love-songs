@@ -5,8 +5,7 @@ import viewport from "./viewport";
 import { getYPosInAggregateSnakeChart } from "./forcePositionOptions-helper";
 import {
 	LOVE_SONG_TYPES,
-	LOVE_SONG_TYPE_CONSTANTS,
-	SONG_DATA_COLUMNS_ENUM
+	LOVE_SONG_TYPE_CONSTANTS
 } from "$data/data-constants.js";
 import { visibleSongsData } from "./dataDerivations";
 
@@ -28,7 +27,8 @@ import {
 } from "./canvasPosition";
 import {
 	getModernYScreenPercentage,
-	getSixtiesYScreenPercentage
+	getSixtiesYScreenPercentage,
+	songIsInTimeRegion
 } from "$data/data-utils";
 
 // 2. ... aggregate the total songs for each time region, then label each with a sumative percentage, append that to the object
@@ -122,10 +122,9 @@ export const aggregateSnakeChartPositions = derived(
 		return aggregationTimeRegions.map((timeRegion) => {
 			const popularitySumIgnoringFilters =
 				getPopularitySumIgnoringFilters(timeRegion);
-			const songsInTimeRegion = $visibleSongsData.filter(({ song }) => {
-				const songYear = +song[SONG_DATA_COLUMNS_ENUM.date_as_decimal];
-				return songYear >= timeRegion.start && songYear <= timeRegion.stop;
-			});
+			const songsInTimeRegion = $visibleSongsData.filter(({ song }) =>
+				songIsInTimeRegion(song, timeRegion)
+			);
 
 			return {
 				...timeRegion,

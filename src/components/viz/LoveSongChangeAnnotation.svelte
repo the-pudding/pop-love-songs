@@ -6,7 +6,7 @@
     import { showAggregateSnakeChart } from "$stores/searchAndFilter";
 
 	import TotalLoveSongPercentageAnnotation from "./TotalLoveSongPercentageAnnotation.svelte";
-	import { svgCoordsForSnakeChartOutline } from "$stores/snakeChartOutlineGenerator";
+	import { svgCoordsForSnakeChartOutline, UPPER_PADDING } from "$stores/snakeChartOutlineGenerator";
 	import LoveSongChangeTinyAnnotation from "./LoveSongChangeTinyAnnotation.svelte";
 	
 	
@@ -46,7 +46,7 @@
     <ol aria-label={ariaLabel}>
        <TotalLoveSongPercentageAnnotation topPosition={sixtiesYPos} decade="1960" percentage={displayLoveSongPercentage(sixtiesYScreenPercentage)} isLeftSide={true} />
         {#each smallLabelYPos as {x, y, decade}}
-            <LoveSongChangeTinyAnnotation {y} {x} {decade} percentage={onlyShowOneDecimalPlaceIfLessThan10(100 * (1 - $svgCoordsForSnakeChartOutline.find(({x}) => x === decade).y1))}/>
+            <LoveSongChangeTinyAnnotation {y} {x} {decade} percentage={onlyShowOneDecimalPlaceIfLessThan10(100 * (1 - ($svgCoordsForSnakeChartOutline.find(({x}) => x === decade).y1 - UPPER_PADDING)))}/>
         {/each}
        <TotalLoveSongPercentageAnnotation topPosition={modernYPos} decade="2020" percentage={displayLoveSongPercentage(modernYScreenPercentage)} />
     </ol>

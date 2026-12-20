@@ -1,5 +1,5 @@
 <script>
-    import copy from "$data/copy";
+    import copy from "$data/copy.js";
 	import Footer from "$components/Footer.svelte";
 	import DataMethodsModal from "./DataMethodsModal.svelte";
 	import mq from "$stores/mq";

@@ -1,4 +1,4 @@
-import copy from "$data/copy.json";
+import copy from "$data/copy.js";
 import loadImage from "$utils/loadImage";
 
 export const BOOMER_BOB_COMMENT_IMAGE = {

@@ -102,3 +102,10 @@ export const getModernYScreenPercentage = (coordsForLoveTypes) => {
 
 export const displayLoveSongPercentage = (percentage) =>
 	onlyShowOneDecimalPlaceIfLessThan10(100 * (1 - percentage));
+
+// A region's start and stop are the first and last YEARS it covers, while songs are dated with decimals.
+// So a song from mid-1969 (1969.5) belongs to the region that stops in 1969.
+export const songIsInTimeRegion = (song, { start, stop }) => {
+	const songYear = Math.floor(song[SONG_DATA_COLUMNS_ENUM.date_as_decimal]);
+	return songYear >= Math.floor(start) && songYear <= Math.floor(stop);
+};

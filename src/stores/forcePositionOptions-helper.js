@@ -2,7 +2,7 @@ import seedrandom from "seedrandom";
 
 import songsData from "$data/songs-data.js";
 import { SONG_DATA_COLUMNS_ENUM } from "$data/data-constants.js";
-import { songInAnnotations } from "$data/data-utils";
+import { songInAnnotations, songIsInTimeRegion } from "$data/data-utils";
 
 export const DEFAULT_Y_ENTRANCE_POSITION = 0;
 
@@ -21,11 +21,8 @@ export const getYPercentageForSong = (
 	song,
 	$loveSongsLabeledByTimeRegionPercentageForPosition
 ) => {
-	const songYear = +song[SONG_DATA_COLUMNS_ENUM.date_as_decimal];
 	const timeRegion = $loveSongsLabeledByTimeRegionPercentageForPosition.find(
-		(timeRegion) =>
-			Math.ceil(songYear) >= timeRegion.start &&
-			Math.floor(songYear) <= timeRegion.stop
+		(timeRegion) => songIsInTimeRegion(song, timeRegion)
 	);
 	if (!timeRegion) {
 		console.warn(

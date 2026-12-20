@@ -111,7 +111,7 @@ dialog .song-title {
 	text-transform: uppercase;
 }
 
-/* Styling the spans highlighting specific love song types in the text (coming from the gdoc), see StoryStepNavigationAndText.svelte */
+/* Styling the spans highlighting specific love song types in the text (coming from copy.js), see StoryStepNavigationAndText.svelte */
 .not-a-love-song,
 .serenade,
 .heartache,

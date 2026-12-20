@@ -20,8 +20,8 @@
 
 		[LOVE_SONG_TYPE_CONSTANTS.sexualConfidence]: 2000,
 		[LOVE_SONG_TYPE_CONSTANTS.itsComplicated]: 2000,
-		[LOVE_SONG_TYPE_CONSTANTS.loveSongForTheSelf]: 2000,
 		[LOVE_SONG_TYPE_CONSTANTS.goodRiddance]: 2000,
+		[LOVE_SONG_TYPE_CONSTANTS.loveSongForTheSelf]: 2010,
 	}
 
 	const LOVE_SONG_TYPE_TAB_ORDER = [
@@ -31,26 +31,27 @@
 
 		LOVE_SONG_TYPE_CONSTANTS.sexualConfidence,
 		LOVE_SONG_TYPE_CONSTANTS.itsComplicated,
-		LOVE_SONG_TYPE_CONSTANTS.loveSongForTheSelf,
 		LOVE_SONG_TYPE_CONSTANTS.goodRiddance,
+		LOVE_SONG_TYPE_CONSTANTS.loveSongForTheSelf,
 	]	
 
-	const getX = (x, orderInNonLoveSongStack, nonLoveSongX) => {
+	const getX = (x, orderInNonLoveSongStack, nonLoveSongX, loveSongType) => {
 		if (orderInNonLoveSongStack !== -1) return nonLoveSongX;
+
+		// Special case: on small screens, the Love Song for the Self label would cover the remove button of Good Riddance
+		if ($isEndingSandboxStep && +loveSongType === +LOVE_SONG_TYPE_CONSTANTS.loveSongForTheSelf && $viewport.isSmallish) {
+			return $getXPositionForYear(x) + 20;
+		}
+
 		return $getXPositionForYear(x);
 	}
 
 	const OFFSET_FROM_NON_LOVE_SONG_LABEL = 0;
-	const getY = (y0, orderInNonLoveSongStack, nonLoveSongY, labelHeight, loveSongType) => {
+	const getY = (y0, orderInNonLoveSongStack, nonLoveSongY, labelHeight) => {
 		if (orderInNonLoveSongStack !== -1) {
 			return OFFSET_FROM_NON_LOVE_SONG_LABEL + nonLoveSongY + labelHeight * (2 + orderInNonLoveSongStack);
 		}
 
-		// Special case: on small screens, Love Song for the Self label is too close to Good Riddance without shifting one of them
-		if ($isEndingSandboxStep && +loveSongType === +LOVE_SONG_TYPE_CONSTANTS.loveSongForTheSelf && $viewport.isSmallish) {
-			return $getYPositionForPercentage(y0) - 10;
-		}
-		
 		return $getYPositionForPercentage(y0) - 3;
 	}
 
@@ -76,8 +77,8 @@
 			return [... acc, {
 				loveSongType,
 				labelHeight,
-				x: getX(x, orderInNonLoveSongStack, $nonLoveSongLabelBottomLeftCoords.x),
-				y: getY(y0, orderInNonLoveSongStack, $nonLoveSongLabelBottomLeftCoords.y, labelHeight, loveSongType),
+				x: getX(x, orderInNonLoveSongStack, $nonLoveSongLabelBottomLeftCoords.x, loveSongType),
+				y: getY(y0, orderInNonLoveSongStack, $nonLoveSongLabelBottomLeftCoords.y, labelHeight),
 				translate: `translate(${isTreatedAsNonLoveSong ? -50 : 0}%, -80%)`,
 				visibility: $currentStoryStep.searchAndFilterState.visibleButNotSelectedLoveSongTypes.includes(loveSongType) ? 'hidden' : 'visible',
 				fontSize: `${fontSize}px`,

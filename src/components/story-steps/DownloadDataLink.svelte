@@ -1,5 +1,5 @@
 <script>
-    import copy from "$data/copy.json";
+    import copy from "$data/copy.js";
 	import { SONG_DATA_COLUMNS_ENUM, LOVE_SONG_TYPE_TO_DISPLAY_TEXT_MAP, LOVE_SONG_TYPE_CONSTANTS } from "$data/data-constants";
     import songsData from "$data/songs-data.js";
 

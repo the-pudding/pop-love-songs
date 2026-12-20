@@ -2,7 +2,6 @@
 	"name": "svelte-starter",
 	"version": "5.13.0",
 	"scripts": {
-		"gdoc": "node tasks/fetch-google.js",
 		"style": "node tasks/style-dictionary.js",
 		"dev": "vite dev",
 		"build": "vite build",
@@ -14,7 +13,6 @@
 		"@rollup/plugin-dsv": "^3.0.2",
 		"@sveltejs/adapter-static": "2.0.3",
 		"@sveltejs/kit": "1.25.1",
-		"archieml": "^0.5.0",
 		"autoprefixer": "^10.4.15",
 		"d3": "^7.8.5",
 		"feather-icons": "^4.29.2",

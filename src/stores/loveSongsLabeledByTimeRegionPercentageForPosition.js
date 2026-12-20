@@ -3,6 +3,7 @@ import {
 	LOVE_SONG_TYPE_CONSTANTS,
 	SONG_DATA_COLUMNS_ENUM
 } from "$data/data-constants.js";
+import { songIsInTimeRegion } from "$data/data-utils";
 import { visibleSongsData } from "./dataDerivations";
 import songsData, { MAX_DATE, MIN_DATE } from "$data/songs-data";
 import { typesTreatedAsNonLoveSongs } from "./searchAndFilter";
@@ -173,8 +174,7 @@ const getAggregatePercentageByLoveSongType = (
 const POPULARITY_SUM_BY_TIME_REGION_IGNORING_FILTERS =
 	aggregationTimeRegions.reduce((acc, timeRegion) => {
 		const sum = songsData.reduce((regionAcc, { song }) => {
-			const songYear = +song[SONG_DATA_COLUMNS_ENUM.date_as_decimal];
-			return songYear >= timeRegion.start && songYear <= timeRegion.stop
+			return songIsInTimeRegion(song, timeRegion)
 				? regionAcc + song[SONG_DATA_COLUMNS_ENUM.total_weeks_in_top_10]
 				: regionAcc;
 		}, 0);
@@ -195,10 +195,9 @@ export const loveSongsLabeledByTimeRegionPercentageForPosition = derived(
 		return aggregationTimeRegions.map((timeRegion) => {
 			const popularitySumIgnoringFilters =
 				getPopularitySumIgnoringFilters(timeRegion);
-			const songsInTimeRegion = $visibleSongsData.filter(({ song }) => {
-				const songYear = +song[SONG_DATA_COLUMNS_ENUM.date_as_decimal];
-				return songYear >= timeRegion.start && songYear <= timeRegion.stop;
-			});
+			const songsInTimeRegion = $visibleSongsData.filter(({ song }) =>
+				songIsInTimeRegion(song, timeRegion)
+			);
 
 			return {
 				...timeRegion,

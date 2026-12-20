@@ -1,5 +1,5 @@
 <script>
-	import copy from "$data/copy.json";
+	import copy from "$data/copy.js";
     import Modal from '../helpers/Modal.svelte';
 	import { showOrientationWarningModal } from '$stores/orientationWarningModal';
     
