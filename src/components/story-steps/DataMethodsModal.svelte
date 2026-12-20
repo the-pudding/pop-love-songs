@@ -19,7 +19,7 @@
             </summary>
             {#each paragraphs as paragraph}
                 {#if paragraph.endsWith('.png')}
-                    <img src={`assets/images/${paragraph}`} alt={'A two by two gride laying out all seven love song types using relationship and how traditional they are'} />
+                    <img src={`assets/images/${paragraph}`} alt={'A grid of our seven love song types. Rows: you love them, and they might love you, do love you back, or don’t love you. Columns: classic love songs (Pursuit, Serenade, Heartache) and a more expansive view of love (Sexual Confidence, Love Song for the Self, It’s Complicated, Good Riddance).'} />
                 {:else if paragraph.startsWith(copy.dataDownloadButtonFlag)}
                     <DownloadDataLink>
                         {@html paragraph.replace(copy.dataDownloadButtonFlag, '').trim()}

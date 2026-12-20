@@ -1,35 +1,47 @@
-# Pop Love Songs (from Svelte Starter)
+# Is the Love Song Dying?
 
-All text lives in `src/data/copy.js`. Edit it there. (The first release pulled it from a Google Doc; the link is in that file.)
+The code behind [Is the Love Song Dying?](https://pudding.cool/2024/11/love-songs), a visual essay for
+[The Pudding](https://pudding.cool) by David Mora and Michelle Jia. It sorts every Billboard Top 10 hit since 1958 into
+seven types of love song, or none.
 
-This [starter template](https://github.com/the-pudding/svelte-starter) aims to quickly scaffold a [SvelteKit](https://kit.svelte.dev/) project, designed around data-driven, visual stories at [The Pudding](https://pudding.cool).
+- **First release (November 2024):** songs through September 2023, labeled by hand and with GPT-4o.
+- **December 2026 update:** 5,306 songs through the chart of December 19, 2026, all relabeled with Claude Sonnet 5.5.
 
-### Notes
+## Where things are
 
-- _Do not use or reproduce The Pudding logos or fonts without written permission._
-- _Prettier Formatting: Disable any text editor Prettier extensions to take advantage of the built-in rules._
+| What | Where |
+|---|---|
+| All text, including captions and methods | `src/data/copy.js` (the first release used a Google Doc; its link is in that file) |
+| Song data | `src/data/pop-love-songs-data.json` |
+| Date range of the chart | `MIN_DATE` and `MAX_DATE` in `src/data/songs-data.js` |
+| Steps of the story: order, filters, example songs | `src/stores/storySteps.js` |
+| Love song types, their codes and colors | `src/data/data-constants.js` |
+| Share of love songs per decade | `src/stores/aggregateSnakeChartPositions.js` |
+| Audio clips of example songs | `static/assets/audio` |
+| Labeling prompt, 2026 update | [Claude prompt](Claude%20prompt%20used%20to%20label%20love%20song%20types.md) |
+| Labeling prompt, first release | [GPT prompt](GPT%20prompt%20used%20to%20label%20love%20song%20types.md) |
 
-### Features
+### Song data format
 
-- [Lucide Icons](https://lucide.dev/) for simple/easy svg icons
-- [Style Dictionary](https://amzn.github.io/style-dictionary/) for CSS/JS style parity
-- CSV, JSON, and SVG imports
-- SSR static-hosted builds by default
+One row per song, in order of date:
 
-## Quickstart
+```json
+["Elvis Presley|The Jordanaires|", "Hard Headed Woman", 1958.59, 3, 2]
+```
 
-#### From Scratch
+Performers (each followed by `|`), title, date the song entered the Top 10 (as a decimal year), love song type (0 is a
+non-love song, see `LOVE_SONG_TYPE_CONSTANTS`), and total weeks in the Top 10.
 
-- Click the green `Use this template` button above.
-- Alternatively: `npx degit the-pudding/svelte-starter my-project`
+### Updating the data
 
-#### Pre-existing Project
+The file is generated in a separate, private repo (`love-song-labels`, with `make piece`), not edited by hand. After
+replacing it, update `MAX_DATE`, then check the numbers quoted in `src/data/copy.js` against the chart.
 
-- clone the repo
+## Setup
 
-#### Installation
-
-- In your local repo run `pnpm install` or `npm install`
+```bash
+npm install
+```
 
 ## Development
 
@@ -75,6 +87,13 @@ Run `npm run style` to regenerate the style dictionary.
 ### Custom Fonts
 
 For locally hosted fonts, simply add the font to the `static/assets` folder and include a reference in `src/styles/font.css`, making sure the url starts with `"assets/..."`.
+
+## About the template
+
+This piece is built on The Pudding's [svelte-starter](https://github.com/the-pudding/svelte-starter), a
+[SvelteKit](https://kit.svelte.dev/) template. The rest of this file describes what came with it.
+
+_Do not use or reproduce The Pudding logos or fonts without written permission._
 
 ## Structural Overview
 
