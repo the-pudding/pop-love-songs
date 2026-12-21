@@ -152,7 +152,8 @@
 	// Only re-apply forces / restart when the layout targets actually change. Restarting a settled
 	// simulation with identical targets still causes a subtle "bounce" (forces vs. collision re-equilibrating).
 	let lastLayoutSignature = null;
-	const arraysEqual = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
+	// Object.is (not ===) so NaN targets (eg hidden songs) compare equal, otherwise every unrelated store update restarts the sim
+	const arraysEqual = (a, b) => a.length === b.length && a.every((v, i) => Object.is(v, b[i]));
 	const getLayoutSignature = () => ({
 		x: $xForcePosition,
 		y: $yForcePosition,

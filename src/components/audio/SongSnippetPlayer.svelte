@@ -20,14 +20,15 @@
 	$: ariaLabelWithAudioInstructions = playingMe ? "Pause" : `Play sample of ${ariaLabel}`;
 
 	// Progress border: a rounded-rect path starting at 12 o'clock, running clockwise
-	const STROKE = 2;
-	const GAP = 2; // space between button edge and progress border
+	const STROKE = 4;
+	const GAP = 0; // space between button edge and progress border
 	let buttonWidth = 0;
 	let buttonHeight = 0;
 	$: outset = GAP + STROKE / 2;
 	$: w = buttonWidth + 2 * outset;
 	$: h = buttonHeight + 2 * outset;
-	$: r = Math.min(w, h) * 0.2 + outset / 2;
+	// match the button's 20% border-radius, grown by the outset so the border hugs the corners
+	$: r = Math.min(buttonWidth, buttonHeight) * 0.2 + outset;
 	$: progressPath = `M ${w / 2} 0 H ${w - r} A ${r} ${r} 0 0 1 ${w} ${r} V ${h - r} A ${r} ${r} 0 0 1 ${w - r} ${h} H ${r} A ${r} ${r} 0 0 1 0 ${h - r} V ${r} A ${r} ${r} 0 0 1 ${r} 0 Z`;
 
 	const onClick = () => {
@@ -56,7 +57,6 @@
 				fill="none"
 				stroke={fillColor}
 				stroke-width={STROKE}
-				stroke-linecap="round"
 				stroke-dasharray={`${$playbackProgress} 1`}
 			/>
 		</svg>
@@ -82,7 +82,7 @@
 	}
 
 	button:hover {
-		transform: scale(1.15);
+		transform: scale(1.1);
 	}
 	
 </style>
