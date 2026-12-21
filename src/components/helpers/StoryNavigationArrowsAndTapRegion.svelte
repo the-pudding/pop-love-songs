@@ -97,9 +97,9 @@
 		{#key tapFlash.count}
 			<div class="tap-flash {tapFlash.side}" aria-hidden="true" on:animationend={() => (tapFlash = { ...tapFlash, side: null })}>
 				{#if tapFlash.side === "left"}
-					<ChevronLeft size="1.75rem" strokeWidth="2.5" aria-hidden="true" />
+					<ChevronLeft size="2.25rem" strokeWidth="2.5" aria-hidden="true" />
 				{:else}
-					<ChevronRight size="1.75rem" strokeWidth="2.5" aria-hidden="true" />
+					<ChevronRight size="2.25rem" strokeWidth="2.5" aria-hidden="true" />
 				{/if}
 			</div>
 		{/key}
