@@ -30,6 +30,14 @@
 	$: tapRegionPercentageOfScreen = $isEndingSandboxStep || $isLastStep  ? 18 : 35; 
 	$: leftTapRegionStyle = `left: 0; width: calc(2 * ${tapRegionPercentageOfScreen}%); transform: translateX(-50%);`;
 	$: rightTapRegionStyle = `right: 0; width: calc(2 * ${tapRegionPercentageOfScreen}%); transform: translateX(50%);`;
+
+	// Brief, non-lingering feedback when a mobile tap region is used. tapCount keys the flash so it replays on every tap.
+	let tapFlash = { side: null, count: 0 };
+	const onTapRegionClick = (side, event) => {
+		event.currentTarget.blur(); // don't leave a focus state lingering on screen
+		tapFlash = { side, count: tapFlash.count + 1 };
+		dispatch("tap", side);
+	};
 </script>
 
 <svelte:window on:keydown={onKeyDown} />
@@ -56,7 +64,7 @@
 				aria-label={leftAriaLabel}
 				class="left-tap-region"
 				style={leftTapRegionStyle}
-				on:click={() => dispatch("tap", "left")}
+				on:click={(e) => onTapRegionClick("left", e)}
 			></button>
 		{/if}
 	{/if}
@@ -80,9 +88,21 @@
 				aria-label={rightAriaLabel}
 				class="right-tap-region"
 				style={rightTapRegionStyle}
-				on:click={() => dispatch("tap", "right")}
+				on:click={(e) => onTapRegionClick("right", e)}
 			></button>
 		{/if}
+	{/if}
+
+	{#if !$mq.desktop && tapFlash.side}
+		{#key tapFlash.count}
+			<div class="tap-flash {tapFlash.side}" aria-hidden="true" on:animationend={() => (tapFlash = { ...tapFlash, side: null })}>
+				{#if tapFlash.side === "left"}
+					<ChevronLeft size="1.75rem" strokeWidth="2.5" aria-hidden="true" />
+				{:else}
+					<ChevronRight size="1.75rem" strokeWidth="2.5" aria-hidden="true" />
+				{/if}
+			</div>
+		{/key}
 	{/if}
 </section>
 
@@ -180,8 +200,47 @@
 		pointer-events: auto;
 	}
 
-	.left-tap-region:focus,
-	.right-tap-region:focus {
-		background: rgba(211, 211, 211, 0.3);
+	.left-tap-region,
+	.right-tap-region {
+		-webkit-tap-highlight-color: transparent;
+		outline: none;
+	}
+	.left-tap-region:focus-visible,
+	.right-tap-region:focus-visible {
+		outline: 2px solid var(--color-gray-300);
+		outline-offset: -4px;
+	}
+
+	/* Subtle edge glow + chevron that fades out right after a tap */
+	.tap-flash {
+		position: absolute;
+		top: 0;
+		height: 100%;
+		width: 12%;
+		display: flex;
+		align-items: center;
+		color: var(--color-fg);
+		pointer-events: none;
+		animation: tapFlash 450ms ease-out forwards;
+	}
+	.tap-flash.left {
+		left: 0;
+		justify-content: flex-start;
+		padding-left: 6px;
+		background: linear-gradient(to right, rgba(0, 0, 0, 0.08), transparent);
+	}
+	.tap-flash.right {
+		right: 0;
+		justify-content: flex-end;
+		padding-right: 6px;
+		background: linear-gradient(to left, rgba(0, 0, 0, 0.08), transparent);
+	}
+	@keyframes tapFlash {
+		0% { opacity: 0; }
+		20% { opacity: 1; }
+		100% { opacity: 0; }
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.tap-flash { animation-duration: 250ms; }
 	}
 </style>
