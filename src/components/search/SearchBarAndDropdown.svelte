@@ -204,7 +204,7 @@
     }
 
     .no-results, .more-results {
-        padding: 8px;
+        padding: 8px 16px;
     }
 
     .search-container {
@@ -233,8 +233,6 @@
         border: 1px solid var(--color-gray-300);
         border-radius: var(--search-bar-border-radius);
         margin-top: 8px;
-        padding-left: 8px;
-        padding-right: 8px;
 
         z-index: 1000000001; /* always must be top most element */
     }
@@ -245,9 +243,9 @@
     }
 
     .dropdown li {
-        padding: 8px;
+        padding: 8px 16px; /* 16px keeps text where it was (8px wrapper + 8px item) */
         cursor: pointer;
-        border-radius: 8px;
+        border-radius: 0; /* flush with dropdown edges; wrapper's rounded overflow clips corners */
         border: 1px solid transparent;
     }
     .dropdown li.selected {
