@@ -245,7 +245,8 @@
     .dropdown li {
         padding: 8px 16px; /* 16px keeps text where it was (8px wrapper + 8px item) */
         cursor: pointer;
-        border-radius: 0; /* flush with dropdown edges; wrapper's rounded overflow clips corners */
+        /* match the wrapper's inner radius so the highlight border fits its rounded corners instead of being clipped */
+        border-radius: calc(var(--search-bar-border-radius) - 1px);
         border: 1px solid transparent;
     }
     .dropdown li.selected {
