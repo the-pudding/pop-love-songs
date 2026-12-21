@@ -1,7 +1,8 @@
 <script>
 	
     import {afterUpdate, onMount, tick} from "svelte";
-    // import urlParams from "../../utils/urlParams.js";
+    import { browser, dev } from "$app/environment";
+    import urlParams from "$utils/urlParams.js";
     import { tiemposFriendlyTextShadow } from "$utils/styling.js";
     import viewport from "$stores/viewport.js";
     import mq from "$stores/mq.js";
@@ -94,20 +95,20 @@
         });
     }
 
-    // FOR DEVELOPMENT: it's useful to remain on the same step through page refreshes
-    // function updateQueryParams() {
-    //     urlParams.set("step", $currentStoryStepIndex);
-    // }
+    // FOR DEVELOPMENT: remain on the same story step through page refreshes (?step=N)
+    let stepRestoredFromUrl = false;
+    $: if (dev && browser && stepRestoredFromUrl) urlParams.set("step", $currentStoryStepIndex);
 
     afterUpdate(() => {
-        // updateQueryParams();
         renderInTextComponents();
     });
     
     onMount(async () => {
-        // FOR DEVELOPMENT
-        //    const urlIndex = parseInt(urlParams.get("step")?.toString() || "0");
-        //    $currentStoryStepIndex = urlIndex > storySteps.length - 1 ? 0 : urlIndex;
+        if (dev) {
+            const urlIndex = parseInt(urlParams.get("step") || "0", 10);
+            if (urlIndex > 0 && urlIndex < storySteps.length) $currentStoryStepIndex = urlIndex;
+            stepRestoredFromUrl = true;
+        }
 
        await tick();
        renderInTextComponents();
