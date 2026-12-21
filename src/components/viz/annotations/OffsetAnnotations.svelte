@@ -70,9 +70,14 @@
 
     li {
         list-style-type: none;
+        /* Sit above the mobile tap-to-advance regions (z-index 999) so the play buttons stay tappable;
+           the label itself passes taps through, only SongInfo's play button captures them */
+        z-index: 10000;
+        pointer-events: none;
     }
 
     div.annotation-line {
+        pointer-events: none;
         background-color: black;
         width: 2px;
         margin-left: -0.5px;

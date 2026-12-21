@@ -41,6 +41,13 @@
 <SelectedSongAnnotation />
 
 <style>
+    /* Keep annotations (and their play buttons) above the mobile tap-to-advance regions (z-index 999),
+       including during the fade-in, when opacity < 1 creates a new stacking context */
+    .story-annotations {
+        position: relative;
+        z-index: 10000;
+    }
+
     .fade-in {
         animation: fadeIn 1s ease-in-out;
     }
