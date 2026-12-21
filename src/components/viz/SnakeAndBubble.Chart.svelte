@@ -145,6 +145,35 @@
 		context.scale(PIXEL_SCALE, PIXEL_SCALE);
 	};
 	
+	// Only re-apply forces / restart when the layout targets actually change. Restarting a settled
+	// simulation with identical targets still causes a subtle "bounce" (forces vs. collision re-equilibrating).
+	let lastLayoutSignature = null;
+	const arraysEqual = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
+	const getLayoutSignature = () => ({
+		x: $xForcePosition,
+		y: $yForcePosition,
+		radius: forceSimulationData.map((_, i) => ($songIsVisible[i] ? $songRadius[i] : 0)),
+		forceXStrength: $currentStoryStep.visualEncodings.forceXStrength,
+		forceYStrength: $currentStoryStep.visualEncodings.forceYStrength,
+		width: $viewport.width,
+		height: $viewport.height
+	});
+	const layoutChanged = () => {
+		const next = getLayoutSignature();
+		const prev = lastLayoutSignature;
+		const changed =
+			!prev ||
+			next.forceXStrength !== prev.forceXStrength ||
+			next.forceYStrength !== prev.forceYStrength ||
+			next.width !== prev.width ||
+			next.height !== prev.height ||
+			!arraysEqual(next.x, prev.x) ||
+			!arraysEqual(next.y, prev.y) ||
+			!arraysEqual(next.radius, prev.radius);
+		if (changed) lastLayoutSignature = next;
+		return changed;
+	};
+
 	const updateSimulationProperties = () => {
 		if (!simulation) return;
 		simulation
@@ -164,8 +193,13 @@
 		}
 	};
 
-	$: $xForcePosition, $yForcePosition, updateSimulationProperties();
-	$: $xForcePosition, $yForcePosition, $viewport.width, $viewport.height, restartSimulation();
+	const updateAndRestartIfLayoutChanged = () => {
+		if (!simulation || !layoutChanged()) return;
+		updateSimulationProperties();
+		restartSimulation();
+	};
+
+	$: $xForcePosition, $yForcePosition, $songRadius, $songIsVisible, $currentStoryStep, $viewport.width, $viewport.height, updateAndRestartIfLayoutChanged();
 
 	$: $viewport.width, $viewport.height, resizeCanvases();
 	$: $viewport.width, $viewport.height, $songIsSelected, $tweenedSongColor, updateVisibleAndInvisibleCanvases();;
@@ -181,6 +215,7 @@
 
 		resizeCanvases();
 		updateVisibleAndInvisibleCanvases();
+		layoutChanged(); // record the initial layout signature
 		updateSimulationProperties();
 	});
 
