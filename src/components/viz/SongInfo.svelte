@@ -5,6 +5,7 @@
 	import { abbreviateYearForDisplay, formatPerformersForDisplay, formatSongTitleForDisplay, formatYearForDisplay, getArrayOfPerformers } from "$data/data-utils";
 	import { textShadow } from "$utils/styling";
 	import viewport from "$stores/viewport";
+	import { playing } from "$stores/audio.js";
 	import { currentStoryStep, isEndingSandboxStep } from "$stores/storySteps";
 
 	import SongSnippetPlayer from "../audio/SongSnippetPlayer.svelte";
@@ -17,6 +18,9 @@
 	export let rightAlign = false;
 
 	let playerFocused = false;
+
+	// While one annotation's snippet plays, slightly dim all the others
+	$: dimmed = !!$playing && (!audioFile || $playing.audioFile !== audioFile);
 
 	$: displaySongName = alternateTitle || formatSongTitleForDisplay(song[SONG_DATA_COLUMNS_ENUM.song]);
 	$: rawYear = song[SONG_DATA_COLUMNS_ENUM.date_as_decimal];
@@ -32,8 +36,8 @@
 </script>
 
 <!-- For more efficient screen reading UX, we hve the audio player (when it exists) provide the aria-label, rather than having to land first on the parent with the aria-label, then descend to the button -->
-<div aria-label={audioFile ? '' : ariaLabel}>
-	<div class='song-and-player-wrapper' style={`transform: scale(${playerFocused ? 1.05 : 1}); justify-content: ${rightAlign ? 'end' : 'start'};`}>
+<div aria-label={audioFile ? '' : ariaLabel} class="song-info" style:opacity={dimmed ? 0.8 : 1}>
+	<div class='song-and-player-wrapper' style={`justify-content: ${rightAlign ? 'end' : 'start'};`}>
 		{#if audioFile && !rightAlign}
 			<SongSnippetPlayer
 				bind:playerFocused
@@ -81,6 +85,10 @@
 <style>
 	div {
 		font-family: var(--sans);
+	}
+
+	.song-info {
+		transition: opacity 600ms ease;
 	}
 
 	.song-and-player-wrapper {

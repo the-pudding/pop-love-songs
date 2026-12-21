@@ -1,5 +1,5 @@
 <script>
-	import { playing } from "$stores/audio.js";
+	import { playing, playbackProgress } from "$stores/audio.js";
 	import { accessiblyContrastingColorMap, loveSongTypeColorMap } from "$stores/colorMap";
 
 	import PlayAndPauseButton from "./PlayAndPauseButton.svelte";
@@ -19,6 +19,17 @@
 
 	$: ariaLabelWithAudioInstructions = playingMe ? "Pause" : `Play sample of ${ariaLabel}`;
 
+	// Progress border: a rounded-rect path starting at 12 o'clock, running clockwise
+	const STROKE = 2;
+	const GAP = 2; // space between button edge and progress border
+	let buttonWidth = 0;
+	let buttonHeight = 0;
+	$: outset = GAP + STROKE / 2;
+	$: w = buttonWidth + 2 * outset;
+	$: h = buttonHeight + 2 * outset;
+	$: r = Math.min(w, h) * 0.2 + outset / 2;
+	$: progressPath = `M ${w / 2} 0 H ${w - r} A ${r} ${r} 0 0 1 ${w} ${r} V ${h - r} A ${r} ${r} 0 0 1 ${w - r} ${h} H ${r} A ${r} ${r} 0 0 1 0 ${h - r} V ${r} A ${r} ${r} 0 0 1 ${r} 0 Z`;
+
 	const onClick = () => {
 		if (playingMe) {
 			$playing = undefined;
@@ -28,8 +39,28 @@
 	};
 </script>
 
-<button aria-label={ariaLabelWithAudioInstructions} on:focus={() => playerFocused = true} on:blur={() => playerFocused = false} on:click={onClick} style:background={backgroundColor}>
+<button bind:clientWidth={buttonWidth} bind:clientHeight={buttonHeight} aria-label={ariaLabelWithAudioInstructions} on:focus={() => playerFocused = true} on:blur={() => playerFocused = false} on:click={onClick} style:background={backgroundColor}>
 	<PlayAndPauseButton {fillColor} showPauseIcon={playingMe} />
+	{#if playingMe && buttonWidth}
+		<svg
+			aria-hidden="true"
+			class="progress-border"
+			width={w}
+			height={h}
+			style:left={`${-outset}px`}
+			style:top={`${-outset}px`}
+		>
+			<path
+				d={progressPath}
+				pathLength="1"
+				fill="none"
+				stroke={fillColor}
+				stroke-width={STROKE}
+				stroke-linecap="round"
+				stroke-dasharray={`${$playbackProgress} 1`}
+			/>
+		</svg>
+	{/if}
 </button>
 
 <style>
@@ -41,6 +72,13 @@
 
 		pointer-events: all;
 		cursor: pointer;
+		position: relative;
+	}
+
+	.progress-border {
+		position: absolute;
+		overflow: visible;
+		pointer-events: none;
 	}
 
 	button:hover {

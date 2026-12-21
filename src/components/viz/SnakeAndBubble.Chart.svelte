@@ -75,8 +75,12 @@
 				invisibleContext.fillStyle = getInvisibleFillFromSongIndex(songIndex);
 				invisibleContext.fill(circle);
 			}
+			// Blend between unselected & selected colors so (de)selection fades rather than snaps
+			const selectedWeight = $tweenedSelectedWeight[songIndex] ?? (isSelected ? 1 : 0);
+			const selectedColor = $songColor.getColor(song, true, $tweenedSongColor);
+			const unselectedColor = $songColor.getColor(song, false, $tweenedSongColor);
 			context.fillStyle = rgbaArrayToString(
-				$songColor.getColor(song, isSelected, $tweenedSongColor)
+				selectedColor.map((value, i) => unselectedColor[i] + (value - unselectedColor[i]) * selectedWeight)
 			);
 			context.fill(circle);
 
@@ -202,7 +206,15 @@
 	$: $xForcePosition, $yForcePosition, $songRadius, $songIsVisible, $currentStoryStep, $viewport.width, $viewport.height, updateAndRestartIfLayoutChanged();
 
 	$: $viewport.width, $viewport.height, resizeCanvases();
-	$: $viewport.width, $viewport.height, $songIsSelected, $tweenedSongColor, updateVisibleAndInvisibleCanvases();;
+	// Fade songs in/out of the "selected" state (eg when an annotation's audio snippet is played)
+	const SELECTION_FADE_DURATION = 900;
+	const tweenedSelectedWeight = tweened($songIsSelected.map((isSelected) => (isSelected ? 1 : 0)), {
+		duration: SELECTION_FADE_DURATION,
+		easing: cubicInOut
+	});
+	$: tweenedSelectedWeight.set($songIsSelected.map((isSelected) => (isSelected ? 1 : 0)));
+
+	$: $viewport.width, $viewport.height, $songIsSelected, $tweenedSongColor, $tweenedSelectedWeight, updateVisibleAndInvisibleCanvases();
 
 	onMount(() => {
 		invisibleContext = invisibleCanvas.getContext("2d", { alpha: false, willReadFrequently: true  });
