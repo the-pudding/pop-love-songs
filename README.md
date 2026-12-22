@@ -77,6 +77,19 @@ npm run dev
 
 To test on another device on your network: `npm run dev -- --host`.
 
+### The 2026 update review page
+
+`/dev/2026-update/` ([on GitHub Pages](https://the-pudding.github.io/pop-love-songs/dev/2026-update/)) shows every change since the version on pudding.cool (the November 2024 release, commit `23e340e`), for the authors' re-review. It is not linked from the piece, carries `noindex`, and is written at build time as plain HTML with no JavaScript (`src/routes/dev/2026-update/index.html/+server.js` renders `Page.svelte`), so it shares no code with the piece.
+
+Every number on it comes from `src/routes/dev/2026-update/report.json`. To regenerate after changing the data, the text or the story steps:
+
+```bash
+npm run dev-2026-update   # runs tasks/dev-2026-update.js, no network or git needed
+npm run build
+```
+
+The script compares today's `src/data` and `src/stores` with two saved snapshots under `src/routes/dev/2026-update/baseline/`: `2024-11-release/` (data, text and story steps as served on pudding.cool) and `2026-12-20-draft/` (commit `5e02bbe`, used to say which changes came on December 20 and which on December 21–22).
+
 ## Deploy
 
 ```bash

@@ -3,6 +3,7 @@
 	"version": "5.13.0",
 	"scripts": {
 		"style": "node tasks/style-dictionary.js",
+		"dev-2026-update": "node tasks/dev-2026-update.js",
 		"dev": "vite dev",
 		"build": "vite build",
 		"preview": "vite preview",
