@@ -3,7 +3,7 @@ import variables from "$data/variables.json";
 export const SONG_DATA_COLUMNS_ENUM = {
 	performers_list_str: 0,
 	song: 1,
-	date_as_decimal: 2,
+	hot_100_debut_date_as_decimal: 2,
 	love_song_sub_type: 3,
 	total_weeks_in_top_10: 4
 };

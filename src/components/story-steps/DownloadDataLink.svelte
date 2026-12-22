@@ -17,7 +17,7 @@
         'pipe_delimited_artist_list', // SONG_DATA_COLUMNS_ENUM.performers_list_str,
         'love_song_category', // SONG_DATA_COLUMNS_ENUM.love_song_sub_type,
 
-        'top_10_debut_date_as_decimal', // SONG_DATA_COLUMNS_ENUM.date_as_decimal,
+        'hot_100_debut_date_as_decimal', // SONG_DATA_COLUMNS_ENUM.hot_100_debut_date_as_decimal,
         
         'total_weeks_in_top_10', // SONG_DATA_COLUMNS_ENUM.total_weeks_in_top_10,
     ]
@@ -29,7 +29,7 @@
         escapeCsvField(song[SONG_DATA_COLUMNS_ENUM.performers_list_str].replace(/\|$/, '')),
         loveSongType(song),
         
-        song[SONG_DATA_COLUMNS_ENUM.date_as_decimal],
+        song[SONG_DATA_COLUMNS_ENUM.hot_100_debut_date_as_decimal],
         
         song[SONG_DATA_COLUMNS_ENUM.total_weeks_in_top_10],
     ])

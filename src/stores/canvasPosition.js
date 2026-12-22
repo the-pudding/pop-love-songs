@@ -81,7 +81,7 @@ export const calculateXForcePosition = derived(
 		// In this case, we need a store, which we aren't able to provide in the storySteps file, so we just inject it here
 		if (calculateXForcePosition === getXPositionFromTime) {
 			return ({ song }) =>
-				$getXPositionForYear(song[SONG_DATA_COLUMNS_ENUM.date_as_decimal]);
+				$getXPositionForYear(song[SONG_DATA_COLUMNS_ENUM.hot_100_debut_date_as_decimal]);
 		}
 		return ({ song }, index) =>
 			calculateXForcePosition(song, width, undefined, index);

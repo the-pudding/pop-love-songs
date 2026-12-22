@@ -48,12 +48,12 @@ export const songInAnnotations = (song, songAnnotations) => {
 	const matchingOffsetAnnotation = offsetAnnotations.find(
 		({ song: annotationSongName, year }) =>
 			annotationSongName === song[SONG_DATA_COLUMNS_ENUM.song] &&
-			year === Math.floor(song[SONG_DATA_COLUMNS_ENUM.date_as_decimal])
+			year === Math.floor(song[SONG_DATA_COLUMNS_ENUM.hot_100_debut_date_as_decimal])
 	);
 	const matchingAdjacentAnnotation = adjacentAnnotations.find(
 		({ song: annotationSongName, year }) =>
 			annotationSongName === song[SONG_DATA_COLUMNS_ENUM.song] &&
-			year === Math.floor(song[SONG_DATA_COLUMNS_ENUM.date_as_decimal])
+			year === Math.floor(song[SONG_DATA_COLUMNS_ENUM.hot_100_debut_date_as_decimal])
 	);
 
 	if (matchingOffsetAnnotation) {
@@ -77,7 +77,7 @@ export const songInManuallySetPositions = (song, manuallySetPositions) =>
 	manuallySetPositions.find(
 		({ song: annotationSongName, year }) =>
 			annotationSongName === song[SONG_DATA_COLUMNS_ENUM.song] &&
-			year === Math.floor(song[SONG_DATA_COLUMNS_ENUM.date_as_decimal])
+			year === Math.floor(song[SONG_DATA_COLUMNS_ENUM.hot_100_debut_date_as_decimal])
 	);
 
 export const getSixtiesYScreenPercentage = (coordsForLoveTypes) => {
@@ -104,6 +104,6 @@ export const displayLoveSongPercentage = (percentage) =>
 // A region's start and stop are the first and last YEARS it covers, while songs are dated with decimals.
 // So a song from mid-1969 (1969.5) belongs to the region that stops in 1969.
 export const songIsInTimeRegion = (song, { start, stop }) => {
-	const songYear = Math.floor(song[SONG_DATA_COLUMNS_ENUM.date_as_decimal]);
+	const songYear = Math.floor(song[SONG_DATA_COLUMNS_ENUM.hot_100_debut_date_as_decimal]);
 	return songYear >= Math.floor(start) && songYear <= Math.floor(stop);
 };

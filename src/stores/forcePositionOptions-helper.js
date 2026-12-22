@@ -102,7 +102,7 @@ const SERENADE_HIGHLIGHTS_FOR_TIMELINE_SPREAD = [
 	// { song: "Perfect", year: 2017, xPercent: 0.4, yPercent: 0.6 }
 ];
 const NON_SERENADE_HIGHLIGHTS_FROM_INTRO = [
-	{ song: "Day Tripper", year: 1966, xPercent: 0.1, yPercent: 0.6 },
+	{ song: "Day Tripper", year: 1965, xPercent: 0.1, yPercent: 0.6 },
 	{
 		song: "Thriller",
 		year: 1984,

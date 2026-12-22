@@ -13,7 +13,7 @@
 
     const getAriaLabel = (result) => {
         const userRejectedType = $isEndingSandboxStep && $typesTreatedAsNonLoveSongs.includes(+result.loveSongType);
-        const songDescription = `"${result.songName}" by ${result.performerNames} (released ${result.year})`;
+        const songDescription = `"${result.songName}" by ${result.performerNames} (first appeared on the Hot 100 in ${result.year})`;
         const loveSongTypeDescription = ` of category ${LOVE_SONG_TYPE_TO_DISPLAY_TEXT_MAP[result.loveSongType]}${userRejectedType ? ` originally but now you've removed it from the love song category` : ''}`;
         return `${songDescription}${$isEndingSandboxStep ? loveSongTypeDescription : ''}`;
     }
@@ -21,7 +21,7 @@
     $: searchResults = $selectedSongsData.map(({song, songIndex}) => {
         const songName = song[SONG_DATA_COLUMNS_ENUM.song];
         const performerNames = formatPerformersForDisplay(getArrayOfPerformers(song));
-        const year = formatYearForDisplay(song[SONG_DATA_COLUMNS_ENUM.date_as_decimal]);
+        const year = formatYearForDisplay(song[SONG_DATA_COLUMNS_ENUM.hot_100_debut_date_as_decimal]);
         const loveSongType = song[SONG_DATA_COLUMNS_ENUM.love_song_sub_type];
         const total_weeks_in_top_10 = song[SONG_DATA_COLUMNS_ENUM.total_weeks_in_top_10];
 

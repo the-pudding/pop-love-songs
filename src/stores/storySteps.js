@@ -279,7 +279,7 @@ const stepsWithoutText = {
 				adjacentAnnotations: [
 					{
 						song: "Blinding Lights",
-						year: 2020,
+						year: 2019,
 						rightAlign: true,
 						noWrapTitle: true,
 						audioFile: "blinding-lights"
@@ -387,7 +387,7 @@ const stepsWithoutText = {
 			...VISUAL_ENCODING_BLANK_STATE,
 			songAnnotations: {
 				offsetAnnotations: [
-					{ song: "You've Really Got A Hold On Me", year: 1963, audioFile: "youve-really-got-a-hold-on-me" },
+					{ song: "You've Really Got A Hold On Me", year: 1962, audioFile: "youve-really-got-a-hold-on-me" },
 					{ song: "Creep", year: 1994, audioFile: "creep" },
 					{ song: "In My Feelings", year: 2018, audioFile: "in-my-feelings" }
 				]
@@ -434,7 +434,7 @@ const stepsWithoutText = {
 			...VISUAL_ENCODING_BLANK_STATE,
 			songAnnotations: {
 				offsetAnnotations: [
-					{ song: "I Will Survive", year: 1979, audioFile: "i-will-survive" },
+					{ song: "I Will Survive", year: 1978, audioFile: "i-will-survive" },
 					{ song: "So What", year: 2008, audioFile: "so-what" },
 					{
 						song: "Good 4 U",

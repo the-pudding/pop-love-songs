@@ -23,7 +23,7 @@
 	$: dimmed = !!$playing && (!audioFile || $playing.audioFile !== audioFile);
 
 	$: displaySongName = alternateTitle || formatSongTitleForDisplay(song[SONG_DATA_COLUMNS_ENUM.song]);
-	$: rawYear = song[SONG_DATA_COLUMNS_ENUM.date_as_decimal];
+	$: rawYear = song[SONG_DATA_COLUMNS_ENUM.hot_100_debut_date_as_decimal];
 	$: year = $viewport.isSmallish ? abbreviateYearForDisplay(rawYear) : formatYearForDisplay(rawYear);
 	$: performerNames = formatPerformersForDisplay(
 		getArrayOfPerformers(song)
@@ -32,7 +32,7 @@
 	$: weeksInTop10 = song[SONG_DATA_COLUMNS_ENUM.total_weeks_in_top_10];
 	$: weeksLabel = `${weeksInTop10 === 1 ? 'week' : 'weeks'} in Top 10`;
 
-	$: ariaLabel = `"${displaySongName}" by ${performerNames} (released ${Math.floor(rawYear)})${$currentStoryStep.showTotalWeeksInTop10InSongInfo ? `, ${weeksInTop10} ${weeksLabel}` : ''}`
+	$: ariaLabel = `"${displaySongName}" by ${performerNames} (first appeared on the Hot 100 in ${Math.floor(rawYear)})${$currentStoryStep.showTotalWeeksInTop10InSongInfo ? `, ${weeksInTop10} ${weeksLabel}` : ''}`
 </script>
 
 <!-- For more efficient screen reading UX, we hve the audio player (when it exists) provide the aria-label, rather than having to land first on the parent with the aria-label, then descend to the button -->
@@ -43,7 +43,7 @@
 				bind:playerFocused
 				{ariaLabel}
 				songName={song[SONG_DATA_COLUMNS_ENUM.song]}
-				year={song[SONG_DATA_COLUMNS_ENUM.date_as_decimal]}
+				year={song[SONG_DATA_COLUMNS_ENUM.hot_100_debut_date_as_decimal]}
 				loveSongType={song[SONG_DATA_COLUMNS_ENUM.love_song_sub_type]}
 				audioFile={audioFile}
 			/>
@@ -61,7 +61,7 @@
 				bind:playerFocused
 				{ariaLabel}
 				songName={song[SONG_DATA_COLUMNS_ENUM.song]}
-				year={song[SONG_DATA_COLUMNS_ENUM.date_as_decimal]}
+				year={song[SONG_DATA_COLUMNS_ENUM.hot_100_debut_date_as_decimal]}
 				loveSongType={song[SONG_DATA_COLUMNS_ENUM.love_song_sub_type]}
 				audioFile={audioFile} 
 			/>

@@ -29,7 +29,7 @@ seven types of love song, or none.
 |---|---|
 | All text, including captions and methods | `src/data/copy.js` |
 | Song data | `src/data/pop-love-songs-data.json` |
-| Date range of the chart | `MIN_DATE` and `MAX_DATE` in `src/data/songs-data.js` |
+| Date range of the chart | `MIN_DATE` (earliest debut) and `MAX_DATE` (last chart week) in `src/data/songs-data.js` |
 | Steps of the story: order, filters, example songs | `src/stores/storySteps.js` |
 | Love song types, their codes and colors | `src/data/data-constants.js` |
 | Share of love songs per decade | `src/stores/aggregateSnakeChartPositions.js` |
@@ -45,7 +45,7 @@ One row per song, in order of date:
 ["Elvis Presley|The Jordanaires|", "Hard Headed Woman", 1958.59, 3, 2]
 ```
 
-Performers (each followed by `|`), title, date the song entered the Top 10 (as a decimal year), love song type (0 is a
+Performers (each followed by `|`), title, date the song first appeared on the Hot 100 (its chart debut, as a decimal year), love song type (0 is a
 non-love song, see `LOVE_SONG_TYPE_CONSTANTS`), and total weeks in the Top 10.
 
 ### Updating the data
@@ -58,8 +58,9 @@ Every figure in the text comes from `src/data/copy-figures.json`, written beside
 ### Things to know about the data
 
 - The piece's label codes (0-7, no Platonic Love) are not the data repo's `label_code`, which has an extra Platonic Love type (6) that shifts the last two. `piece.py` writes Platonic Love as 0 (non-love song).
-- Rows are positional arrays, not objects. Field order is set by `SONG_DATA_COLUMNS_ENUM` in `src/data/data-constants.js`: performers, title, date, type, weeks in Top 10.
-- `MAX_DATE` in `src/data/songs-data.js` is the last chart week, not the last song's entry date.
+- Rows are positional arrays, not objects. Field order is set by `SONG_DATA_COLUMNS_ENUM` in `src/data/data-constants.js`: performers, title, Hot 100 debut date (`hot_100_debut_date_as_decimal`), type, weeks in Top 10.
+- A song's date is its Hot 100 debut, even when it reached the Top 10 years later: a Christmas standard sits at its original release, with all its Top 10 weeks.
+- `MIN_DATE` in `src/data/songs-data.js` is the earliest debut, read from the data; `MAX_DATE` is the last chart week, typed by hand, not the last song's debut.
 
 ## Setup
 
