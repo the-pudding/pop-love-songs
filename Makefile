@@ -1,4 +1,4 @@
-PHONY: github pudding
+.PHONY: github aws-sync aws-cache pudding
 
 github:
 	rm -rf docs
