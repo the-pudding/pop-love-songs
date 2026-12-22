@@ -272,14 +272,15 @@ const stepsWithoutText = {
 		},
 		visualEncodings: {
 			...VISUAL_ENCODING_BLANK_STATE,
-			// Since we're introducing (and pointing out) sorting here, it's key that they are nicely herded
+			// The bubbles are sorted into bands here, so it's key that they are nicely herded. (The note pointing out sorting
+			// is now on pursuitHasNoEffect, whose aggregate chart draws areas, not bubbles, so it needs no herding.)
 			forceXStrength: 10,
 			forceYStrength: 3,
 			songAnnotations: {
 				adjacentAnnotations: [
 					{
 						song: "Blinding Lights",
-						year: 2019,
+						year: 2020,
 						rightAlign: true,
 						noWrapTitle: true,
 						audioFile: "blinding-lights"

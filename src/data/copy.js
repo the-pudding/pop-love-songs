@@ -75,7 +75,7 @@ export default {
 			title:
 				"Besides what you did by hand and with an LLM, where did you get your data?",
 			paragraphs: [
-				`From <a href=https://github.com/utdata/rwd-billboard-data/blob/main/data-out/hot-100-current.csv target=_blank>this scrape of weekly Billboard Hot 100 rankings</a> we looked at songs from ${f.firstChartMonth} to the chart of ${f.lastChartDate}. Weeks that scrape is missing or gets wrong, and the last ${f.lastWeeksFromSecondScrape} weeks, come from <a href=https://github.com/mhollingshead/billboard-hot-100 target=_blank>a second scrape</a>; <a href=https://github.com/davidnmora/hot100 target=_blank>our cleaned weekly table</a> combines the two. There are ${f.songs} songs. Each sits on the timeline at the week it first appeared on the Hot 100. A song that re-entered the chart years later, such as a Christmas standard, sits at its original debut, with all its Top 10 weeks. Those still in the Top 10 in ${f.lastChartMonth} will keep adding weeks.`,
+				`From <a href=https://github.com/utdata/rwd-billboard-data/blob/main/data-out/hot-100-current.csv target=_blank>this scrape of weekly Billboard Hot 100 rankings</a> we looked at songs from ${f.firstChartMonth} to the chart of ${f.lastChartDate}. Weeks that scrape is missing or gets wrong, and the last ${f.lastWeeksFromSecondScrape} weeks, come from <a href=https://github.com/mhollingshead/billboard-hot-100 target=_blank>a second scrape</a>; <a href=https://github.com/davidnmora/hot100 target=_blank>our cleaned weekly table</a> combines the two. There are ${f.songs} songs. Each sits on the timeline at the week it first appeared on the Hot 100. A song that re-entered the chart years later, such as a Christmas standard, sits at its original debut, with all its Top 10 weeks. Just one song breaks that rule: <span class=song-title>Blinding Lights</span>, which debuted in the last weeks of December 2019, is placed at the first chart week of 2020. Those still in the Top 10 in ${f.lastChartMonth} will keep adding weeks.`,
 				"We used GPT to split out individual artists from the credit of each song (and did the newest ones by hand). We merged some names where there was variation in the same artist’s name or spelling (eg Jay-Z and JAY-Z)."
 			]
 		},
@@ -122,7 +122,7 @@ export default {
 				`All ${f.serenadeSongsWords} Serenade category love songs spread across a horizontal timeline from ${f.firstYear} to ${f.lastYear}, thinning out from the 2000s on.`
 		},
 		anAggSnakeChartMakesBoomerBobSeemRight: {
-			copy: `To see, here are the <span class=serenade>Serenades</span> compared to <span class=not-a-love-song>all other Billboard Top 10 hits</span>. The proportion of love songs in the 1960s was <b>${f.serenadeShare1960s}</b>. In the 2020s, it’s <b>${f.serenadeShare2020s}</b>. That’s down by nearly a quarter (and the 2010s were even worse)! So, was Boomer Bob right? Are love songs, in fact, dying?`,
+			copy: `To see, here are the <span class=serenade>Serenades</span> compared to <span class=not-a-love-song>all other Billboard Top 10 hits</span>. The proportion of love songs in the 1960s was <b>${f.serenadeShare1960s}</b>. In the 2020s, it’s <b>${f.serenadeShare2020s}</b>. That’s ${f.serenadeDrop1960sTo2020s} (and the 2010s were even worse)! So, was Boomer Bob right? Are love songs, in fact, dying?`,
 			figCaption:
 				"Chart of the proportion of songs that are Serenades vs all other songs, where Serenades decrease from SIXTIES_PERCENT% in the 60s to MODERN_PERCENT% in the 2020s, dropping after the 1990s to a low point in the 2010s."
 		},
@@ -147,7 +147,7 @@ export default {
 				`All ${f.heartacheSongsWords} Heartache category love songs spread across a horizontal timeline from ${f.firstYear} to ${f.lastYear}, thinning out in the 2000s before picking up again. Three playable songs are labeled.`
 		},
 		heartacheComparedToSerenade: {
-			copy: `Pop is even more heartbroken than it is in love: <span class=heartache>Heartache</span> takes up more Top 10 spots than <span class=serenade>Serenades</span> in almost every decade. And it’s been surging in the 2020s, with hits like <span class=song-title>Blinding Lights</span> by The Weeknd, which spent ${f.blindingLightsWeeks} weeks in the Top 10. Note: for each decade, love song types are sorted vertically by popularity (which is why <span class=serenade>Serenades</span> jump above <span class=heartache>Heartache</span> in the 2000s).`,
+			copy: `Pop is even more heartbroken than it is in love: <span class=heartache>Heartache</span> takes up more Top 10 spots than <span class=serenade>Serenades</span> in every decade. And it’s been surging in the 2020s, with hits like <span class=song-title>Blinding Lights</span> by The Weeknd, which spent ${f.blindingLightsWeeks} weeks in the Top 10.`,
 			figCaption:
 				"Chart of the proportion of songs that are Serenades, Heartache and all other songs, where each song is an individual bubble. One playable Heartache category love song is annotated."
 		},
@@ -162,7 +162,7 @@ export default {
 				`All ${f.pursuitSongsWords} Pursuit category love songs spread across a horizontal timeline from ${f.firstYear} to ${f.lastYear}, appearing to remain fairly constant in popularity over time. Three playable songs are labeled.`
 		},
 		pursuitHasNoEffect: {
-			copy: "These <span class=pursuit>Pursuit</span> songs remain fairly steady over time, so the love song is still in decline and Boomer Bob remains right. I mean, what aspects of love could you sing about beyond <span class=pursuit>new love</span>, <span class=serenade>true love</span>, and <span class=heartache>heartbreak</span>?",
+			copy: "These <span class=pursuit>Pursuit</span> songs remain fairly steady over time, so the love song is still in decline and Boomer Bob remains right. I mean, what aspects of love could you sing about beyond <span class=pursuit>new love</span>, <span class=serenade>true love</span>, and <span class=heartache>heartbreak</span>? Note: for each decade, love song types are sorted vertically by popularity (which is why <span class=pursuit>Pursuit</span> edges above <span class=serenade>Serenades</span> in the 2010s).",
 			figCaption:
 				"Chart of the proportion of love songs (with Pursuit included) vs all other songs, where the total popularity of all love songs decreases from SIXTIES_PERCENT% in the 60s to MODERN_PERCENT% in the 2020s, dropping most sharply after the 1990s."
 		},

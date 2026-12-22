@@ -60,6 +60,7 @@ Every figure in the text comes from `src/data/copy-figures.json`, written beside
 - The piece's label codes (0-7, no Platonic Love) are not the data repo's `label_code`, which has an extra Platonic Love type (6) that shifts the last two. `piece.py` writes Platonic Love as 0 (non-love song).
 - Rows are positional arrays, not objects. Field order is set by `SONG_DATA_COLUMNS_ENUM` in `src/data/data-constants.js`: performers, title, Hot 100 debut date (`hot_100_debut_date_as_decimal`), type, weeks in Top 10.
 - A song's date is its Hot 100 debut, even when it reached the Top 10 years later: a Christmas standard sits at its original release, with all its Top 10 weeks.
+- One exception, an editorial choice of this piece: `src/data/date-overrides.csv` (song, performer, piece_date, reason) places "Blinding Lights" (debut 2019-12-14) at 2020-01-04. `make piece` in the data repo reads the file, checks each row (a song in the piece, a chart week from its debut to 8 weeks after) and applies it to the display date only.
 - `MIN_DATE` in `src/data/songs-data.js` is the earliest debut, read from the data; `MAX_DATE` is the last chart week, typed by hand, not the last song's debut.
 
 ## Setup
