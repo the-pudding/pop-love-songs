@@ -5,7 +5,7 @@ The code behind [Is the Love Song Dying?](https://pudding.cool/2024/11/love-song
 seven types of love song, or none.
 
 - **First release (November 2024):** songs through September 2023, labeled by hand and with GPT-4o.
-- **December 2026 update:** 5,313 songs through the chart of December 19, 2026, all relabeled with Claude Sonnet 5.5.
+- **December 2026 update:** 5,311 songs through the chart of December 19, 2026, all relabeled with Claude Sonnet 5.5.
 
 ## Where the data comes from
 
