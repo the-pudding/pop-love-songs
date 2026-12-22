@@ -1,5 +1,4 @@
 import { derived } from "svelte/store";
-import viewport from "./viewport";
 
 import { svgCoordsForLoveSongTypes } from "./aggregateSnakeChartPositions";
 import { LOVE_SONG_TYPE_CONSTANTS } from "$data/data-constants";
@@ -38,9 +37,4 @@ export const svgCoordsForSnakeChartOutline = derived(
 			return coordinateObjectWithMaxY1ForTimeRegion;
 		});
 	}
-);
-
-export const snakeChartOutlinePathGenerator = derived(
-	[viewport],
-	([$viewport]) => createSVGPathGenerator($viewport)
 );

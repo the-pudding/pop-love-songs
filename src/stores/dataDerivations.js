@@ -6,8 +6,7 @@ import {
 } from "$data/data-constants";
 import {
 	getArrayOfPerformers,
-	onlyShowOneDecimalPlaceIfLessThan10,
-	songInAnnotations
+	onlyShowOneDecimalPlaceIfLessThan10
 } from "$data/data-utils.js";
 import {
 	selectedSong,
@@ -147,21 +146,4 @@ export const selectedSongsData = derived(songIsSelected, ($songIsSelected) =>
 
 export const visibleSongsData = derived(songIsVisible, ($songIsVisible) =>
 	songsData.filter((song, index) => $songIsVisible[index])
-);
-
-// Annotations
-
-export const annotatedSongsData = derived(
-	[visibleSongsData, currentStoryStep],
-	([$visibleSongsData, $currentStoryStep]) => {
-		const { adjacentAnnotations = [], offsetAnnotations = [] } =
-			$currentStoryStep.visualEncodings.songAnnotations;
-		if (!adjacentAnnotations.length && !offsetAnnotations.length) {
-			return [];
-		}
-		return $visibleSongsData.filter(({ song }) =>
-			songInAnnotations(song, $currentStoryStep.visualEncodings.songAnnotations)
-		);
-	},
-	[]
 );

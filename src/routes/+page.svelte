@@ -6,8 +6,6 @@
 	import copy from "$data/copy.js";
 	import version from "$utils/version.js";
 
-	export let data;
-
 	version();
 
 	const preloadFont = [
@@ -19,7 +17,6 @@
 
 	const { title, description, url, keywords } = copy;
 	setContext("copy", copy);
-	setContext("data", data.data);
 </script>
 
 <Meta {title} {description} {url} {preloadFont} {keywords} />
