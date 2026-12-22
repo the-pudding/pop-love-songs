@@ -7,7 +7,8 @@
 		"build": "vite build",
 		"preview": "vite preview",
 		"lint": "prettier --check --plugin-search-dir=. .",
-		"format": "prettier --write --plugin-search-dir=. ."
+		"format": "prettier --write --plugin-search-dir=. .",
+		"check:copy": "node tasks/check-copy.js"
 	},
 	"devDependencies": {
 		"@sveltejs/adapter-static": "2.0.3",
