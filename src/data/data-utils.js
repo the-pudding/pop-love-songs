@@ -28,8 +28,6 @@ export const onlyShowOneDecimalPlaceIfLessThan10 = (number) => {
 
 export const formatYearForDisplay = (year) => {
 	return Math.floor(year);
-	// const shortNumber = Math.floor(year % 100);
-	// return `'${shortNumber > 9 ? shortNumber : "0" + shortNumber}`;
 };
 
 export const abbreviateYearForDisplay = (year) => {

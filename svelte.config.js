@@ -12,11 +12,6 @@ const config = {
 	preprocess,
 	kit: {
 		adapter: adapterStatic()
-	},
-	vitePlugin: {
-		// experimental: {
-		// 	inspector: { holdMode: true },
-		// }
 	}
 };
 

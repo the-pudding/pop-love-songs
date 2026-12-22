@@ -644,9 +644,6 @@ export const storySteps = unprocessedStorySteps.map((step) => ({
 		step.visualEncodings.calculateXForcePosition === getXPositionFromTime
 }));
 
-// Export steps as a CSV for easy editing in Excel
-// console.log(storySteps.map((step, i) => `${i}) ${step.text}`).join("\n"));
-
 export const currentStoryStepIndex = writable(0);
 
 export const TOTAL_STORY_STEPS = storySteps.length;

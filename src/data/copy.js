@@ -1,9 +1,5 @@
 // All the text of the piece. Edit it here: this file is the source of truth.
 //
-// The first release of the piece (November 2024) pulled its text from a Google Doc instead:
-// https://docs.google.com/document/d/1d91fsbTEka05gGgrNgZARjCbX0ANM8C_FWB-9gqPgeE/edit
-// That doc is no longer connected to the code and does not have the later changes.
-//
 // The text may contain HTML. Love song types are styled by class name (e.g. <span class=serenade>), see app.css.
 // In a figCaption, SIXTIES_PERCENT and MODERN_PERCENT are replaced with the percentages on the chart (see figCaption.js).
 //

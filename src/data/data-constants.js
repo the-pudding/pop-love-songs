@@ -11,11 +11,11 @@ export const SONG_DATA_COLUMNS_ENUM = {
 export const LOVE_SONG_TYPE_TO_DISPLAY_TEXT_MAP = {
 	0: "Non-love song",
 	1: "Serenade",
-	2: "Heartache", // changed from "Longing & Heartbreak"
+	2: "Heartache",
 	3: "It's Complicated",
-	4: "Pursuit", // changed from "Courtship & Anticipation"
+	4: "Pursuit",
 	5: "Good Riddance",
-	6: "Sexual Confidence", // changed from "Sexual Conquest"
+	6: "Sexual Confidence",
 	7: "Love Song for the Self"
 };
 export const LOVE_SONG_TYPE_CONSTANTS = {
@@ -29,10 +29,7 @@ export const LOVE_SONG_TYPE_CONSTANTS = {
 	loveSongForTheSelf: 7
 };
 
-// Note: This is bug-central: when you set an integer as a key, it gets converted to a string.
-// Oddly, JS also converts an attempt to access with obj[0] to obj["0"] LOL, so it kinda works.
-// ... except when you try to do things like Object.keys to get the keys, which will return strings.
-// I'll try and pre-empt this by doing any such conversion here, carefully.
+// Object keys are strings: Object.keys/entries on these maps return "0".."7", not numbers.
 export const LOVE_SONG_TYPE_COLOR_MAP = {
 	// Note: colors are all hex values, so we can easily tack on opacity later when needed
 	[LOVE_SONG_TYPE_CONSTANTS.notALoveSong]: variables.color["not-a-love-song"],
@@ -67,9 +64,7 @@ export const ACCESSIBLY_CONTRASTING_COLOR_MAP = {
 };
 
 export const TEXT_SHADOW_COLOR_MAP = {
-	// We don't need it for this color (and didn't set it in the variables.json file)
-	// [LOVE_SONG_TYPE_CONSTANTS.notALoveSong]:
-	// 	variables.color["text-shadow"]["not-a-love-song"],
+	// No entry for notALoveSong: variables.json defines no text-shadow color for it
 	[LOVE_SONG_TYPE_CONSTANTS.serenade]:
 		variables.color["text-shadow"]["serenade"],
 	[LOVE_SONG_TYPE_CONSTANTS.heartache]:
