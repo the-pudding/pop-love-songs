@@ -5,6 +5,7 @@
 		LOVE_SONG_TYPE_TO_DISPLAY_TEXT_MAP,
 		LOVE_SONG_TYPE_CONSTANTS
 	} from "$data/data-constants";
+	import { getArrayOfPerformers } from "$data/data-utils";
 	import songsData from "$data/songs-data.js";
 
 	const loveSongType = (song) => {
@@ -32,9 +33,7 @@
 
 	const stringifyDatum = ({ song }) => [
 		escapeCsvField(song[SONG_DATA_COLUMNS_ENUM.song]),
-		escapeCsvField(
-			song[SONG_DATA_COLUMNS_ENUM.performers_list_str].replace(/\|$/, "")
-		),
+		escapeCsvField(getArrayOfPerformers(song).join("|")),
 		loveSongType(song),
 
 		song[SONG_DATA_COLUMNS_ENUM.hot_100_debut_date_as_decimal],

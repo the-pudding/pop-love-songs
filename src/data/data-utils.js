@@ -5,20 +5,24 @@ import {
 import { MIN_DATE } from "./songs-data";
 
 export const PERFORMER_LIST_DELIMITER = "|";
-export const getArrayOfPerformers = (song) => {
-	const performers_list_str = song[SONG_DATA_COLUMNS_ENUM.performers_list_str];
-	return performers_list_str
-		? performers_list_str
-				.split(PERFORMER_LIST_DELIMITER)
-				.filter((p) => p !== "")
-		: [];
-};
+// A leader's own band is listed after the leader with this mark: "Kool|& The Gang|" (written by tasks/receive-data.js).
+const OWN_BAND_MARK = "& ";
+const listedPerformers = (song) =>
+	(song[SONG_DATA_COLUMNS_ENUM.performers_list_str] || "")
+		.split(PERFORMER_LIST_DELIMITER)
+		.filter((p) => p !== "");
 
-export const formatPerformersForDisplay = (performers) =>
-	performers
-		.map(
-			(performer, index) =>
-				`${performer}${index < performers.length - 1 ? ", " : ""}`
+/** Every artist on the song, for search and highlighting: ["Kool", "The Gang"]. */
+export const getArrayOfPerformers = (song) =>
+	listedPerformers(song).map((p) =>
+		p.startsWith(OWN_BAND_MARK) ? p.slice(OWN_BAND_MARK.length) : p
+	);
+
+/** The song's artists as text, a band joined to its leader: "Stevie Nicks, Tom Petty & The Heartbreakers". */
+export const formatPerformersForDisplay = (song) =>
+	listedPerformers(song)
+		.map((p, index) =>
+			index === 0 ? p : p.startsWith(OWN_BAND_MARK) ? ` ${p}` : `, ${p}`
 		)
 		.join("");
 

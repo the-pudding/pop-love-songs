@@ -4,8 +4,7 @@
 		abbreviateYearForDisplay,
 		formatPerformersForDisplay,
 		formatSongTitleForDisplay,
-		formatYearForDisplay,
-		getArrayOfPerformers
+		formatYearForDisplay
 	} from "$data/data-utils";
 	import { textShadow } from "$utils/styling";
 	import viewport from "$stores/viewport";
@@ -33,7 +32,7 @@
 	$: year = $viewport.isSmallish
 		? abbreviateYearForDisplay(rawYear)
 		: formatYearForDisplay(rawYear);
-	$: performerNames = formatPerformersForDisplay(getArrayOfPerformers(song));
+	$: performerNames = formatPerformersForDisplay(song);
 
 	$: weeksInTop10 = song[SONG_DATA_COLUMNS_ENUM.total_weeks_in_top_10];
 	$: weeksLabel = `${weeksInTop10 === 1 ? "week" : "weeks"} in Top 10`;

@@ -8,6 +8,8 @@
 //   labels/data/labels_checked.csv       model and human labels, for the accuracy figures
 //   charts/data/songs_top20.csv          the charts' own spelling of song and performer
 //   charts/data/hot100.csv, build.json   the chart weeks
+//   artists/data/build/song_artists_top20.csv   who is on each song (artist_id, position, role)
+//   artists/data/curated/artists.csv            each artist's name
 //
 // pop-love-songs-data.json: ["Performer|Performer|", title, debut as a decimal year, label code, weeks in the Top 10],
 // by date. A song's date is its chart debut, its first week anywhere on the Hot 100, even when it reached the Top 10
@@ -18,13 +20,10 @@
 // Date overrides are an editorial choice of this piece: src/data/date-overrides.csv (song, performer, piece_date,
 // reason). Each moves one song's date to a later chart week, at most 8 weeks after its debut.
 //
-// Performer lists, in tasks/receive-data, first hit wins:
-//   1. published-performers.csv: the first release's list for the same song, then for the same credit (it has hand
-//      fixes that the next file lacks)
-//   2. performer-lists-first-release.csv: the first release's list per credit
-//   3. performer-lists-new.csv: credits since then. A credit in none of them stops the script: add it here.
-// They are looked up by the charts' performer, then 2 and 3 by the shown credit. performer-additions.csv then appends
-// artists that only the shown credit names.
+// Performers are the data repo's artists, in billing order, each under its one standard name (P. Diddy and Puff Daddy
+// are both Diddy). A leader's own band is a separate artist there (Kool, The Gang). The piece keeps both, so each can be
+// searched, and writes the band with OWN_BAND_MARK ("Kool|& The Gang|") so the text shows "Kool & The Gang".
+// src/data/data-utils.js reads the mark.
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -35,12 +34,12 @@ const UPSTREAM = path.resolve(
 	process.env.FOUNDATIONAL_DATA ||
 		path.join(ROOT, "../foundational-billboard-hits-data")
 );
-const INPUTS = path.join(ROOT, "tasks/receive-data");
 const OUT = path.join(ROOT, "src/data/pop-love-songs-data.json");
 const FIGURES = path.join(ROOT, "src/data/copy-figures.json");
 const OVERRIDES = path.join(ROOT, "src/data/date-overrides.csv");
 
 const MAX_OVERRIDE_WEEKS = 8;
+const OWN_BAND_MARK = "& ";
 
 // The piece's codes. The data repo's label_code differs: there 6 is Platonic Love, 7 Sexual Confidence, 8 Love Song for
 // the Self. The piece has no Platonic Love: it counts as a non-love song.
@@ -76,7 +75,6 @@ const readCsv = (file, columns) => {
 	return rows;
 };
 const upstream = (file, columns) => readCsv(path.join(UPSTREAM, file), columns);
-const input = (file, columns) => readCsv(path.join(INPUTS, file), columns);
 
 /** Rows by a column that must not repeat. */
 function index(rows, key, name) {
@@ -228,70 +226,42 @@ function applyDateOverrides(songs) {
 }
 
 function addPerformers(songs) {
-	const published = index(
-		input("published-performers.csv", ["song_id", "performers"]),
-		"song_id",
-		"published-performers.csv"
+	const names = new Map(
+		upstream("artists/data/curated/artists.csv", ["artist_id", "name"]).map(
+			(d) => [d.artist_id, d.name]
+		)
 	);
-	// the list most of a credit's published songs have
-	const byCredit = new Map();
-	for (const [performer, theirs] of group(songs, (d) => d.performer)) {
-		const lists = theirs
-			.map((d) => published.get(d.id)?.performers)
-			.filter((list) => list !== undefined);
-		const counts = [
-			...rollup(
-				lists,
-				(v) => v.length,
-				(list) => list
-			)
-		];
-		if (counts.length)
-			byCredit.set(performer, counts.sort((a, b) => b[1] - a[1])[0][0]);
-	}
-	const [old, recent] = [
-		"performer-lists-first-release.csv",
-		"performer-lists-new.csv"
-	].map((file) =>
-		index(input(file, ["performer", "performers_list_str"]), "performer", file)
+	const onSong = group(
+		upstream("artists/data/build/song_artists_top20.csv", [
+			"song_id",
+			"artist_id",
+			"position",
+			"role"
+		]),
+		(d) => d.song_id
 	);
-	const list = (source, credit) => source.get(credit)?.performers_list_str;
-
-	const additions = input("performer-additions.csv", [
-		"song_id",
-		"add_performers",
-		"reason"
-	]);
-	const added = index(additions, "song_id", "performer-additions.csv");
-	const ids = new Set(songs.map((d) => d.id));
-	const bad = additions.filter((d) => !ids.has(d.song_id) || !d.reason.trim());
-	if (bad.length)
-		stop(
-			`performer-additions.csv: every song_id once, a Top 10 song, with a reason; check ${bad.map((d) => d.song_id).join("; ")}`
-		);
-
-	const unlisted = new Set();
 	for (const d of songs) {
-		const performers =
-			published.get(d.id)?.performers ??
-			byCredit.get(d.performer) ??
-			list(old, d.performer) ??
-			list(recent, d.performer) ??
-			// credits the charts run together (`DrakeFeaturingFuture`) are listed under the shown credit
-			list(old, d.credit) ??
-			list(recent, d.credit);
-		if (performers === undefined) {
-			unlisted.add(d.performer);
-			continue;
+		const artists = onSong.get(d.id);
+		if (!artists)
+			stop(
+				`song_artists_top20.csv has no "${d.id}": run make artists in the data repo`
+			);
+		const seen = new Set();
+		const performers = [];
+		for (const a of [...artists].sort((x, y) => x.position - y.position)) {
+			const name = names.get(a.artist_id);
+			if (!name) stop(`artists.csv has no "${a.artist_id}"`);
+			if (name.includes("|") || name.startsWith(OWN_BAND_MARK))
+				stop(`the artist name "${name}" cannot be written in a performer list`);
+			// one name once: a song billed several ways lists an artist per billing
+			if (seen.has(name)) continue;
+			seen.add(name);
+			// a band is marked only right after its leader
+			const ownBand = a.role === "own band" && performers.length > 0;
+			performers.push((ownBand ? OWN_BAND_MARK : "") + name);
 		}
-		d.performers = performers + (added.get(d.id)?.add_performers ?? "");
-		if (!d.performers.endsWith("|"))
-			stop(`"${d.id}": the performer list "${d.performers}" must end with |`);
+		d.performers = performers.map((name) => `${name}|`).join("");
 	}
-	if (unlisted.size)
-		stop(
-			`add to tasks/receive-data/performer-lists-new.csv: ${[...unlisted].sort().join("; ")}`
-		);
 }
 
 // ---------- the figures in the text ----------

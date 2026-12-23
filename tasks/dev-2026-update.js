@@ -188,7 +188,11 @@ const norm = (s) =>
 		.trim();
 const tokens = (s) => new Set(norm(s).split(" ").filter(Boolean));
 const subset = (a, b) => [...a].every((x) => b.has(x));
-const performers = (r) => r[PERF].split("|").filter(Boolean);
+// a leader's own band is written "& The Gang" (see tasks/receive-data.js)
+const performers = (r) =>
+	r[PERF].split("|")
+		.filter(Boolean)
+		.map((p) => p.replace(/^& /, ""));
 const firstPerformer = (r) => norm(performers(r)[0] || "");
 const performerText = (r) => performers(r).join(", ");
 const MONTHS = [

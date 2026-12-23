@@ -5,8 +5,7 @@
 	} from "$data/data-constants";
 	import {
 		formatPerformersForDisplay,
-		formatYearForDisplay,
-		getArrayOfPerformers
+		formatYearForDisplay
 	} from "$data/data-utils";
 	import { SONG_SEARCH_INPUT_ID } from "$utils/searchBar";
 
@@ -36,9 +35,7 @@
 	$: searchResults = $selectedSongsData
 		.map(({ song, songIndex }) => {
 			const songName = song[SONG_DATA_COLUMNS_ENUM.song];
-			const performerNames = formatPerformersForDisplay(
-				getArrayOfPerformers(song)
-			);
+			const performerNames = formatPerformersForDisplay(song);
 			const year = formatYearForDisplay(
 				song[SONG_DATA_COLUMNS_ENUM.hot_100_debut_date_as_decimal]
 			);
