@@ -7,7 +7,7 @@ export const MIN_DATE = Math.min(
 	...rawSongsData.map(
 		(row) => row[SONG_DATA_COLUMNS_ENUM.hot_100_debut_date_as_decimal]
 	)
-); // 1958.59, the first chart week (1958-08-04)
+); // 1958.59, the first chart week (1958-08-02 in the data)
 export const MAX_DATE = 2026.99; // last chart week in the data: 2026-12-26 (year + day of year / 365, to 2 places)
 
 // Wrap each array in an object (to which force simulation will attach properties)
