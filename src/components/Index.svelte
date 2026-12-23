@@ -9,8 +9,8 @@
 	import OpeningComment from "./story-steps/OpeningComment.svelte";
 	import TitleCard from "./story-steps/TitleCard.svelte";
 	import StoryStepNavigationAndText from "./story-steps/StoryStepNavigationAndText.svelte";
-	import FooterEquivalentEndThingy from "./story-steps/FooterEquivalentEndThingy.svelte"
-	
+	import FooterEquivalentEndThingy from "./story-steps/FooterEquivalentEndThingy.svelte";
+
 	import Annotations from "./viz/annotations/Annotations.svelte";
 	import SongTooltip from "./viz/SongTooltip.svelte";
 
@@ -18,15 +18,19 @@
 
 	import viewport from "$stores/viewport";
 	import { playing } from "$stores/audio.js";
-	import { currentStoryStep, currentStoryStepIndex, showSearchBars } from "$stores/storySteps";
+	import {
+		currentStoryStep,
+		currentStoryStepIndex,
+		showSearchBars
+	} from "$stores/storySteps";
 	import { loadRemainingImages, loadFirstImage } from "./story-steps/images";
 	import Figure from "./figure/Figure.svelte";
 	import StoryStepProgressDashes from "./story-steps/StoryStepProgressDashes.svelte";
-	
-	let ready = false
+
+	let ready = false;
 	onMount(async () => {
 		await loadFirstImage();
-		
+
 		ready = true;
 		loadRemainingImages();
 	});
@@ -43,10 +47,10 @@
 		<StoryStepProgressDashes />
 
 		{#if $currentStoryStep.showOpeningComment}
-				<OpeningComment />
+			<OpeningComment />
 		{/if}
 		<StoryStepNavigationAndText />
-		
+
 		{#if $showSearchBars}
 			<InteractivityControlsAndFilters />
 		{/if}
@@ -54,7 +58,7 @@
 		<Figure>
 			<SnakeAndBubbleChart />
 		</Figure>
-			
+
 		{#if $currentStoryStep.showHeadlinesAboutLoveSongDecline}
 			<HeadlinesAboutLoveSongDecline />
 		{:else if $currentStoryStep.showTitleCard}
@@ -66,6 +70,9 @@
 		<Annotations />
 		<SongTooltip />
 
-		<Audio audioFile={$playing?.audioFile} onComplete={() => $playing = undefined} />
+		<Audio
+			audioFile={$playing?.audioFile}
+			onComplete={() => ($playing = undefined)}
+		/>
 	</article>
 {/if}

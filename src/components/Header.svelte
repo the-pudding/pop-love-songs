@@ -8,12 +8,14 @@
 
 <header>
 	<div
-		class="wordmark" 
-		style:padding-top={$mq.desktop ? '32px' : '6px'}
-		style:max-width={$viewport.isSmallish ? '10em' : '14em'}
+		class="wordmark"
+		style:padding-top={$mq.desktop ? "32px" : "6px"}
+		style:max-width={$viewport.isSmallish ? "10em" : "14em"}
 	>
-		<a href="https://pudding.cool" aria-label="The Pudding - home" target="_self"
-			>{@html wordmark}</a
+		<a
+			href="https://pudding.cool"
+			aria-label="The Pudding - home"
+			target="_self">{@html wordmark}</a
 		>
 	</div>
 </header>

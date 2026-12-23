@@ -49,8 +49,7 @@ export default {
 			]
 		},
 		{
-			title:
-				`[SPOILER ALERT] How did you come up with your ${f.loveSongTypesWords} love song types?`,
+			title: `[SPOILER ALERT] How did you come up with your ${f.loveSongTypesWords} love song types?`,
 			paragraphs: [
 				"By hand. We started with a grid made of two questions:",
 				"love-song-type-matrix-attempt.png",
@@ -85,8 +84,7 @@ export default {
 		}
 	],
 	dataDownloadButtonFlag: "DATA_DOWNLOAD_BUTTON:",
-	dataDownloadFileName:
-		`Love song categories for Billboard Top 10 hits, ${f.firstYear} - ${f.lastChartMonth}, from The Pudding`,
+	dataDownloadFileName: `Love song categories for Billboard Top 10 hits, ${f.firstYear} - ${f.lastChartMonth}, from The Pudding`,
 	commentText: {
 		boomerBobComment:
 			"They don't make love songs like they used to… Nowadays it's just sex, drugs and me me me!!!",
@@ -108,18 +106,15 @@ export default {
 		},
 		allTheBillboardHitsInAMonoChromeCluster: {
 			copy: `Here are all ${f.songsRounded} Billboard Top 10 hits from ${f.firstYear} to ${f.lastChartMonth}. Each bubble <span class=in-text-bubble-example></span> is a song. The bigger the bubble, the longer it spent in the Top 10. <button class=modalTrigger>Learn more about our methods.</button>`,
-			figCaption:
-				`All ${f.songsRoundedWords} Billboard Top 10 hits from ${f.firstYear} to ${f.lastChartMonth} represented as randomly distributed bubbles, each sized by how long it spent in the Top 10. Four songs are labeled.`
+			figCaption: `All ${f.songsRoundedWords} Billboard Top 10 hits from ${f.firstYear} to ${f.lastChartMonth} represented as randomly distributed bubbles, each sized by how long it spent in the Top 10. Four songs are labeled.`
 		},
 		highlightSerenadesWithinCluster: {
 			copy: `These are the ${f.serenadeSongs} Top 10 hits we think Boomer Bob would <i>definitely</i> consider love songs. They’re all unmistakably about romantic love and devotion, sung from one person to another. Let’s call these <span class=serenade>Serenades</span>.`,
-			figCaption:
-				`Highlighting the ${f.serenadeSongsWords} classic love songs, also called “Serenades,” within the ${f.songsThousandsWords} Billboard Top 10 hits, all represented as randomly distributed bubbles, with four playable love songs annotated.`
+			figCaption: `Highlighting the ${f.serenadeSongsWords} classic love songs, also called “Serenades,” within the ${f.songsThousandsWords} Billboard Top 10 hits, all represented as randomly distributed bubbles, with four playable love songs annotated.`
 		},
 		serenadesAreIndeedDying: {
 			copy: "If you spread these <span class=serenade>Serenades</span> on a timeline, they <i>do</i> appear to decline… but by how much?",
-			figCaption:
-				`All ${f.serenadeSongsWords} Serenade category love songs spread across a horizontal timeline from ${f.firstYear} to ${f.lastYear}, thinning out from the 2000s on.`
+			figCaption: `All ${f.serenadeSongsWords} Serenade category love songs spread across a horizontal timeline from ${f.firstYear} to ${f.lastYear}, thinning out from the 2000s on.`
 		},
 		anAggSnakeChartMakesBoomerBobSeemRight: {
 			copy: `To see, here are the <span class=serenade>Serenades</span> compared to <span class=not-a-love-song>all other Billboard Top 10 hits</span>. The proportion of love songs in the 1960s was <b>${f.serenadeShare1960s}</b>. In the 2020s, it’s <b>${f.serenadeShare2020s}</b>. That’s ${f.serenadeDrop1960sTo2020s} (and the 2010s were even worse)! So, was Boomer Bob right? Are love songs, in fact, dying?`,
@@ -143,8 +138,7 @@ export default {
 		},
 		introducingHeartache: {
 			copy: "<span class=performer>Taylor Swift and The Supremes, ever the love-lorn crooners, top the <span class=heartache>Heartache</span> category. <span class=desktop-only>(Explore all the artists with the search bar, where they’re sorted by how many of their songs fall in this category.)</span>",
-			figCaption:
-				`All ${f.heartacheSongsWords} Heartache category love songs spread across a horizontal timeline from ${f.firstYear} to ${f.lastYear}, thinning out in the 2000s before picking up again. Three playable songs are labeled.`
+			figCaption: `All ${f.heartacheSongsWords} Heartache category love songs spread across a horizontal timeline from ${f.firstYear} to ${f.lastYear}, thinning out in the 2000s before picking up again. Three playable songs are labeled.`
 		},
 		heartacheComparedToSerenade: {
 			copy: `Pop is even more heartbroken than it is in love: <span class=heartache>Heartache</span> takes up more Top 10 spots than <span class=serenade>Serenades</span> in every decade. And it’s been surging in the 2020s, with hits like <span class=song-title>Blinding Lights</span> by The Weeknd, which spent ${f.blindingLightsWeeks} weeks in the Top 10.`,
@@ -158,8 +152,7 @@ export default {
 		},
 		introducingPursuit: {
 			copy: "But we’re just getting started... How about when you love someone, and it  <i>might </i> become something more? You just spotted someone, your heart is beating fast, and who KNOWS where this thing might lead? It might be time for a little <span class=pursuit>Pursuit</span>.",
-			figCaption:
-				`All ${f.pursuitSongsWords} Pursuit category love songs spread across a horizontal timeline from ${f.firstYear} to ${f.lastYear}, appearing to remain fairly constant in popularity over time. Three playable songs are labeled.`
+			figCaption: `All ${f.pursuitSongsWords} Pursuit category love songs spread across a horizontal timeline from ${f.firstYear} to ${f.lastYear}, appearing to remain fairly constant in popularity over time. Three playable songs are labeled.`
 		},
 		pursuitHasNoEffect: {
 			copy: "These <span class=pursuit>Pursuit</span> songs remain fairly steady over time, so the love song is still in decline and Boomer Bob remains right. I mean, what aspects of love could you sing about beyond <span class=pursuit>new love</span>, <span class=serenade>true love</span>, and <span class=heartache>heartbreak</span>? Note: for each decade, love song types are sorted vertically by popularity (which is why <span class=pursuit>Pursuit</span> edges above <span class=serenade>Serenades</span> in the 2010s).",
@@ -168,8 +161,7 @@ export default {
 		},
 		introducingItsComplicated: {
 			copy: "From our perspective: a lot, if you’re willing to explore the messier side of romance. What about when a relationship isn’t clearly good <i>or</i> bad? Maybe you fight constantly. Maybe they’re unfaithful. But you still try to make it work, because... well, <span class=its-complicated>It's Complicated</span>!",
-			figCaption:
-				`All ${f.itsComplicatedSongsWords} It’s Complicated category love songs spread across a horizontal timeline from ${f.firstYear} to ${f.lastYear}, generally more popular since the 1980s. Three playable songs are labeled.`
+			figCaption: `All ${f.itsComplicatedSongsWords} It’s Complicated category love songs spread across a horizontal timeline from ${f.firstYear} to ${f.lastYear}, generally more popular since the 1980s. Three playable songs are labeled.`
 		},
 		itsComplicatedDoesNotTipTheScales: {
 			copy: "Can this angsty genre save the love song? No, but we’re getting closer!",
@@ -178,8 +170,7 @@ export default {
 		},
 		introducingGoodRiddance: {
 			copy: "What about those songs where the relationship  <i>is </i> clearly over, but the songwriter’s heartbreak has resurrected into... righteous power? They’re not crying, they’re yelling “<span class=good-riddance>Good Riddance</span>!”",
-			figCaption:
-				`All ${f.goodRiddanceSongsWords} Good Riddance category love songs spread across a horizontal timeline from ${f.firstYear} to ${f.lastYear}, largely increasing in popularity starting in the 2000s. Three playable songs are labeled.`
+			figCaption: `All ${f.goodRiddanceSongsWords} Good Riddance category love songs spread across a horizontal timeline from ${f.firstYear} to ${f.lastYear}, largely increasing in popularity starting in the 2000s. Three playable songs are labeled.`
 		},
 		goodRiddanceDoesNotTipTheScale: {
 			copy: "With the predominantly modern <span class=good-riddance>Good Riddance</span> love song added to the mix, maybe love is not dead -- it’s just a little wounded.",
@@ -188,8 +179,7 @@ export default {
 		},
 		introducingLoveSongForTheSelf: {
 			copy: "We’ve ventured  <i>very</i> far from the <span class=serenade>Serenade</span>. Far enough to find its reincarnation: songs where heartbreak turns love back onto the OG, yourself. “You don't love me? That’s ok, because I do! In fact, I’ll buy <i>myself</i> flowers…”",
-			figCaption:
-				`All ${f.loveSongForTheSelfSongsWords} Love Song for the Self category love songs spread across a horizontal timeline from ${f.firstYear} to ${f.lastYear}, generally sparse until the 2000s. Three playable songs are labeled.`
+			figCaption: `All ${f.loveSongForTheSelfSongsWords} Love Song for the Self category love songs spread across a horizontal timeline from ${f.firstYear} to ${f.lastYear}, generally sparse until the 2000s. Three playable songs are labeled.`
 		},
 		loveSongForTheSelfInContext: {
 			copy: `This women-pioneered <span class=love-song-for-the-self>Love Song for the Self</span> is the most modern of all the genres. And while it’s not written <i>to</i> a lover, it’s often written in <i>reaction to</i> romantic rejection. Count it, and we’re neck and neck with Boomer Bob’s day: <b>${f.withLoveSongForTheSelfShare1960s}</b> then, <b>${f.withLoveSongForTheSelfShare2020s}</b> now. But there’s one kind of love song we’ve been saving for last...`,
@@ -198,8 +188,7 @@ export default {
 		},
 		introducingSexualConfidence: {
 			copy: "What about songs that get a little steamy? Think artists like Ludacris, Nicki Minaj and Drake, who top this category that’s all about getting into bed with someone. Ah, the <span class=sexual-confidence>Sexual Confidence</span>!",
-			figCaption:
-				`All ${f.sexualConfidenceSongsWords} Sexual Confidence category love songs spread across a horizontal timeline from ${f.firstYear} to ${f.lastYear}, generally increasing from the 1970s, with a peak in the 2000s. Three playable songs are labeled.`
+			figCaption: `All ${f.sexualConfidenceSongsWords} Sexual Confidence category love songs spread across a horizontal timeline from ${f.firstYear} to ${f.lastYear}, generally increasing from the 1970s, with a peak in the 2000s. Three playable songs are labeled.`
 		},
 		didSexualConfidenceTipTheScales: {
 			copy: "As Boomers bemoan, these <span class=sexual-confidence>Sexual Confidence</span> songs exploded in popularity, eclipsing even the <span class=serenade>Serenade</span> to become the biggest love song type of the 2000s. It may not be the love Boomer Bob had in mind, but it’s a side of love all the same. So now let’s return to our central question: Is the love song dying?",

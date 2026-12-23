@@ -19,27 +19,55 @@
 		return w.slice(0, n).join(" ") + (w.length > n ? "…" : "");
 	};
 	const TIERS = [
-		{ tier: 1, title: "Story text changed", note: "What readers see in the text boxes. Read these first." },
-		{ tier: 2, title: "Only the picture changed", note: "The text is the same, but the chart’s numbers, the example songs or the step’s place in the story changed." },
-		{ tier: 3, title: "Only the screen-reader description changed", note: "The hidden description of the chart (figure caption) that screen readers read aloud." }
+		{
+			tier: 1,
+			title: "Story text changed",
+			note: "What readers see in the text boxes. Read these first."
+		},
+		{
+			tier: 2,
+			title: "Only the picture changed",
+			note: "The text is the same, but the chart’s numbers, the example songs or the step’s place in the story changed."
+		},
+		{
+			tier: 3,
+			title: "Only the screen-reader description changed",
+			note: "The hidden description of the chart (figure caption) that screen readers read aloud."
+		}
 	];
 	const stepsByTier = (t) => r.steps.filter((s) => s.tier === t);
 	const annText = (a) => {
 		const bits = [];
-		if (a.changes.includes("added")) bits.push(`new example song (labelled at ${a.after.year})`);
-		if (a.changes.includes("removed")) bits.push(`example song removed (was labelled at ${a.before.year})`);
-		if (a.changes.includes("year")) bits.push(`now looked up at ${a.after.year}, was ${a.before.year}`);
-		if (a.changes.includes("type")) bits.push(`its type is now ${name(a.after.type)}, was ${name(a.before.type)}`);
-		if (a.changes.includes("weeks")) bits.push(`weeks in the Top 10 on hover: ${a.before.weeks} → ${a.after.weeks}`);
+		if (a.changes.includes("added"))
+			bits.push(`new example song (labelled at ${a.after.year})`);
+		if (a.changes.includes("removed"))
+			bits.push(`example song removed (was labelled at ${a.before.year})`);
+		if (a.changes.includes("year"))
+			bits.push(`now looked up at ${a.after.year}, was ${a.before.year}`);
+		if (a.changes.includes("type"))
+			bits.push(
+				`its type is now ${name(a.after.type)}, was ${name(a.before.type)}`
+			);
+		if (a.changes.includes("weeks"))
+			bits.push(
+				`weeks in the Top 10 on hover: ${a.before.weeks} → ${a.after.weeks}`
+			);
 		if (a.changes.includes("missing")) bits.push("NOT FOUND in today’s data");
 		return bits.join("; ");
 	};
-	const typeList = (codes) => (codes.length === 7 ? "all seven love-song types" : codes.map(name).join(", "));
+	const typeList = (codes) =>
+		codes.length === 7
+			? "all seven love-song types"
+			: codes.map(name).join(", ");
 
 	// ---- claims the text makes, checked ----
 	const ca = claims.after;
 	const cb = claims.before;
-	const tops = (list, n) => list.slice(0, n).map((p) => `${p.name} (${p.songs})`).join(", ");
+	const tops = (list, n) =>
+		list
+			.slice(0, n)
+			.map((p) => `${p.name} (${p.songs})`)
+			.join(", ");
 	const claimRows = [
 		{
 			where: "Heartache step",
@@ -68,19 +96,27 @@
 		{
 			where: "Sexual Confidence caption",
 			text: "“one of the least popular … in the 1960s, grows to become the most popular one in the 2000s, and shrinks again in the 2020s”",
-			holds: ca.sexualConfidenceRankByPeriod[0] >= 5 && ca.sexualConfidenceRankByPeriod[4] === 1 && ca.sexualConfidenceRankByPeriod[6] > 1,
+			holds:
+				ca.sexualConfidenceRankByPeriod[0] >= 5 &&
+				ca.sexualConfidenceRankByPeriod[4] === 1 &&
+				ca.sexualConfidenceRankByPeriod[6] > 1,
 			evidence: `Its rank among the seven love-song types, period by period: ${ca.sexualConfidenceRankByPeriod.join(", ")}.`
 		},
 		{
 			where: "Heartache intro",
 			text: "“Taylor Swift and The Supremes … top the Heartache category”",
-			holds: ca.topHeartache[0].name === "Taylor Swift" && ca.topHeartache[1].name === "The Supremes" && ca.topHeartache[1].songs > ca.topHeartache[2].songs,
+			holds:
+				ca.topHeartache[0].name === "Taylor Swift" &&
+				ca.topHeartache[1].name === "The Supremes" &&
+				ca.topHeartache[1].songs > ca.topHeartache[2].songs,
 			evidence: `Most Heartache songs: ${tops(ca.topHeartache, 4)}.`
 		},
 		{
 			where: "Sexual Confidence intro",
 			text: "“artists like Ludacris, Nicki Minaj and Drake, who top this category”",
-			holds: ["Ludacris", "Nicki Minaj", "Drake"].every((n) => ca.topSexualConfidence.slice(0, 3).some((p) => p.name === n)),
+			holds: ["Ludacris", "Nicki Minaj", "Drake"].every((n) =>
+				ca.topSexualConfidence.slice(0, 3).some((p) => p.name === n)
+			),
 			evidence: `Most Sexual Confidence songs: ${tops(ca.topSexualConfidence, 4)}.`
 		},
 		{
@@ -99,24 +135,47 @@
 
 	// ---- section 3: bands ----
 	const topChanges = bands.changes.slice(0, 12);
-	const highlight = bands.changes.slice(0, 6).map((c) => ({ type: c.type, period: c.period }));
-	const loveSeries = [{ code: "love", before: bands.totalLove.before, after: bands.totalLove.after }];
-	const loveType = [{ code: "love", name: "All seven love-song types together", color: "#b9b9b9" }];
+	const highlight = bands.changes
+		.slice(0, 6)
+		.map((c) => ({ type: c.type, period: c.period }));
+	const loveSeries = [
+		{
+			code: "love",
+			before: bands.totalLove.before,
+			after: bands.totalLove.after
+		}
+	];
+	const loveType = [
+		{
+			code: "love",
+			name: "All seven love-song types together",
+			color: "#b9b9b9"
+		}
+	];
 	const heartacheOver = ca.heartacheAboveSerenade.length;
 	const big = bands.changes[0];
-	const maxRound = bands.changes.reduce((m, c) => (Math.abs(c.thisRound) > Math.abs(m.thisRound) ? c : m), bands.changes[0]);
+	const maxRound = bands.changes.reduce(
+		(m, c) => (Math.abs(c.thisRound) > Math.abs(m.thisRound) ? c : m),
+		bands.changes[0]
+	);
 
 	// ---- section 4: dating ----
 	const binMax = Math.max(...dating.bins.map((b) => b.songs));
 	const bl = dating.blindingLights;
 	const xmasMoves = dating.bigMoves.filter((m) => m.christmas);
 	const xmasPeriods = [...new Set(xmasMoves.map((m) => m.newPeriod))];
-	const yearChanges = r.annotations.changes.filter((a) => a.draftYear && a.after && a.draftYear !== a.after.year);
-	const figureChangesThisRound = figures.rows.filter((f) => f.draft.length && f.draft.some((d) => d !== f.after));
+	const yearChanges = r.annotations.changes.filter(
+		(a) => a.draftYear && a.after && a.draftYear !== a.after.year
+	);
+	const figureChangesThisRound = figures.rows.filter(
+		(f) => f.draft.length && f.draft.some((d) => d !== f.after)
+	);
 
 	// ---- section 5: songs ----
 	const added = Object.fromEntries(songs.added.map((g) => [g.reason, g]));
-	const mMax = Math.max(...songs.relabelMatrix.flatMap((row, i) => row.filter((_, j) => j !== i)));
+	const mMax = Math.max(
+		...songs.relabelMatrix.flatMap((row, i) => row.filter((_, j) => j !== i))
+	);
 	const offDiag = songs.relabelMatrix
 		.flatMap((row, i) => row.map((v, j) => ({ v, i, j })))
 		.filter((c) => c.i !== c.j)
@@ -150,19 +209,23 @@
 		pursuitSongsWords: "Pursuit songs, in words (caption)",
 		goodRiddanceSongsWords: "Good Riddance songs, in words (caption)",
 		sexualConfidenceSongsWords: "Sexual Confidence songs, in words (caption)",
-		loveSongForTheSelfSongsWords: "Love Song for the Self songs, in words (caption)",
+		loveSongForTheSelfSongsWords:
+			"Love Song for the Self songs, in words (caption)",
 		serenadeSongs: "Number of Serenades (step 5)",
 		serenadeDrop1960sTo2020s: "Serenades’ fall, in words (step 7)",
 		serenadeShare1960s: "Serenades’ share, 1958–69 (step 7)",
 		serenadeShare2020s: "Serenades’ share, 2020s (step 7)",
 		withHeartacheShare1960s: "Serenade + Heartache share, 1958–69 (step 13)",
 		withHeartacheShare2020s: "Serenade + Heartache share, 2020s (step 13)",
-		withLoveSongForTheSelfShare1960s: "Six types (all but Sexual Confidence), 1958–69 (step 21)",
-		withLoveSongForTheSelfShare2020s: "Six types (all but Sexual Confidence), 2020s (step 21)"
+		withLoveSongForTheSelfShare1960s:
+			"Six types (all but Sexual Confidence), 1958–69 (step 21)",
+		withLoveSongForTheSelfShare2020s:
+			"Six types (all but Sexual Confidence), 2020s (step 21)"
 	};
 	const check = Object.fromEntries(figures.checks.map((c) => [c.key, c]));
 	const mismatches = figures.textVsChart.filter((x) => !x.agrees);
-	const mismatchText = (x) => `the text says ${x.text} for the ${x.period}, but the chart prints ${x.chart} (the exact share is ${x.exact}%; the chart adds a sliver for empty bands, which tips it over the rounding line)`;
+	const mismatchText = (x) =>
+		`the text says ${x.text} for the ${x.period}, but the chart prints ${x.chart} (the exact share is ${x.exact}%; the chart adds a sliver for empty bands, which tips it over the rounding line)`;
 </script>
 
 <svelte:head>
@@ -175,63 +238,159 @@
 	<header>
 		<p class="kicker">Internal review page · not linked from the piece</p>
 		<h1>What changed in “Is the Love Song Dying?”</h1>
-		<p class="dek">For David and Michelle, before you re-review the piece. Everything below compares the piece as it is now with the version readers see today.</p>
+		<p class="dek">
+			For David and Michelle, before you re-review the piece. Everything below
+			compares the piece as it is now with the version readers see today.
+		</p>
 		<div class="baseline">
-			<strong>Compared with:</strong> {meta.before.label}, last changed <strong>{meta.before.date}</strong> (commit {meta.before.commit}), with data through {meta.before.dataThrough}.
-			On {meta.before.checkedOn} the song data inside <a href={meta.before.liveUrl}>pudding.cool’s page</a> matched that release song for song, and all of its text matched too. None of the 2026 work has been published there yet, including the December 20 draft.
+			<strong>Compared with:</strong>
+			{meta.before.label}, last changed <strong>{meta.before.date}</strong>
+			(commit {meta.before.commit}), with data through {meta.before
+				.dataThrough}. On {meta.before.checkedOn} the song data inside
+			<a href={meta.before.liveUrl}>pudding.cool’s page</a> matched that release
+			song for song, and all of its text matched too. None of the 2026 work has been
+			published there yet, including the December 20 draft.
 		</div>
 	</header>
 
 	<nav aria-label="Sections">
-		<a href="#summary">Summary</a><a href="#reread">What to re-read</a><a href="#bands">Band chart</a><a href="#dating">Dating rule</a><a href="#songs">Songs</a><a href="#figures">Figures in the text</a><a href="#unchanged">What did not change</a><a href="#loose-ends">Loose ends</a>
+		<a href="#summary">Summary</a><a href="#reread">What to re-read</a><a
+			href="#bands">Band chart</a
+		><a href="#dating">Dating rule</a><a href="#songs">Songs</a><a
+			href="#figures">Figures in the text</a
+		><a href="#unchanged">What did not change</a><a href="#loose-ends"
+			>Loose ends</a
+		>
 	</nav>
 
 	<!-- 1 -->
 	<section id="summary">
 		<h2>1. Summary</h2>
 		<div class="tiles">
-			<div class="tile"><div class="tl">Songs</div><div class="tv">{fmtInt(h.songsBefore)} → {fmtInt(h.songsAfter)}</div></div>
-			<div class="tile"><div class="tl">Songs added</div><div class="tv">{fmtInt(h.added)}</div></div>
-			<div class="tile"><div class="tl">Duplicates merged</div><div class="tv">{fmtInt(h.mergedRows)}</div></div>
-			<div class="tile"><div class="tl">Songs re-dated</div><div class="tv">{fmtInt(h.redated)}</div></div>
-			<div class="tile"><div class="tl">Labels changed</div><div class="tv">{fmtInt(h.relabelled)}</div></div>
-			<div class="tile"><div class="tl">Steps to re-read</div><div class="tv">{h.stepsToReread} of {h.stepsTotal}</div></div>
+			<div class="tile">
+				<div class="tl">Songs</div>
+				<div class="tv">{fmtInt(h.songsBefore)} → {fmtInt(h.songsAfter)}</div>
+			</div>
+			<div class="tile">
+				<div class="tl">Songs added</div>
+				<div class="tv">{fmtInt(h.added)}</div>
+			</div>
+			<div class="tile">
+				<div class="tl">Duplicates merged</div>
+				<div class="tv">{fmtInt(h.mergedRows)}</div>
+			</div>
+			<div class="tile">
+				<div class="tl">Songs re-dated</div>
+				<div class="tv">{fmtInt(h.redated)}</div>
+			</div>
+			<div class="tile">
+				<div class="tl">Labels changed</div>
+				<div class="tv">{fmtInt(h.relabelled)}</div>
+			</div>
+			<div class="tile">
+				<div class="tl">Steps to re-read</div>
+				<div class="tv">{h.stepsToReread} of {h.stepsTotal}</div>
+			</div>
 		</div>
 		<p>
-			The piece now runs to {figures.rows.find((f) => f.key === "lastChartMonth").after} instead of {meta.before.dataThrough}: {fmtInt(h.addedNew)} songs reached the Top 10 since then, and {fmtInt(h.mergedRows)} songs that the 2024 data counted twice (once per billing) are now one song each. Every song was relabelled with a newer AI model; {fmtInt(h.relabelled)} of the {fmtInt(h.compared)} songs in both versions ({h.relabelledPct}%) got a different type, and for {fmtInt(h.loveFlip)} of them the change was between love song and not.
-			Each song now sits at the first week it appeared anywhere on the Hot 100 (its <em>debut</em>), not its first week in the Top 10, so {fmtInt(h.redated)} songs moved earlier, most by a few weeks.
+			The piece now runs to {figures.rows.find(
+				(f) => f.key === "lastChartMonth"
+			).after} instead of {meta.before.dataThrough}: {fmtInt(h.addedNew)} songs reached
+			the Top 10 since then, and {fmtInt(h.mergedRows)} songs that the 2024 data
+			counted twice (once per billing) are now one song each. Every song was relabelled
+			with a newer AI model; {fmtInt(h.relabelled)} of the {fmtInt(h.compared)} songs
+			in both versions ({h.relabelledPct}%) got a different type, and for {fmtInt(
+				h.loveFlip
+			)} of them the change was between love song and not. Each song now sits at
+			the first week it appeared anywhere on the Hot 100 (its <em>debut</em>),
+			not its first week in the Top 10, so {fmtInt(h.redated)} songs moved earlier,
+			most by a few weeks.
 		</p>
 		<p>
-			The conclusion holds: all love songs took {fmtPct(ca.allLove1960s)} of Top 10 weeks in 1958–69 and {fmtPct(ca.allLove2020s)} in the 2020s (2024 release: {fmtPct(cb.allLove1960s)} and {fmtPct(cb.allLove2020s)}). But the chart’s bands changed order in {h.orderChangedPeriods} of 7 periods, Heartache now outranks Serenade in {heartacheOver} of 7, and {h.stepsTextChanged} steps have new wording.
+			The conclusion holds: all love songs took {fmtPct(ca.allLove1960s)} of Top
+			10 weeks in 1958–69 and {fmtPct(ca.allLove2020s)} in the 2020s (2024 release:
+			{fmtPct(cb.allLove1960s)} and {fmtPct(cb.allLove2020s)}). But the chart’s
+			bands changed order in {h.orderChangedPeriods} of 7 periods, Heartache now
+			outranks Serenade in {heartacheOver} of 7, and {h.stepsTextChanged} steps have
+			new wording.
 		</p>
 		<div class="rounds">
 			<div>
 				<h3>Changed December 20 <span class="tag draft">Dec 20</span></h3>
 				<ul>
-					<li>Every song relabelled from scratch (Claude Sonnet 5.5; the 2024 labels came from GPT-4o and by hand).</li>
-					<li>Data extended to the chart of {figures.rows.find((f) => f.key === "lastChartDate").after}, from a cleaned weekly chart table.</li>
-					<li>A bug fixed in how the bands were added up: the 2024 release left every song from {bands.leftOutByOldRule.years.join(", ")} out of the bands ({fmtInt(bands.leftOutByOldRule.songs)} songs, {bands.leftOutByOldRule.shareOfWeeks}% of all Top 10 weeks).</li>
-					<li>Love Song for the Self is now revealed before Sexual Confidence, which becomes the last type.</li>
-					<li>Text rewritten where the numbers changed; the methods rewritten; new example songs and audio for It’s Complicated.</li>
+					<li>
+						Every song relabelled from scratch (Claude Sonnet 5.5; the 2024
+						labels came from GPT-4o and by hand).
+					</li>
+					<li>
+						Data extended to the chart of {figures.rows.find(
+							(f) => f.key === "lastChartDate"
+						).after}, from a cleaned weekly chart table.
+					</li>
+					<li>
+						A bug fixed in how the bands were added up: the 2024 release left
+						every song from {bands.leftOutByOldRule.years.join(", ")} out of the
+						bands ({fmtInt(bands.leftOutByOldRule.songs)} songs, {bands
+							.leftOutByOldRule.shareOfWeeks}% of all Top 10 weeks).
+					</li>
+					<li>
+						Love Song for the Self is now revealed before Sexual Confidence,
+						which becomes the last type.
+					</li>
+					<li>
+						Text rewritten where the numbers changed; the methods rewritten; new
+						example songs and audio for It’s Complicated.
+					</li>
 				</ul>
 			</div>
 			<div>
 				<h3>Changed December 21–22 <span class="tag round">Dec 21–22</span></h3>
 				<ul>
-					<li>Chart fixes: a missing week (January 3, 2018) added, a week that never existed (December 30, 1961) removed, a wrong song name fixed, a blank artist filled in.</li>
-					<li>Song identity: billings of one record merged (Levitating, 34+35, Karma), different records of one name split (Neil Sedaka’s 1975 Breaking Up Is Hard To Do).</li>
-					<li>Dating rule: each song sits at its Hot 100 debut. One exception: Blinding Lights.</li>
-					<li>Every figure in the text now comes from the data; {fmtInt(h.round.weeksChanged)} songs’ Top 10 weeks changed; {h.round.relabelled ? `${h.round.relabelled} labels changed` : "no labels changed"}. Its effect on the bands is small: no band moved by more than {Math.abs(maxRound.thisRound).toFixed(1)} points ({name(maxRound.type)}, {maxRound.period}).</li>
+					<li>
+						Chart fixes: a missing week (January 3, 2018) added, a week that
+						never existed (December 30, 1961) removed, a wrong song name fixed,
+						a blank artist filled in.
+					</li>
+					<li>
+						Song identity: billings of one record merged (Levitating, 34+35,
+						Karma), different records of one name split (Neil Sedaka’s 1975
+						Breaking Up Is Hard To Do).
+					</li>
+					<li>
+						Dating rule: each song sits at its Hot 100 debut. One exception:
+						Blinding Lights.
+					</li>
+					<li>
+						Every figure in the text now comes from the data; {fmtInt(
+							h.round.weeksChanged
+						)} songs’ Top 10 weeks changed; {h.round.relabelled
+							? `${h.round.relabelled} labels changed`
+							: "no labels changed"}. Its effect on the bands is small: no band
+						moved by more than {Math.abs(maxRound.thisRound).toFixed(1)} points ({name(
+							maxRound.type
+						)}, {maxRound.period}).
+					</li>
 				</ul>
 			</div>
 		</div>
-		<p class="defs"><strong>Words used on this page.</strong> <em>Top 10 weeks</em>: the weeks a song spent in the Billboard Top 10, the piece’s measure of popularity. <em>Period</em>: 1958–69, then each decade. <em>Band</em>: one coloured layer of the chart, the share of a period’s Top 10 weeks held by one type. <em>Debut</em>: a song’s first week anywhere on the Hot 100. <em>Pts</em>: percentage points.</p>
+		<p class="defs">
+			<strong>Words used on this page.</strong> <em>Top 10 weeks</em>: the weeks
+			a song spent in the Billboard Top 10, the piece’s measure of popularity.
+			<em>Period</em>: 1958–69, then each decade. <em>Band</em>: one coloured
+			layer of the chart, the share of a period’s Top 10 weeks held by one type.
+			<em>Debut</em>: a song’s first week anywhere on the Hot 100. <em>Pts</em>:
+			percentage points.
+		</p>
 	</section>
 
 	<!-- 2 -->
 	<section id="reread">
 		<h2>2. What to re-read</h2>
-		<p>Every step whose text or picture changed, most important first, in story order within each group. Struck-through words were removed; underlined words were added. Step numbers are today’s.</p>
+		<p>
+			Every step whose text or picture changed, most important first, in story
+			order within each group. Struck-through words were removed; underlined
+			words were added. Step numbers are today’s.
+		</p>
 
 		{#each TIERS as tier}
 			{@const list = stepsByTier(tier.tier)}
@@ -244,31 +403,51 @@
 							<input type="checkbox" />
 							<span>
 								<strong>Step {s.number}</strong>
-								{#if s.text.after}<span class="quote">“{firstWords(s.text.after)}”</span>{:else}<span class="quote">(no text box)</span>{/if}
+								{#if s.text.after}<span class="quote"
+										>“{firstWords(s.text.after)}”</span
+									>{:else}<span class="quote">(no text box)</span>{/if}
 							</span>
 						</label>
 						<div class="tags">
-							{#if s.text.changed}<span class="tag {s.text.when}">Text · {WHEN[s.text.when]}</span>{/if}
-							{#if s.chart && s.chart.changed}<span class="tag pic">Chart numbers</span>{/if}
-							{#if s.annotations.length}<span class="tag pic">Example songs</span>{/if}
-							{#if s.moved}<span class="tag pic">Moved: was step {s.numberBefore}</span>{/if}
-							{#if s.caption.changed}<span class="tag cap">Screen-reader description · {WHEN[s.caption.when]}</span>{/if}
+							{#if s.text.changed}<span class="tag {s.text.when}"
+									>Text · {WHEN[s.text.when]}</span
+								>{/if}
+							{#if s.chart && s.chart.changed}<span class="tag pic"
+									>Chart numbers</span
+								>{/if}
+							{#if s.annotations.length}<span class="tag pic"
+									>Example songs</span
+								>{/if}
+							{#if s.moved}<span class="tag pic"
+									>Moved: was step {s.numberBefore}</span
+								>{/if}
+							{#if s.caption.changed}<span class="tag cap"
+									>Screen-reader description · {WHEN[s.caption.when]}</span
+								>{/if}
 						</div>
 						{#if s.text.changed}
 							<Diff diff={s.text.diff} />
 						{/if}
 						{#if s.chart && s.chart.changed}
 							<p class="chartline">
-								<strong>Love-song share the chart prints:</strong> 1958–69 {s.chart.sixtiesBefore}% → <strong>{s.chart.sixtiesAfter}%</strong>; 2020s {s.chart.modernBefore}% → <strong>{s.chart.modernAfter}%</strong>.
+								<strong>Love-song share the chart prints:</strong> 1958–69 {s
+									.chart.sixtiesBefore}% →
+								<strong>{s.chart.sixtiesAfter}%</strong>; 2020s {s.chart
+									.modernBefore}% → <strong>{s.chart.modernAfter}%</strong>.
 								{#if s.chart.typesBefore.join() !== s.chart.typesAfter.join()}
-									The chart now counts {typeList(s.chart.typesAfter)} (was {typeList(s.chart.typesBefore)}), because of the new reveal order.
+									The chart now counts {typeList(s.chart.typesAfter)} (was {typeList(
+										s.chart.typesBefore
+									)}), because of the new reveal order.
 								{:else}
 									Counts {typeList(s.chart.typesAfter)}.
 								{/if}
 							</p>
 						{/if}
 						{#each mismatches.filter((x) => x.step === s.key) as x}
-							<p class="warn"><strong>Text and chart disagree:</strong> {mismatchText(x)}.</p>
+							<p class="warn">
+								<strong>Text and chart disagree:</strong>
+								{mismatchText(x)}.
+							</p>
 						{/each}
 						{#if s.annotations.length}
 							<ul class="anns">
@@ -288,11 +467,25 @@
 			{/if}
 		{/each}
 
-		<h3>Methods (the “learn more” window) <span class="count">({h.methodsChanged} of {r.methods.length} sections changed)</span></h3>
+		<h3>
+			Methods (the “learn more” window) <span class="count"
+				>({h.methodsChanged} of {r.methods.length} sections changed)</span
+			>
+		</h3>
 		{#each r.methods.filter((m) => m.changed) as m}
 			<div class="card">
-				<label class="card-head"><input type="checkbox" /><span><strong>{m.title}</strong></span></label>
-				<div class="tags"><span class="tag {m.when}">{WHEN[m.when]}</span>{#if m.titleBefore && m.titleBefore !== m.title}<span class="tag cap">Was: “{m.titleBefore}”</span>{/if}<span class="tag cap">{m.wordsBefore} → {m.wordsAfter} words</span></div>
+				<label class="card-head"
+					><input type="checkbox" /><span><strong>{m.title}</strong></span
+					></label
+				>
+				<div class="tags">
+					<span class="tag {m.when}">{WHEN[m.when]}</span
+					>{#if m.titleBefore && m.titleBefore !== m.title}<span class="tag cap"
+							>Was: “{m.titleBefore}”</span
+						>{/if}<span class="tag cap"
+						>{m.wordsBefore} → {m.wordsAfter} words</span
+					>
+				</div>
 				<details>
 					<summary>Old and new text</summary>
 					<Diff diff={m.diff} />
@@ -304,24 +497,46 @@
 			<h3>Elsewhere</h3>
 			{#each r.otherText as o}
 				<div class="card">
-					<label class="card-head"><input type="checkbox" /><span><strong>{o.where === "dataDownloadFileName" ? "Name of the downloaded data file" : o.where}</strong></span></label>
-					<div class="tags"><span class="tag {o.when}">{WHEN[o.when]}</span></div>
+					<label class="card-head"
+						><input type="checkbox" /><span
+							><strong
+								>{o.where === "dataDownloadFileName"
+									? "Name of the downloaded data file"
+									: o.where}</strong
+							></span
+						></label
+					>
+					<div class="tags">
+						<span class="tag {o.when}">{WHEN[o.when]}</span>
+					</div>
 					<Diff diff={o.diff} />
 				</div>
 			{/each}
 		{/if}
-		<p class="note">Also reworded on December 21–22, outside the text file: the hover and screen-reader description of each song now says “first appeared on the Hot 100 in [year]” instead of “released [year]”.</p>
+		<p class="note">
+			Also reworded on December 21–22, outside the text file: the hover and
+			screen-reader description of each song now says “first appeared on the Hot
+			100 in [year]” instead of “released [year]”.
+		</p>
 
 		<h3>Claims in the text, checked against today’s data</h3>
 		<div class="table-wrap">
 			<table>
-				<thead><tr><th>Where</th><th>The text says</th><th>Holds?</th><th>What the data shows</th></tr></thead>
+				<thead
+					><tr
+						><th>Where</th><th>The text says</th><th>Holds?</th><th
+							>What the data shows</th
+						></tr
+					></thead
+				>
 				<tbody>
 					{#each claimRows as c}
 						<tr>
 							<td>{c.where}</td>
 							<td class="serif">{c.text}</td>
-							<td class="verdict {c.holds ? 'ok' : 'bad'}">{c.holds ? "✓ Yes" : "✗ No"}</td>
+							<td class="verdict {c.holds ? 'ok' : 'bad'}"
+								>{c.holds ? "✓ Yes" : "✗ No"}</td
+							>
 							<td>{c.evidence}</td>
 						</tr>
 					{/each}
@@ -333,24 +548,63 @@
 	<!-- 3 -->
 	<section id="bands">
 		<h2>3. The band chart, before and after</h2>
-		<h3 class="chart-title">Heartache now outranks Serenade in {heartacheOver === periods.length ? "every" : heartacheOver} period{heartacheOver === 1 || heartacheOver === periods.length ? "" : "s"}; the biggest single change is {name(big.type)} in the {big.period}, {fmtPct(big.before)} → {fmtPct(big.after)}</h3>
-		<p class="note">Share of each period’s Top 10 weeks, by type. Gray dashed line with hollow dots: the 2024 release. Coloured line with filled dots: now. Shaded columns mark the six biggest changes. On a computer, hover a dot for its values; the table below lists the largest changes.</p>
+		<h3 class="chart-title">
+			Heartache now outranks Serenade in {heartacheOver === periods.length
+				? "every"
+				: heartacheOver} period{heartacheOver === 1 ||
+			heartacheOver === periods.length
+				? ""
+				: "s"}; the biggest single change is {name(big.type)} in the {big.period},
+			{fmtPct(big.before)} → {fmtPct(big.after)}
+		</h3>
+		<p class="note">
+			Share of each period’s Top 10 weeks, by type. Gray dashed line with hollow
+			dots: the 2024 release. Coloured line with filled dots: now. Shaded
+			columns mark the six biggest changes. On a computer, hover a dot for its
+			values; the table below lists the largest changes.
+		</p>
 		<BandMultiples series={bands.series} {types} {periods} {highlight} />
 
-		<h3 class="chart-title">All love songs together: the rise from the 1960s to the 2020s is still there</h3>
-		<p class="note">The final steps’ picture. Share of Top 10 weeks held by all seven love-song types.</p>
+		<h3 class="chart-title">
+			All love songs together: the rise from the 1960s to the 2020s is still
+			there
+		</h3>
+		<p class="note">
+			The final steps’ picture. Share of Top 10 weeks held by all seven
+			love-song types.
+		</p>
 		<div class="narrow">
-			<BandMultiples series={loveSeries} types={loveType} {periods} columns={1} panelW={460} height={200} />
+			<BandMultiples
+				series={loveSeries}
+				types={loveType}
+				{periods}
+				columns={1}
+				panelW={460}
+				height={200}
+			/>
 		</div>
 
 		<h3>Largest changes</h3>
 		<div class="table-wrap">
 			<table class="num">
-				<thead><tr><th>Type</th><th class="left">Period</th><th>2024</th><th>Now</th><th>Change</th><th>Of which Dec 21–22</th></tr></thead>
+				<thead
+					><tr
+						><th>Type</th><th class="left">Period</th><th>2024</th><th>Now</th
+						><th>Change</th><th>Of which Dec 21–22</th></tr
+					></thead
+				>
 				<tbody>
 					{#each topChanges as c}
 						<tr>
-							<td class="left"><span class="dot" style="background:{color(c.type)}; border-color:{darken(color(c.type), 0.45)}" />{name(c.type)}</td>
+							<td class="left"
+								><span
+									class="dot"
+									style="background:{color(c.type)}; border-color:{darken(
+										color(c.type),
+										0.45
+									)}"
+								/>{name(c.type)}</td
+							>
 							<td class="left">{c.period}</td>
 							<td>{fmtPct(c.before)}</td>
 							<td>{fmtPct(c.after)}</td>
@@ -361,10 +615,20 @@
 				</tbody>
 			</table>
 		</div>
-		<p class="note">“Of which Dec 21–22” is the part of the change made by the December 21–22 round (mostly the dating rule); the rest came on December 20 (relabelling, new data, the band-total fix). The 2024 bands also left out every song from the last year of each period, which by itself shifted shares by up to a few points.</p>
+		<p class="note">
+			“Of which Dec 21–22” is the part of the change made by the December 21–22
+			round (mostly the dating rule); the rest came on December 20 (relabelling,
+			new data, the band-total fix). The 2024 bands also left out every song
+			from the last year of each period, which by itself shifted shares by up to
+			a few points.
+		</p>
 
 		<h3>Order of the bands, biggest first</h3>
-		<p class="note">In the piece, non-love songs always sit on top; the love-song bands below are sorted by size within each period. The order changed in {h.orderChangedPeriods} of 7 periods. Names in bold moved.</p>
+		<p class="note">
+			In the piece, non-love songs always sit on top; the love-song bands below
+			are sorted by size within each period. The order changed in {h.orderChangedPeriods}
+			of 7 periods. Names in bold moved.
+		</p>
 		<div class="table-wrap">
 			<table class="order">
 				<thead><tr><th>Period</th><th>2024 release</th><th>Now</th></tr></thead>
@@ -372,8 +636,32 @@
 					{#each bands.orderChanges as o}
 						<tr>
 							<td>{o.period}</td>
-							<td>{#each o.before as c, i}<span class="chip" class:moved={o.after[i] !== c}><span class="dot" style="background:{color(c)}; border-color:{darken(color(c), 0.45)}" />{i + 1}. {name(c)}</span>{/each}</td>
-							<td>{#each o.after as c, i}<span class="chip" class:moved={o.before[i] !== c}><span class="dot" style="background:{color(c)}; border-color:{darken(color(c), 0.45)}" />{i + 1}. {name(c)}</span>{/each}</td>
+							<td
+								>{#each o.before as c, i}<span
+										class="chip"
+										class:moved={o.after[i] !== c}
+										><span
+											class="dot"
+											style="background:{color(c)}; border-color:{darken(
+												color(c),
+												0.45
+											)}"
+										/>{i + 1}. {name(c)}</span
+									>{/each}</td
+							>
+							<td
+								>{#each o.after as c, i}<span
+										class="chip"
+										class:moved={o.before[i] !== c}
+										><span
+											class="dot"
+											style="background:{color(c)}; border-color:{darken(
+												color(c),
+												0.45
+											)}"
+										/>{i + 1}. {name(c)}</span
+									>{/each}</td
+							>
 						</tr>
 					{/each}
 				</tbody>
@@ -385,48 +673,110 @@
 	<section id="dating">
 		<h2>4. The dating rule</h2>
 		<p>
-			A song used to sit on the timeline at its first week in the Top 10; it now sits at its debut, its first week anywhere on the Hot 100. So nearly every song moved earlier, typically by about {dating.medianMoveWeeks} weeks. Songs that came back years later now sit at their original debut, carrying all their Top 10 weeks with them.
-			<strong>The Christmas-song effect:</strong> standards that reached the Top 10 only in recent Decembers (for example Jingle Bell Rock and Rockin’ Around The Christmas Tree) count differently: the {xmasMoves.length} of them in the table below, with {xmasMoves.map((m) => m.weeks).reduce((a, b) => a + b, 0)} Top 10 weeks between them, now count in the period they first charted ({xmasPeriods.join(", ")}) rather than the recent December they reached the Top 10.
+			A song used to sit on the timeline at its first week in the Top 10; it now
+			sits at its debut, its first week anywhere on the Hot 100. So nearly every
+			song moved earlier, typically by about {dating.medianMoveWeeks} weeks. Songs
+			that came back years later now sit at their original debut, carrying all their
+			Top 10 weeks with them.
+			<strong>The Christmas-song effect:</strong> standards that reached the Top
+			10 only in recent Decembers (for example Jingle Bell Rock and Rockin’
+			Around The Christmas Tree) count differently: the {xmasMoves.length} of them
+			in the table below, with {xmasMoves
+				.map((m) => m.weeks)
+				.reduce((a, b) => a + b, 0)} Top 10 weeks between them, now count in the
+			period they first charted ({xmasPeriods.join(", ")}) rather than the
+			recent December they reached the Top 10.
 		</p>
 		<p>
-			<strong>The one exception:</strong> Blinding Lights debuted on {bl.debut}, which would put it in the {bl.periodIfDebut}. All {bl.weeks} of its Top 10 weeks came in 2020 or later, so the piece places it at {bl.placedAt}, the first chart week of 2020, and it stays the 2020s example in the Heartache step (listed in <code>src/data/date-overrides.csv</code>).
+			<strong>The one exception:</strong> Blinding Lights debuted on {bl.debut},
+			which would put it in the {bl.periodIfDebut}. All {bl.weeks} of its Top 10
+			weeks came in 2020 or later, so the piece places it at {bl.placedAt}, the
+			first chart week of 2020, and it stays the 2020s example in the Heartache
+			step (listed in <code>src/data/date-overrides.csv</code>).
 		</p>
 
-		<h3 class="chart-title">Most songs moved earlier by a few weeks to a few months; {h.redatedOverAYear} moved more than a year</h3>
-		<p class="note">How far each of the {fmtInt(h.compared)} songs in both versions moved. Dates are stored to about 4 days, so “under a week” includes songs that did not move.</p>
-		<div class="bars" role="img" aria-label="How far songs moved: {dating.bins.map((b) => `${b.label}: ${b.songs} songs`).join('; ')}">
+		<h3 class="chart-title">
+			Most songs moved earlier by a few weeks to a few months; {h.redatedOverAYear}
+			moved more than a year
+		</h3>
+		<p class="note">
+			How far each of the {fmtInt(h.compared)} songs in both versions moved. Dates
+			are stored to about 4 days, so “under a week” includes songs that did not move.
+		</p>
+		<div
+			class="bars"
+			role="img"
+			aria-label="How far songs moved: {dating.bins
+				.map((b) => `${b.label}: ${b.songs} songs`)
+				.join('; ')}"
+		>
 			{#each dating.bins as b}
 				<div class="bar-row">
 					<div class="bar-label">{b.label}</div>
 					<div class="bar-track">
-						<div class="bar" style="width:{Math.max(0.4, (100 * b.songs) / binMax)}%" title="{b.label}: {fmtInt(b.songs)} songs ({fmtInt(b.earlier)} earlier, {fmtInt(b.later)} later)" />
+						<div
+							class="bar"
+							style="width:{Math.max(0.4, (100 * b.songs) / binMax)}%"
+							title="{b.label}: {fmtInt(b.songs)} songs ({fmtInt(
+								b.earlier
+							)} earlier, {fmtInt(b.later)} later)"
+						/>
 						<span class="bar-value">{fmtInt(b.songs)}</span>
 					</div>
 				</div>
 			{/each}
 		</div>
-		<p class="note">{fmtInt(dating.crossedPeriod.songs)} songs ({fmtInt(dating.crossedPeriod.weeks)} Top 10 weeks) changed period because of their new date. Biggest flows: {dating.crossedPeriod.flows.slice(0, 4).map((f) => `${f.from} → ${f.to}, ${f.songs} songs, ${f.weeks} weeks`).join("; ")}.</p>
+		<p class="note">
+			{fmtInt(dating.crossedPeriod.songs)} songs ({fmtInt(
+				dating.crossedPeriod.weeks
+			)} Top 10 weeks) changed period because of their new date. Biggest flows: {dating.crossedPeriod.flows
+				.slice(0, 4)
+				.map((f) => `${f.from} → ${f.to}, ${f.songs} songs, ${f.weeks} weeks`)
+				.join("; ")}.
+		</p>
 
 		<h3>Every song that moved more than a year</h3>
 		<div class="table-wrap">
 			<table class="num">
-				<thead><tr><th>Song</th><th>Was at</th><th>Now at</th><th>Years</th><th>Top 10 weeks</th><th class="left">Period</th></tr></thead>
+				<thead
+					><tr
+						><th>Song</th><th>Was at</th><th>Now at</th><th>Years</th><th
+							>Top 10 weeks</th
+						><th class="left">Period</th></tr
+					></thead
+				>
 				<tbody>
 					{#each dating.bigMoves as m}
 						<tr>
-							<td class="left"><span class="song">{m.title}</span><br /><span class="perf">{m.performers}</span></td>
+							<td class="left"
+								><span class="song">{m.title}</span><br /><span class="perf"
+									>{m.performers}</span
+								></td
+							>
 							<td>{m.oldMonth}</td>
 							<td>{m.newMonth}</td>
 							<td>{fmtSigned(m.years, "")}</td>
 							<td>{m.weeks}</td>
-							<td class="left">{m.oldPeriod === m.newPeriod ? m.newPeriod : `${m.oldPeriod} → ${m.newPeriod}`}</td>
+							<td class="left"
+								>{m.oldPeriod === m.newPeriod
+									? m.newPeriod
+									: `${m.oldPeriod} → ${m.newPeriod}`}</td
+							>
 						</tr>
 					{/each}
 				</tbody>
 			</table>
 		</div>
 		{#if dating.addedFarBack.length}
-			<p class="note">Also placed well before their first Top 10 week, but new since 2024 so not in the table: {dating.addedFarBack.map((a) => `${a.title} (${a.performers}), at ${a.newMonth}, first in the Top 10 ${a.firstTop10Month}`).join("; ")}.</p>
+			<p class="note">
+				Also placed well before their first Top 10 week, but new since 2024 so
+				not in the table: {dating.addedFarBack
+					.map(
+						(a) =>
+							`${a.title} (${a.performers}), at ${a.newMonth}, first in the Top 10 ${a.firstTop10Month}`
+					)
+					.join("; ")}.
+			</p>
 		{/if}
 	</section>
 
@@ -437,14 +787,60 @@
 			<table>
 				<thead><tr><th>Change</th><th>Songs</th><th>Why</th></tr></thead>
 				<tbody>
-					<tr><td>Added: new hits</td><td class="n">{fmtInt(added.new.songs.length)}</td><td>{added.new.label}.</td></tr>
-					<tr><td>Added: split</td><td class="n">{fmtInt(added.split.songs.length)}</td><td>{added.split.label}: {songs.split.map((s) => `${s.after[0].title} (${s.after[0].performers}), now ${s.after.map((a) => `${a.month}, ${a.weeks} weeks`).join(" and ")}`).join("; ")}.</td></tr>
-					{#if added.missing2024.songs.length}<tr><td>Added: missing in 2024</td><td class="n">{fmtInt(added.missing2024.songs.length)}</td><td>{added.missing2024.label}.</td></tr>{/if}
-					<tr><td>Merged</td><td class="n">{fmtInt(h.mergedRows)}</td><td>One record that the 2024 data counted twice because its billing changed; now one song with all its weeks.</td></tr>
-					<tr><td>Renamed</td><td class="n">{fmtInt(h.renamed)}</td><td>Same song; the chart source spells the title differently.</td></tr>
-					<tr><td>Removed</td><td class="n">{fmtInt(h.removed)}</td><td>{h.removed ? "See list below." : "No song from 2024 is missing today."}</td></tr>
-					<tr><td>Top 10 weeks changed</td><td class="n">{fmtInt(songs.weeksChangesCount)}</td><td>Mostly songs still charting in September 2023 that kept adding weeks; a few from the chart fixes.</td></tr>
-					<tr><td>Relabelled</td><td class="n">{fmtInt(h.relabelled)}</td><td>The December 20 relabelling of every song. The December 21–22 round changed {fmtInt(h.round.relabelled)} labels.</td></tr>
+					<tr
+						><td>Added: new hits</td><td class="n"
+							>{fmtInt(added.new.songs.length)}</td
+						><td>{added.new.label}.</td></tr
+					>
+					<tr
+						><td>Added: split</td><td class="n"
+							>{fmtInt(added.split.songs.length)}</td
+						><td
+							>{added.split.label}: {songs.split
+								.map(
+									(s) =>
+										`${s.after[0].title} (${s.after[0].performers}), now ${s.after.map((a) => `${a.month}, ${a.weeks} weeks`).join(" and ")}`
+								)
+								.join("; ")}.</td
+						></tr
+					>
+					{#if added.missing2024.songs.length}<tr
+							><td>Added: missing in 2024</td><td class="n"
+								>{fmtInt(added.missing2024.songs.length)}</td
+							><td>{added.missing2024.label}.</td></tr
+						>{/if}
+					<tr
+						><td>Merged</td><td class="n">{fmtInt(h.mergedRows)}</td><td
+							>One record that the 2024 data counted twice because its billing
+							changed; now one song with all its weeks.</td
+						></tr
+					>
+					<tr
+						><td>Renamed</td><td class="n">{fmtInt(h.renamed)}</td><td
+							>Same song; the chart source spells the title differently.</td
+						></tr
+					>
+					<tr
+						><td>Removed</td><td class="n">{fmtInt(h.removed)}</td><td
+							>{h.removed
+								? "See list below."
+								: "No song from 2024 is missing today."}</td
+						></tr
+					>
+					<tr
+						><td>Top 10 weeks changed</td><td class="n"
+							>{fmtInt(songs.weeksChangesCount)}</td
+						><td
+							>Mostly songs still charting in September 2023 that kept adding
+							weeks; a few from the chart fixes.</td
+						></tr
+					>
+					<tr
+						><td>Relabelled</td><td class="n">{fmtInt(h.relabelled)}</td><td
+							>The December 20 relabelling of every song. The December 21–22
+							round changed {fmtInt(h.round.relabelled)} labels.</td
+						></tr
+					>
 				</tbody>
 			</table>
 		</div>
@@ -452,32 +848,82 @@
 		<h3>Merged</h3>
 		<ul class="compact">
 			{#each songs.merged as m}
-				<li><span class="song">{m.into.title}</span>: {m.from.map((f) => `${f.performers} (${f.weeks} wks)`).join(" + ")} → {m.into.performers}, {m.into.weeks} weeks, type {name(m.into.type)}</li>
+				<li>
+					<span class="song">{m.into.title}</span>: {m.from
+						.map((f) => `${f.performers} (${f.weeks} wks)`)
+						.join(" + ")} → {m.into.performers}, {m.into.weeks} weeks, type {name(
+						m.into.type
+					)}
+				</li>
 			{/each}
 		</ul>
 		<h3>Renamed</h3>
 		<ul class="compact">
 			{#each songs.renamed as m}
-				<li><span class="song">{m.from.title}</span> → <span class="song">{m.to.title}</span> ({m.to.performers})</li>
+				<li>
+					<span class="song">{m.from.title}</span> →
+					<span class="song">{m.to.title}</span>
+					({m.to.performers})
+				</li>
 			{/each}
 		</ul>
 		<p class="note">
-			Not a change against 2024, but worth knowing: the December 20 draft had swapped “The Love I Lost (Part 1)” (Harold Melvin And The Blue Notes) for a wrongly named “The Whole Town’s Laughing At Me”; December 21–22 put it back. Levitating, 34+35 and Karma were merged on December 21–22; the other merges above came with the December 20 data.
+			Not a change against 2024, but worth knowing: the December 20 draft had
+			swapped “The Love I Lost (Part 1)” (Harold Melvin And The Blue Notes) for
+			a wrongly named “The Whole Town’s Laughing At Me”; December 21–22 put it
+			back. Levitating, 34+35 and Karma were merged on December 21–22; the other
+			merges above came with the December 20 data.
 		</p>
 
-		<h3 class="chart-title">Relabelling moved songs in every direction; the biggest flows were {offDiag.slice(0, 3).map((c) => `${types[c.i].name} → ${types[c.j].name} (${c.v})`).join(", ")}</h3>
-		<p class="note">Songs in both versions, by 2024 type (rows) and today’s type (columns). Darker cells hold more songs; the diagonal (same type) is left blank with its count in gray.</p>
+		<h3 class="chart-title">
+			Relabelling moved songs in every direction; the biggest flows were {offDiag
+				.slice(0, 3)
+				.map((c) => `${types[c.i].name} → ${types[c.j].name} (${c.v})`)
+				.join(", ")}
+		</h3>
+		<p class="note">
+			Songs in both versions, by 2024 type (rows) and today’s type (columns).
+			Darker cells hold more songs; the diagonal (same type) is left blank with
+			its count in gray.
+		</p>
 		<div class="table-wrap">
 			<table class="matrix">
 				<thead>
-					<tr><th class="corner">2024 ↓ · now →</th>{#each types as t}<th><span class="dot" style="background:{t.color}; border-color:{darken(t.color, 0.45)}" />{t.name}</th>{/each}</tr>
+					<tr
+						><th class="corner">2024 ↓ · now →</th>{#each types as t}<th
+								><span
+									class="dot"
+									style="background:{t.color}; border-color:{darken(
+										t.color,
+										0.45
+									)}"
+								/>{t.name}</th
+							>{/each}</tr
+					>
 				</thead>
 				<tbody>
 					{#each songs.relabelMatrix as row, i}
 						<tr>
-							<th class="rowh"><span class="dot" style="background:{types[i].color}; border-color:{darken(types[i].color, 0.45)}" />{types[i].name}</th>
+							<th class="rowh"
+								><span
+									class="dot"
+									style="background:{types[i].color}; border-color:{darken(
+										types[i].color,
+										0.45
+									)}"
+								/>{types[i].name}</th
+							>
 							{#each row as v, j}
-								<td style="background:{cellColor(v, i, j)}; color:{i !== j && v / mMax > 0.5 ? '#fff' : i === j ? 'var(--color-gray-500)' : 'var(--color-gray-900)'}" title="{types[i].name} → {types[j].name}: {v} songs">{v || ""}</td>
+								<td
+									style="background:{cellColor(v, i, j)}; color:{i !== j &&
+									v / mMax > 0.5
+										? '#fff'
+										: i === j
+											? 'var(--color-gray-500)'
+											: 'var(--color-gray-900)'}"
+									title="{types[i].name} → {types[j].name}: {v} songs"
+									>{v || ""}</td
+								>
 							{/each}
 						</tr>
 					{/each}
@@ -485,39 +931,74 @@
 			</table>
 		</div>
 		<details>
-			<summary>The {songs.biggestRelabelled.length} relabelled songs with the most Top 10 weeks</summary>
+			<summary
+				>The {songs.biggestRelabelled.length} relabelled songs with the most Top
+				10 weeks</summary
+			>
 			<div class="table-wrap">
 				<table class="num">
-					<thead><tr><th>Song</th><th>Top 10 weeks</th><th>2024 type</th><th>Now</th></tr></thead>
+					<thead
+						><tr
+							><th>Song</th><th>Top 10 weeks</th><th>2024 type</th><th>Now</th
+							></tr
+						></thead
+					>
 					<tbody>
 						{#each songs.biggestRelabelled as s}
-							<tr><td class="left"><span class="song">{s.title}</span> <span class="perf">{s.performers}, {s.month}</span></td><td>{s.weeks}</td><td class="left">{name(s.typeBefore)}</td><td class="left">{name(s.type)}</td></tr>
+							<tr
+								><td class="left"
+									><span class="song">{s.title}</span>
+									<span class="perf">{s.performers}, {s.month}</span></td
+								><td>{s.weeks}</td><td class="left">{name(s.typeBefore)}</td><td
+									class="left">{name(s.type)}</td
+								></tr
+							>
 						{/each}
 					</tbody>
 				</table>
 			</div>
 		</details>
 		<details>
-			<summary>All {fmtInt(added.new.songs.length)} new hits since September 2023</summary>
+			<summary
+				>All {fmtInt(added.new.songs.length)} new hits since September 2023</summary
+			>
 			<div class="table-wrap">
 				<table class="num">
-					<thead><tr><th>Song</th><th>Debut</th><th>Top 10 weeks</th><th>Type</th></tr></thead>
+					<thead
+						><tr
+							><th>Song</th><th>Debut</th><th>Top 10 weeks</th><th>Type</th></tr
+						></thead
+					>
 					<tbody>
 						{#each added.new.songs as s}
-							<tr><td class="left"><span class="song">{s.title}</span> <span class="perf">{s.performers}</span></td><td>{s.month}</td><td>{s.weeks}</td><td class="left">{name(s.type)}</td></tr>
+							<tr
+								><td class="left"
+									><span class="song">{s.title}</span>
+									<span class="perf">{s.performers}</span></td
+								><td>{s.month}</td><td>{s.weeks}</td><td class="left"
+									>{name(s.type)}</td
+								></tr
+							>
 						{/each}
 					</tbody>
 				</table>
 			</div>
 		</details>
 		<details>
-			<summary>The {songs.weeksChanges.length} biggest changes in Top 10 weeks (of {songs.weeksChangesCount})</summary>
+			<summary
+				>The {songs.weeksChanges.length} biggest changes in Top 10 weeks (of {songs.weeksChangesCount})</summary
+			>
 			<div class="table-wrap">
 				<table class="num">
 					<thead><tr><th>Song</th><th>2024</th><th>Now</th></tr></thead>
 					<tbody>
 						{#each songs.weeksChanges as s}
-							<tr><td class="left"><span class="song">{s.title}</span> <span class="perf">{s.performers}</span></td><td>{s.weeksBefore}</td><td>{s.weeks}</td></tr>
+							<tr
+								><td class="left"
+									><span class="song">{s.title}</span>
+									<span class="perf">{s.performers}</span></td
+								><td>{s.weeksBefore}</td><td>{s.weeks}</td></tr
+							>
 						{/each}
 					</tbody>
 				</table>
@@ -528,35 +1009,91 @@
 	<!-- 6 -->
 	<section id="figures">
 		<h2>6. Figures in the text</h2>
-		<p class="note">Every figure the text now takes from <code>src/data/copy-figures.json</code>, with what the 2024 text said in the same place. “—” means the sentence around it is new or was reworded, so there is no old value to set beside it. ✓ means this page recomputed the figure from the data and got the same answer.</p>
+		<p class="note">
+			Every figure the text now takes from <code
+				>src/data/copy-figures.json</code
+			>, with what the 2024 text said in the same place. “—” means the sentence
+			around it is new or was reworded, so there is no old value to set beside
+			it. ✓ means this page recomputed the figure from the data and got the same
+			answer.
+		</p>
 		<div class="table-wrap">
 			<table>
-				<thead><tr><th>Figure</th><th>2024 text</th><th>Now</th><th>Check</th></tr></thead>
+				<thead
+					><tr><th>Figure</th><th>2024 text</th><th>Now</th><th>Check</th></tr
+					></thead
+				>
 				<tbody>
 					{#each figures.rows as f}
 						<tr class:same={f.before.length === 1 && f.before[0] === f.after}>
 							<td>{FIGURE_LABELS[f.key] || f.key}</td>
-							<td class="serif">{f.before.length ? f.before.join(" / ") : "—"}</td>
+							<td class="serif"
+								>{f.before.length ? f.before.join(" / ") : "—"}</td
+							>
 							<td class="serif"><strong>{f.after}</strong></td>
-							<td>{#if check[f.key]}{check[f.key].agrees ? "✓" : "✗"}{#if check[f.key].note} <span class="perf">({check[f.key].note})</span>{/if}{/if}</td>
+							<td
+								>{#if check[f.key]}{check[f.key].agrees
+										? "✓"
+										: "✗"}{#if check[f.key].note}
+										<span class="perf">({check[f.key].note})</span
+										>{/if}{/if}</td
+							>
 						</tr>
 					{/each}
 				</tbody>
 			</table>
 		</div>
-		<p class="note">Of these, changed on December 21–22 (against the December 20 draft): {figureChangesThisRound.map((f) => `${FIGURE_LABELS[f.key] || f.key}, ${f.draft.join(" / ")} → ${f.after}`).join("; ")}.</p>
+		<p class="note">
+			Of these, changed on December 21–22 (against the December 20 draft): {figureChangesThisRound
+				.map(
+					(f) =>
+						`${FIGURE_LABELS[f.key] || f.key}, ${f.draft.join(" / ")} → ${f.after}`
+				)
+				.join("; ")}.
+		</p>
 	</section>
 
 	<!-- 7 -->
 	<section id="unchanged">
 		<h2>7. What did not change</h2>
 		<ul>
-			<li>The seven love-song types and their names, and the non-love category: both versions use the same {r.unchanged.typesUsedAfter.length} codes.</li>
-			<li>The story’s steps: the same {r.unchanged.stepCountAfter} steps{r.unchanged.sameStepKeys ? "" : " (with differences)"}; only Love Song for the Self and Sexual Confidence swapped places (see step cards marked “Moved”).</li>
-			<li>The measure of popularity (Top 10 weeks) and the periods (1958–69, then decades).</li>
-			<li>The direction of the argument: Serenades fall from the 1960s to the 2020s ({fmtPct(bands.series[1].before[0])} → {fmtPct(bands.series[1].before[6])} in 2024; {fmtPct(bands.series[1].after[0])} → {fmtPct(bands.series[1].after[6])} now), and all love songs together rise ({fmtPct(cb.allLove1960s)} → {fmtPct(cb.allLove2020s)} in 2024; {fmtPct(ca.allLove1960s)} → {fmtPct(ca.allLove2020s)} now).</li>
-			<li>The December 21–22 round changed no song’s type ({fmtInt(h.round.relabelled)} labels changed against the December 20 draft). Against 2024, labels did change: see section 5.</li>
-			<li>All {r.annotations.count} example songs named on the chart {r.annotations.allResolve ? "are found in today’s data at the year the story looks them up" : "— NOT all are found in today’s data"}.</li>
+			<li>
+				The seven love-song types and their names, and the non-love category:
+				both versions use the same {r.unchanged.typesUsedAfter.length} codes.
+			</li>
+			<li>
+				The story’s steps: the same {r.unchanged.stepCountAfter} steps{r
+					.unchanged.sameStepKeys
+					? ""
+					: " (with differences)"}; only Love Song for the Self and Sexual
+				Confidence swapped places (see step cards marked “Moved”).
+			</li>
+			<li>
+				The measure of popularity (Top 10 weeks) and the periods (1958–69, then
+				decades).
+			</li>
+			<li>
+				The direction of the argument: Serenades fall from the 1960s to the
+				2020s ({fmtPct(bands.series[1].before[0])} → {fmtPct(
+					bands.series[1].before[6]
+				)} in 2024; {fmtPct(bands.series[1].after[0])} → {fmtPct(
+					bands.series[1].after[6]
+				)} now), and all love songs together rise ({fmtPct(cb.allLove1960s)} → {fmtPct(
+					cb.allLove2020s
+				)} in 2024; {fmtPct(ca.allLove1960s)} → {fmtPct(ca.allLove2020s)} now).
+			</li>
+			<li>
+				The December 21–22 round changed no song’s type ({fmtInt(
+					h.round.relabelled
+				)} labels changed against the December 20 draft). Against 2024, labels did
+				change: see section 5.
+			</li>
+			<li>
+				All {r.annotations.count} example songs named on the chart {r
+					.annotations.allResolve
+					? "are found in today’s data at the year the story looks them up"
+					: "— NOT all are found in today’s data"}.
+			</li>
 		</ul>
 	</section>
 
@@ -564,14 +1101,48 @@
 	<section id="loose-ends">
 		<h2>8. Known loose ends</h2>
 		<ul>
-			<li><strong>pudding.cool still shows the {meta.before.date} release.</strong> It changes only when <code>make pudding</code> is run with The Pudding’s AWS credentials. Until then, the 2026 version is only on GitHub Pages.</li>
-			{#each mismatches as x}<li><strong>Step {x.stepNumber}: text and chart disagree.</strong> {mismatchText(x)[0].toUpperCase() + mismatchText(x).slice(1)}. The chart’s labels have been computed this way since 2024; the fix is to round the text from the same value, or drop the sliver.</li>{/each}
-			<li>The number of Serenades in step 5 is rounded: the text says {check.serenadeSongs.inFile}; there are {check.serenadeSongs.note}.</li>
-			<li>Screen-reader descriptions that describe a shape (for example “thinning out from the 2000s on”) were not checked against the new data; the claims table in section 2 covers the ones that state a ranking.</li>
-			{#if ca.selfLeastPopular.length === periods.length}<li>The Love Song for the Self description says “least popular category in almost every decade”; it is now the smallest band in every period.</li>{/if}
-			<li>On December 21–22, {yearChanges.length} example songs are now looked up at a different year so they still appear after the dating change: {yearChanges.map((a) => `${a.song} (${a.draftYear} → ${a.after.year})`).join(", ")}. Blinding Lights’ lookup was changed and then restored when its date exception was added, so it ends unchanged.</li>
+			<li>
+				<strong>pudding.cool still shows the {meta.before.date} release.</strong
+				>
+				It changes only when <code>make pudding</code> is run with The Pudding’s
+				AWS credentials. Until then, the 2026 version is only on GitHub Pages.
+			</li>
+			{#each mismatches as x}<li>
+					<strong>Step {x.stepNumber}: text and chart disagree.</strong>
+					{mismatchText(x)[0].toUpperCase() + mismatchText(x).slice(1)}. The
+					chart’s labels have been computed this way since 2024; the fix is to
+					round the text from the same value, or drop the sliver.
+				</li>{/each}
+			<li>
+				The number of Serenades in step 5 is rounded: the text says {check
+					.serenadeSongs.inFile}; there are {check.serenadeSongs.note}.
+			</li>
+			<li>
+				Screen-reader descriptions that describe a shape (for example “thinning
+				out from the 2000s on”) were not checked against the new data; the
+				claims table in section 2 covers the ones that state a ranking.
+			</li>
+			{#if ca.selfLeastPopular.length === periods.length}<li>
+					The Love Song for the Self description says “least popular category in
+					almost every decade”; it is now the smallest band in every period.
+				</li>{/if}
+			<li>
+				On December 21–22, {yearChanges.length} example songs are now looked up at
+				a different year so they still appear after the dating change: {yearChanges
+					.map((a) => `${a.song} (${a.draftYear} → ${a.after.year})`)
+					.join(", ")}. Blinding Lights’ lookup was changed and then restored
+				when its date exception was added, so it ends unchanged.
+			</li>
 		</ul>
-		<p class="foot">Numbers on this page are computed by <code>tasks/dev-2026-update.js</code> (run <code>npm run dev-2026-update</code>) from the 2024 release and December 20 draft saved under <code>src/routes/dev/2026-update/baseline/</code> and today’s data{meta.after.sourceCommit ? ` (last data or story change: ${meta.after.sourceCommit})` : ""}.</p>
+		<p class="foot">
+			Numbers on this page are computed by <code>tasks/dev-2026-update.js</code>
+			(run <code>npm run dev-2026-update</code>) from the 2024 release and
+			December 20 draft saved under
+			<code>src/routes/dev/2026-update/baseline/</code>
+			and today’s data{meta.after.sourceCommit
+				? ` (last data or story change: ${meta.after.sourceCommit})`
+				: ""}.
+		</p>
 	</section>
 </article>
 

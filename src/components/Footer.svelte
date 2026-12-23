@@ -3,7 +3,9 @@
 	import fetchedPuddingStories from "$stores/fetchedPuddingStories";
 
 	const localURL = window.location.href;
-	$: filteredStories = $fetchedPuddingStories.filter((d) => !localURL.includes(d.url)).slice(0, 4);
+	$: filteredStories = $fetchedPuddingStories
+		.filter((d) => !localURL.includes(d.url))
+		.slice(0, 4);
 
 	const links = [
 		{ name: "about", url: "https://pudding.cool/about" },
@@ -18,7 +20,6 @@
 		{ name: "newsletter", url: "https://pudding.cool/subscribe" },
 		{ name: "rss", url: "https://pudding.cool/feed/index.xml" }
 	];
-
 </script>
 
 <footer>

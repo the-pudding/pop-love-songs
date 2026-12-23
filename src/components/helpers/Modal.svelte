@@ -2,7 +2,7 @@
 <script>
 	export let showModal; // boolean
 	export let showXButton = true;
-	export let maxWidth = '42em';
+	export let maxWidth = "42em";
 
 	export let dialog; // HTMLDialogElement
 	export let onBackgroundClick = () => {};
@@ -23,24 +23,26 @@
 		onBackgroundClick();
 	}}
 	style:max-width={maxWidth}
-	style:margin={center ? 'auto' : '12px auto'}
+	style:margin={center ? "auto" : "12px auto"}
 >
 	<!-- svelte-ignore a11y-autofocus -->
 	{#if showXButton}
 		<div class="button-container">
-			<button autofocus on:click={() => dialog.close()} aria-label="Close Modal">X</button>
+			<button autofocus on:click={() => dialog.close()} aria-label="Close Modal"
+				>X</button
+			>
 		</div>
 	{/if}
-	
+
 	<!-- svelte-ignore a11y-no-static-element-interactions -->
-    <div class="content" on:click|stopPropagation>
-        <slot name="header" />
-        {#if $$slots.header}
+	<div class="content" on:click|stopPropagation>
+		<slot name="header" />
+		{#if $$slots.header}
 			<hr />
 		{/if}
-		
-        <slot />
-    </div>
+
+		<slot />
+	</div>
 </dialog>
 
 <style>

@@ -12,12 +12,7 @@
 			"$utils/*": ["src/utils/*"]
 		}
 	},
-	"include": [
-		"src/**/*.js",
-		"src/**/*.svelte"
-	],
-	"exclude": [
-		"tasks/*.js"
-	],
+	"include": ["src/**/*.js", "src/**/*.svelte"],
+	"exclude": ["tasks/*.js"],
 	"extends": "./.svelte-kit/tsconfig.json"
 }

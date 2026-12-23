@@ -67,7 +67,9 @@ const songSelected = derived(
 		const maybeSelectedSong = $selectedSong.song || [];
 		const formattedSelectedSong = {
 			songName: maybeSelectedSong[SONG_DATA_COLUMNS_ENUM.song],
-			year: maybeSelectedSong[SONG_DATA_COLUMNS_ENUM.hot_100_debut_date_as_decimal]
+			year: maybeSelectedSong[
+				SONG_DATA_COLUMNS_ENUM.hot_100_debut_date_as_decimal
+			]
 		};
 		const selectedSongsWithPlaying = [formattedSelectedSong, $playing].filter(
 			(song) => song?.songName
@@ -85,8 +87,9 @@ const songSelected = derived(
 					({ songName, year }) =>
 						song[SONG_DATA_COLUMNS_ENUM.song] === songName &&
 						// just to be safe
-						Math.floor(song[SONG_DATA_COLUMNS_ENUM.hot_100_debut_date_as_decimal]) ===
-							Math.floor(year)
+						Math.floor(
+							song[SONG_DATA_COLUMNS_ENUM.hot_100_debut_date_as_decimal]
+						) === Math.floor(year)
 				)
 			);
 		});

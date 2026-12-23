@@ -13,29 +13,29 @@ seven types of love song, or none.
 
 ## Related repos
 
-| Repo | Role |
-|---|---|
+| Repo                                                                                                         | Role                                                                                                               |
+| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
 | [foundational-billboard-hits-data](https://github.com/davidnmora/foundational-billboard-hits-data) (private) | Builds every dataset: weekly chart, lyrics, love-song labels, artists, images. Writes each consumer's input files. |
-| [pop-music-collaboration-network](https://github.com/davidnmora/pop-music-collaboration-network) | Consumer. Collaboration graph and site; reads its committed `data/input/`. |
-| [lyric-viz](https://github.com/davidnmora/lyric-viz) | Consumer. 2023 prototype: one point per lyric line of Top 10 hits (not maintained). |
-| [hot100](https://github.com/davidnmora/hot100) | Archived. Old home of the weekly chart; now `charts/` in the data repo. Kept for the Pudding piece's links. |
-| [pop-lyrics](https://github.com/davidnmora/pop-lyrics) | Archived (private). Old home of the lyrics; now `lyrics/`. |
-| [love-song-labels](https://github.com/davidnmora/love-song-labels) | Archived (private). Old home of the labels; now `labels/`. |
-| [billboard-lyric-exploration](https://github.com/davidnmora/billboard-lyric-exploration) | Archived (private). The first release's pipeline (2023-24). |
+| [pop-music-collaboration-network](https://github.com/davidnmora/pop-music-collaboration-network)             | Consumer. Collaboration graph and site; reads its committed `data/input/`.                                         |
+| [lyric-viz](https://github.com/davidnmora/lyric-viz)                                                         | Consumer. 2023 prototype: one point per lyric line of Top 10 hits (not maintained).                                |
+| [hot100](https://github.com/davidnmora/hot100)                                                               | Archived. Old home of the weekly chart; now `charts/` in the data repo. Kept for the Pudding piece's links.        |
+| [pop-lyrics](https://github.com/davidnmora/pop-lyrics)                                                       | Archived (private). Old home of the lyrics; now `lyrics/`.                                                         |
+| [love-song-labels](https://github.com/davidnmora/love-song-labels)                                           | Archived (private). Old home of the labels; now `labels/`.                                                         |
+| [billboard-lyric-exploration](https://github.com/davidnmora/billboard-lyric-exploration)                     | Archived (private). The first release's pipeline (2023-24).                                                        |
 
 ## Where things are
 
-| What | Where |
-|---|---|
-| All text, including captions and methods | `src/data/copy.js` |
-| Song data | `src/data/pop-love-songs-data.json` |
-| Date range of the chart | `MIN_DATE` (earliest debut) and `MAX_DATE` (last chart week) in `src/data/songs-data.js` |
-| Steps of the story: order, filters, example songs | `src/stores/storySteps.js` |
-| Love song types, their codes and colors | `src/data/data-constants.js` |
-| Share of love songs per decade | `src/stores/aggregateSnakeChartPositions.js` |
-| Audio clips of example songs | `static/assets/audio` |
-| Labeling prompt, 2026 update | [Claude prompt](Claude%20prompt%20used%20to%20label%20love%20song%20types.md), a copy of `labels/prompts/label_v5.md` in the data repo |
-| Labeling prompt, first release | [GPT prompt](GPT%20prompt%20used%20to%20label%20love%20song%20types.md) |
+| What                                              | Where                                                                                                                                  |
+| ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| All text, including captions and methods          | `src/data/copy.js`                                                                                                                     |
+| Song data                                         | `src/data/pop-love-songs-data.json`                                                                                                    |
+| Date range of the chart                           | `MIN_DATE` (earliest debut) and `MAX_DATE` (last chart week) in `src/data/songs-data.js`                                               |
+| Steps of the story: order, filters, example songs | `src/stores/storySteps.js`                                                                                                             |
+| Love song types, their codes and colors           | `src/data/data-constants.js`                                                                                                           |
+| Share of love songs per decade                    | `src/stores/aggregateSnakeChartPositions.js`                                                                                           |
+| Audio clips of example songs                      | `static/assets/audio`                                                                                                                  |
+| Labeling prompt, 2026 update                      | [Claude prompt](Claude%20prompt%20used%20to%20label%20love%20song%20types.md), a copy of `labels/prompts/label_v5.md` in the data repo |
+| Labeling prompt, first release                    | [GPT prompt](GPT%20prompt%20used%20to%20label%20love%20song%20types.md)                                                                |
 
 ### Song data format
 

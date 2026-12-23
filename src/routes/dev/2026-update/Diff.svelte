@@ -6,7 +6,8 @@
 	const paras = (side) => {
 		const out = [[]];
 		diff.forEach(([op, t]) => {
-			if ((side === "before" && op === "+") || (side === "after" && op === "-")) return;
+			if ((side === "before" && op === "+") || (side === "after" && op === "-"))
+				return;
 			const bits = t.split(/\n\n/);
 			bits.forEach((b, i) => {
 				if (i > 0) out.push([]);
@@ -27,14 +28,19 @@
 			<p class="none">(not in this version)</p>
 		{:else}
 			{#each before as p}
-				<p>{#each p as [op, t]}{#if op === "-"}<del>{t}</del>{:else}{t}{/if}{/each}</p>
+				<p>
+					{#each p as [op, t]}{#if op === "-"}<del>{t}</del
+							>{:else}{t}{/if}{/each}
+				</p>
 			{/each}
 		{/if}
 	</div>
 	<div class="col">
 		<div class="label">{afterLabel}</div>
 		{#each after as p}
-			<p>{#each p as [op, t]}{#if op === "+"}<ins>{t}</ins>{:else}{t}{/if}{/each}</p>
+			<p>
+				{#each p as [op, t]}{#if op === "+"}<ins>{t}</ins>{:else}{t}{/if}{/each}
+			</p>
 		{/each}
 	</div>
 </div>

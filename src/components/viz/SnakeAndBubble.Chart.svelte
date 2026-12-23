@@ -1,7 +1,7 @@
 <script>
 	import { onMount } from "svelte";
-	import { tweened } from 'svelte/motion';
-	import { cubicInOut } from 'svelte/easing';
+	import { tweened } from "svelte/motion";
+	import { cubicInOut } from "svelte/easing";
 
 	import { forceSimulation, forceX, forceY, forceCollide } from "d3";
 
@@ -15,7 +15,7 @@
 	import hoveredSongInfo from "$stores/hoveredSongInfo.js";
 
 	import songsData from "$data/songs-data.js";
-	import variables from '$data/variables.json';
+	import variables from "$data/variables.json";
 	import {
 		BUBBLE_BORDER_THICKNESS,
 		getInvisibleFillFromSongIndex,
@@ -25,19 +25,31 @@
 	import mq from "$stores/mq";
 	import { simulationStore } from "$stores/simulation";
 	import { DEFAULT_Y_ENTRANCE_POSITION } from "$stores/forcePositionOptions-helper";
-	import { songRadius, xForcePosition, yForcePosition } from "$stores/visualEncodings";
+	import {
+		songRadius,
+		xForcePosition,
+		yForcePosition
+	} from "$stores/visualEncodings";
 	import { rgbaArrayToString, snakeFill, songColor } from "$stores/colorMap";
-	import { svgPathGenerator, svgCoordsForLoveSongTypes } from "$stores/aggregateSnakeChartPositions";
+	import {
+		svgPathGenerator,
+		svgCoordsForLoveSongTypes
+	} from "$stores/aggregateSnakeChartPositions";
 	import { svgCoordsForSnakeChartOutline } from "$stores/snakeChartOutlineGenerator";
-	import { currentStoryStep, preventBubbleRestartBecauseTheUserIsMerelySearching } from "$stores/storySteps";
-	import { showAggregateSnakeChart, showAnnotations } from "$stores/searchAndFilter";
+	import {
+		currentStoryStep,
+		preventBubbleRestartBecauseTheUserIsMerelySearching
+	} from "$stores/storySteps";
+	import {
+		showAggregateSnakeChart,
+		showAnnotations
+	} from "$stores/searchAndFilter";
 	import { songInAnnotations } from "$data/data-utils";
 
-	
 	// Initiate mutable simulation, give bubbles an initial position
 	const forceSimulationData = songsData.map((songObject, songIndex) => ({
 		...songObject,
-		
+
 		x: $xForcePosition[songIndex],
 		y: $yForcePosition[songIndex]
 	}));
@@ -59,14 +71,19 @@
 		context.clearRect(0, 0, canvas.width, canvas.height);
 
 		// Draw the circles
-		let annotatedSongsToRedrawOnTop = []
-		const drawSongCircle = (({song, x, y}, songIndex) => {
+		let annotatedSongsToRedrawOnTop = [];
+		const drawSongCircle = ({ song, x, y }, songIndex) => {
 			const isSelected = $songIsSelected[songIndex];
 			const isVisible = $songIsVisible[songIndex];
 			const circle = new Path2D();
 			// border extends into & out of the edge, so divide it in half and add it to the radius, for visual consistency
-			const isAnnotation = songInAnnotations(song, $currentStoryStep.visualEncodings.songAnnotations);
-			const radius = $songRadius[songIndex] + (isAnnotation ? BUBBLE_BORDER_THICKNESS / 2 : 0);
+			const isAnnotation = songInAnnotations(
+				song,
+				$currentStoryStep.visualEncodings.songAnnotations
+			);
+			const radius =
+				$songRadius[songIndex] +
+				(isAnnotation ? BUBBLE_BORDER_THICKNESS / 2 : 0);
 			const displayRadius = isVisible ? radius : 0;
 			circle.arc(x, y, displayRadius, 0, 2 * Math.PI);
 
@@ -76,18 +93,29 @@
 				invisibleContext.fill(circle);
 			}
 			// Blend between unselected & selected colors so (de)selection fades rather than snaps
-			const selectedWeight = $tweenedSelectedWeight[songIndex] ?? (isSelected ? 1 : 0);
+			const selectedWeight =
+				$tweenedSelectedWeight[songIndex] ?? (isSelected ? 1 : 0);
 			const selectedColor = $songColor.getColor(song, true, $tweenedSongColor);
-			const unselectedColor = $songColor.getColor(song, false, $tweenedSongColor);
+			const unselectedColor = $songColor.getColor(
+				song,
+				false,
+				$tweenedSongColor
+			);
 			context.fillStyle = rgbaArrayToString(
-				selectedColor.map((value, i) => unselectedColor[i] + (value - unselectedColor[i]) * selectedWeight)
+				selectedColor.map(
+					(value, i) =>
+						unselectedColor[i] + (value - unselectedColor[i]) * selectedWeight
+				)
 			);
 			context.fill(circle);
 
 			// Draw a border around annotated songs
-			const needsABorder = isSelected && isVisible
+			const needsABorder = isSelected && isVisible;
 			if (needsABorder) {
-				const requiresDarkBorderForAccessibility = isSelected && isVisible && $currentStoryStep.visualEncodings.useHeavierSongBorders
+				const requiresDarkBorderForAccessibility =
+					isSelected &&
+					isVisible &&
+					$currentStoryStep.visualEncodings.useHeavierSongBorders;
 				if (requiresDarkBorderForAccessibility) {
 					context.strokeStyle = `rgba(51, 51, 51, ${$tweenedDarkBorderOpacity})`; // chosen cuz it's the lightest still accessible contrast with serenade's color
 					context.lineWidth = 0.5;
@@ -100,9 +128,9 @@
 			}
 
 			if (isAnnotation && $showAnnotations) {
-				annotatedSongsToRedrawOnTop.push([{song, x, y}, songIndex]);
+				annotatedSongsToRedrawOnTop.push([{ song, x, y }, songIndex]);
 			}
-		});
+		};
 
 		forceSimulationData.forEach(drawSongCircle);
 		annotatedSongsToRedrawOnTop.forEach((args) => drawSongCircle(...args));
@@ -110,8 +138,8 @@
 
 	const handleSongHovered = (selectedSong, songIndex, offsetX, offsetY) => {
 		if (selectedSong && $simulationStore) {
-			const nodes = $simulationStore.nodes()
-			const {x, y} = nodes[songIndex]
+			const nodes = $simulationStore.nodes();
+			const { x, y } = nodes[songIndex];
 			$hoveredSongInfo = {
 				song: selectedSong,
 				x: offsetX,
@@ -128,15 +156,22 @@
 
 	const handleMouseMove = (e) => {
 		// Tapping to see song info is not allowed on mobile
-		if ($showAggregateSnakeChart || !$mq.desktop) return
+		if ($showAggregateSnakeChart || !$mq.desktop) return;
 		const { offsetX, offsetY } = e;
 		// Multiply by PIXEL_SCALE to translate mouse position into the scaled up canvas pixel universe
-		const songIndex = getSongIndexFromMouseLocation(invisibleContext, offsetX * PIXEL_SCALE, offsetY * PIXEL_SCALE);		
-		const selectedSong = $songIsSelected[songIndex] && $songIsVisible[songIndex] && forceSimulationData[songIndex]?.song;
+		const songIndex = getSongIndexFromMouseLocation(
+			invisibleContext,
+			offsetX * PIXEL_SCALE,
+			offsetY * PIXEL_SCALE
+		);
+		const selectedSong =
+			$songIsSelected[songIndex] &&
+			$songIsVisible[songIndex] &&
+			forceSimulationData[songIndex]?.song;
 		handleSongHovered(selectedSong, songIndex, offsetX, offsetY);
 	};
 
-	const clearTooltip = () => $hoveredSongInfo = {}
+	const clearTooltip = () => ($hoveredSongInfo = {});
 
 	const resizeCanvases = () => {
 		if (!canvas) return;
@@ -148,16 +183,19 @@
 		invisibleContext.scale(PIXEL_SCALE, PIXEL_SCALE);
 		context.scale(PIXEL_SCALE, PIXEL_SCALE);
 	};
-	
+
 	// Only re-apply forces / restart when the layout targets actually change. Restarting a settled
 	// simulation with identical targets still causes a subtle "bounce" (forces vs. collision re-equilibrating).
 	let lastLayoutSignature = null;
 	// Object.is (not ===) so NaN targets (eg hidden songs) compare equal, otherwise every unrelated store update restarts the sim
-	const arraysEqual = (a, b) => a.length === b.length && a.every((v, i) => Object.is(v, b[i]));
+	const arraysEqual = (a, b) =>
+		a.length === b.length && a.every((v, i) => Object.is(v, b[i]));
 	const getLayoutSignature = () => ({
 		x: $xForcePosition,
 		y: $yForcePosition,
-		radius: forceSimulationData.map((_, i) => ($songIsVisible[i] ? $songRadius[i] : 0)),
+		radius: forceSimulationData.map((_, i) =>
+			$songIsVisible[i] ? $songRadius[i] : 0
+		),
 		forceXStrength: $currentStoryStep.visualEncodings.forceXStrength,
 		forceYStrength: $currentStoryStep.visualEncodings.forceYStrength,
 		width: $viewport.width,
@@ -182,19 +220,37 @@
 	const updateSimulationProperties = () => {
 		if (!simulation) return;
 		simulation
-			.force("x", forceX().x((_, songIndex) => $xForcePosition[songIndex]).strength($currentStoryStep.visualEncodings.forceXStrength))
-			.force("y", forceY().y((_, songIndex) => $yForcePosition[songIndex] || DEFAULT_Y_ENTRANCE_POSITION).strength(
-				() => $currentStoryStep.visualEncodings.forceYStrength
-			))
-			.force("collide", forceCollide().radius(({radius}, songIndex) => $songIsVisible[songIndex] ? $songRadius[songIndex] + 0.5 : 0).strength(0.5))
+			.force(
+				"x",
+				forceX()
+					.x((_, songIndex) => $xForcePosition[songIndex])
+					.strength($currentStoryStep.visualEncodings.forceXStrength)
+			)
+			.force(
+				"y",
+				forceY()
+					.y(
+						(_, songIndex) =>
+							$yForcePosition[songIndex] || DEFAULT_Y_ENTRANCE_POSITION
+					)
+					.strength(() => $currentStoryStep.visualEncodings.forceYStrength)
+			)
+			.force(
+				"collide",
+				forceCollide()
+					.radius(({ radius }, songIndex) =>
+						$songIsVisible[songIndex] ? $songRadius[songIndex] + 0.5 : 0
+					)
+					.strength(0.5)
+			)
 			.velocityDecay(0.3) // think of it like "friction": lower values help things slide smoother, but too much causes a sort of "bounce" effect as it oscillates towards the force center
-			.alpha(0.06)
+			.alpha(0.06);
 	};
 
 	const restartSimulation = () => {
 		if (!simulation) return;
 		if (!$preventBubbleRestartBecauseTheUserIsMerelySearching) {
-			simulation.restart()
+			simulation.restart();
 		}
 	};
 
@@ -204,21 +260,41 @@
 		restartSimulation();
 	};
 
-	$: $xForcePosition, $yForcePosition, $songRadius, $songIsVisible, $currentStoryStep, $viewport.width, $viewport.height, updateAndRestartIfLayoutChanged();
+	$: $xForcePosition,
+		$yForcePosition,
+		$songRadius,
+		$songIsVisible,
+		$currentStoryStep,
+		$viewport.width,
+		$viewport.height,
+		updateAndRestartIfLayoutChanged();
 
 	$: $viewport.width, $viewport.height, resizeCanvases();
 	// Fade songs in/out of the "selected" state (eg when an annotation's audio snippet is played)
 	const SELECTION_FADE_DURATION = 900;
-	const tweenedSelectedWeight = tweened($songIsSelected.map((isSelected) => (isSelected ? 1 : 0)), {
-		duration: SELECTION_FADE_DURATION,
-		easing: cubicInOut
-	});
-	$: tweenedSelectedWeight.set($songIsSelected.map((isSelected) => (isSelected ? 1 : 0)));
+	const tweenedSelectedWeight = tweened(
+		$songIsSelected.map((isSelected) => (isSelected ? 1 : 0)),
+		{
+			duration: SELECTION_FADE_DURATION,
+			easing: cubicInOut
+		}
+	);
+	$: tweenedSelectedWeight.set(
+		$songIsSelected.map((isSelected) => (isSelected ? 1 : 0))
+	);
 
-	$: $viewport.width, $viewport.height, $songIsSelected, $tweenedSongColor, $tweenedSelectedWeight, updateVisibleAndInvisibleCanvases();
+	$: $viewport.width,
+		$viewport.height,
+		$songIsSelected,
+		$tweenedSongColor,
+		$tweenedSelectedWeight,
+		updateVisibleAndInvisibleCanvases();
 
 	onMount(() => {
-		invisibleContext = invisibleCanvas.getContext("2d", { alpha: false, willReadFrequently: true  });
+		invisibleContext = invisibleCanvas.getContext("2d", {
+			alpha: false,
+			willReadFrequently: true
+		});
 		context = canvas.getContext("2d");
 
 		simulation = forceSimulation(forceSimulationData).on("tick", () => {
@@ -234,29 +310,29 @@
 
 	// Transition opacity between charts
 	const aggregateSnakeChartOpacity = tweened(0, {
-		duration: variables.chart['transition-opacity-duration'],
+		duration: variables.chart["transition-opacity-duration"],
 		easing: cubicInOut
 	});
 
 	const SLOW_FACTOR = 1.4; // by slightly slowing this fade in/out, you can more clearly see the charts morphing into each other
 	const bubbleChartOpacity = tweened(1, {
-		duration: variables.chart['transition-opacity-duration'] * SLOW_FACTOR,
+		duration: variables.chart["transition-opacity-duration"] * SLOW_FACTOR,
 		easing: cubicInOut
 	});
 
 	const tweenedCoords = tweened($svgCoordsForLoveSongTypes, {
-		duration: variables.chart['transition-opacity-duration'],
+		duration: variables.chart["transition-opacity-duration"],
 		easing: cubicInOut
 	});
 
 	const tweenedSnakeFill = tweened($snakeFill, {
-		duration: variables.chart['transition-opacity-duration'],
+		duration: variables.chart["transition-opacity-duration"],
 		easing: cubicInOut
 	});
 
 	// Transition color
 	const tweenedSongColor = tweened($songColor.songColorArrayToInterpolate, {
-		duration: variables.chart['transition-opacity-duration'],
+		duration: variables.chart["transition-opacity-duration"],
 		easing: cubicInOut
 	});
 
@@ -274,8 +350,8 @@
 	}
 
 	const tweenedDarkBorderOpacity = tweened(0, {
-		duration: variables.chart['transition-opacity-duration'],
-		delay: variables.chart['transition-opacity-duration'],
+		duration: variables.chart["transition-opacity-duration"],
+		delay: variables.chart["transition-opacity-duration"],
 		easing: cubicInOut
 	});
 
@@ -292,13 +368,22 @@
 	<XAxis />
 {/if}
 
-<svg height={$viewport.height} width={$viewport.width} style="opacity: {$aggregateSnakeChartOpacity}">
+<svg
+	height={$viewport.height}
+	width={$viewport.width}
+	style="opacity: {$aggregateSnakeChartOpacity}"
+>
 	{#each $tweenedCoords as { loveSongType, svgCoords }}
-		<path d={$svgPathGenerator(svgCoords)} fill={rgbaArrayToString($tweenedSnakeFill[loveSongType])} />
+		<path
+			d={$svgPathGenerator(svgCoords)}
+			fill={rgbaArrayToString($tweenedSnakeFill[loveSongType])}
+		/>
 	{/each}
 	<!-- Outline of all love songs -->
-	 {#if $currentStoryStep.showLoveSongChange}		
-		<LoveSongsChangeSnakeOutline d={$svgPathGenerator($svgCoordsForSnakeChartOutline)} />
+	{#if $currentStoryStep.showLoveSongChange}
+		<LoveSongsChangeSnakeOutline
+			d={$svgPathGenerator($svgCoordsForSnakeChartOutline)}
+		/>
 	{/if}
 </svg>
 
@@ -315,7 +400,7 @@
 	aria-hidden="true"
 	id="invisible"
 	style={`width: ${$viewport.width}px; height: ${$viewport.height}px;`}
-	bind:this={invisibleCanvas}	
+	bind:this={invisibleCanvas}
 />
 
 <LoveSongChangeAnnotation tweenedCoords={$tweenedCoords} />

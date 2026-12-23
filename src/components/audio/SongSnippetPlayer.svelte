@@ -1,6 +1,9 @@
 <script>
 	import { playing, playbackProgress } from "$stores/audio.js";
-	import { accessiblyContrastingColorMap, loveSongTypeColorMap } from "$stores/colorMap";
+	import {
+		accessiblyContrastingColorMap,
+		loveSongTypeColorMap
+	} from "$stores/colorMap";
 
 	import PlayAndPauseButton from "./PlayAndPauseButton.svelte";
 
@@ -11,13 +14,14 @@
 	export let audioFile;
 	export let playerFocused;
 
-	
 	$: backgroundColor = $accessiblyContrastingColorMap[loveSongType];
 	$: fillColor = $loveSongTypeColorMap[loveSongType];
 
 	$: playingMe = $playing && $playing.audioFile === audioFile;
 
-	$: ariaLabelWithAudioInstructions = playingMe ? "Pause" : `Play sample of ${ariaLabel}`;
+	$: ariaLabelWithAudioInstructions = playingMe
+		? "Pause"
+		: `Play sample of ${ariaLabel}`;
 
 	// Progress border: a rounded-rect path starting at 12 o'clock, running clockwise
 	const STROKE = 4;
@@ -40,7 +44,15 @@
 	};
 </script>
 
-<button bind:clientWidth={buttonWidth} bind:clientHeight={buttonHeight} aria-label={ariaLabelWithAudioInstructions} on:focus={() => playerFocused = true} on:blur={() => playerFocused = false} on:click={onClick} style:background={backgroundColor}>
+<button
+	bind:clientWidth={buttonWidth}
+	bind:clientHeight={buttonHeight}
+	aria-label={ariaLabelWithAudioInstructions}
+	on:focus={() => (playerFocused = true)}
+	on:blur={() => (playerFocused = false)}
+	on:click={onClick}
+	style:background={backgroundColor}
+>
 	<PlayAndPauseButton {fillColor} showPauseIcon={playingMe} />
 	{#if playingMe && buttonWidth}
 		<svg
@@ -84,5 +96,4 @@
 	button:hover {
 		transform: scale(1.1);
 	}
-	
 </style>

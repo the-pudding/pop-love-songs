@@ -33,7 +33,7 @@
 
 	const play = () => {
 		if (!audioEl || !audioFile) return;
-		audioEl.currentTime = 0; 
+		audioEl.currentTime = 0;
 		audioEl.volume = 0.4; // at Matt's suggestion: "THINK OF THE EARS! SAVE THE EARS!"
 
 		audioEl.play();
@@ -74,7 +74,7 @@
 
 	$: if (audioFile) updateSource();
 	$: if (!audioFile) pause();
-	
+
 	$: $currentStoryStep, $showAnnotations, pause();
 
 	onMount(async () => {
@@ -84,7 +84,10 @@
 		// await loadAudio(`assets/vocals/whitney-houston_super-bowl_1991.mp3`);
 	});
 
-	onDestroy(() => typeof cancelAnimationFrame !== "undefined" && cancelAnimationFrame(rafId));
+	onDestroy(
+		() =>
+			typeof cancelAnimationFrame !== "undefined" && cancelAnimationFrame(rafId)
+	);
 </script>
 
 <audio bind:this={audioEl} bind:paused muted={false} />

@@ -4,13 +4,18 @@
 
 	import mq from "$stores/mq";
 	import viewport from "$stores/viewport";
-	import { currentStoryStepIndex, isEndingSandboxStep, isLastStep, TOTAL_STORY_STEPS } from "$stores/storySteps";
-	import variables from '$data/variables'
-	
+	import {
+		currentStoryStepIndex,
+		isEndingSandboxStep,
+		isLastStep,
+		TOTAL_STORY_STEPS
+	} from "$stores/storySteps";
+	import variables from "$data/variables";
+
 	import Tap from "./Tap.svelte";
-	
+
 	export let enableKeyboard = false;
-	const arrowStroke = variables.color['cream-background'];
+	const arrowStroke = variables.color["cream-background"];
 	export let arrowStrokeWidth = "2";
 
 	const dispatch = createEventDispatcher();
@@ -27,7 +32,8 @@
 	$: leftAriaLabel = `Return to step ${$currentStoryStepIndex} of ${TOTAL_STORY_STEPS}`;
 
 	// Reduce risk of missing love song target and changing step
-	$: tapRegionPercentageOfScreen = $isEndingSandboxStep || $isLastStep  ? 18 : 35; 
+	$: tapRegionPercentageOfScreen =
+		$isEndingSandboxStep || $isLastStep ? 18 : 35;
 	$: leftTapRegionStyle = `left: 0; width: calc(2 * ${tapRegionPercentageOfScreen}%); transform: translateX(-50%);`;
 	$: rightTapRegionStyle = `right: 0; width: calc(2 * ${tapRegionPercentageOfScreen}%); transform: translateX(50%);`;
 
@@ -42,7 +48,10 @@
 
 <svelte:window on:keydown={onKeyDown} />
 
-<section class="tapper-overlay" style={`height: ${$viewport.height}px; width: ${$viewport.width}px;`}>
+<section
+	class="tapper-overlay"
+	style={`height: ${$viewport.height}px; width: ${$viewport.width}px;`}
+>
 	<Tap />
 
 	{#if $currentStoryStepIndex !== 0}
@@ -95,7 +104,11 @@
 
 	{#if !$mq.desktop && tapFlash.side}
 		{#key tapFlash.count}
-			<div class="tap-flash {tapFlash.side}" aria-hidden="true" on:animationend={() => (tapFlash = { ...tapFlash, side: null })}>
+			<div
+				class="tap-flash {tapFlash.side}"
+				aria-hidden="true"
+				on:animationend={() => (tapFlash = { ...tapFlash, side: null })}
+			>
 				{#if tapFlash.side === "left"}
 					<ChevronLeft size="2.25rem" strokeWidth="2.5" aria-hidden="true" />
 				{:else}
@@ -118,7 +131,7 @@
 		flex-direction: row;
 		justify-content: space-between;
 		align-items: center;
-		
+
 		z-index: 999;
 	}
 	.left-hint,
@@ -143,7 +156,8 @@
 		border-radius: 0 3rem 3rem 0;
 		left: 0;
 	}
-	.left-hint:hover, .left-hint:focus {
+	.left-hint:hover,
+	.left-hint:focus {
 		transform: translate(-45%, -50%);
 		opacity: 1;
 		background: var(--color-good-riddance);
@@ -157,7 +171,8 @@
 		border-radius: 3rem 0 0 3rem;
 		right: 0;
 	}
-	.right-hint:hover, .right-hint:focus {
+	.right-hint:hover,
+	.right-hint:focus {
 		transform: translate(45%, -50%);
 		opacity: 1;
 		background: var(--color-good-riddance);
@@ -236,11 +251,19 @@
 		background: linear-gradient(to left, rgba(0, 0, 0, 0.08), transparent);
 	}
 	@keyframes tapFlash {
-		0% { opacity: 0; }
-		20% { opacity: 1; }
-		100% { opacity: 0; }
+		0% {
+			opacity: 0;
+		}
+		20% {
+			opacity: 1;
+		}
+		100% {
+			opacity: 0;
+		}
 	}
 	@media (prefers-reduced-motion: reduce) {
-		.tap-flash { animation-duration: 250ms; }
+		.tap-flash {
+			animation-duration: 250ms;
+		}
 	}
 </style>

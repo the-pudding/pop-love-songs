@@ -12,7 +12,7 @@
 		const target = event.target;
 		const state = target.getAttribute("aria-checked");
 		checked = state === "true" ? false : true;
-		onToggle({checked, value: checked ? options[0] : options[1]});
+		onToggle({ checked, value: checked ? options[0] : options[1] });
 	};
 </script>
 
@@ -24,7 +24,11 @@
 		on:click={handleClick}
 	>
 		<span>{options[0]}</span>
-		<div class="sr-only" aria-live="assertive" aria-label={ariaAnnouncementOnChange}/>
+		<div
+			class="sr-only"
+			aria-live="assertive"
+			aria-label={ariaAnnouncementOnChange}
+		/>
 		<span>{options[1]}</span>
 	</button>
 </div>
@@ -50,9 +54,9 @@
 
 	.toggle--inner button {
 		padding: 0.5em;
-        background-color: var(--color-cream-background);
-        border-radius: 12px;
-        font-style: italic;
+		background-color: var(--color-cream-background);
+		border-radius: 12px;
+		font-style: italic;
 		outline: 1px solid var(--color-border, ray);
 	}
 
