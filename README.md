@@ -88,6 +88,14 @@ To test on another device on your network: `npm run dev -- --host`.
 
 `/dev/2026-update/` ([on GitHub Pages](https://the-pudding.github.io/pop-love-songs/dev/2026-update/)) shows every change since the version on pudding.cool (the November 2024 release, commit `23e340e`), for the authors' re-review. It is not linked from the piece, carries `noindex`, and is written at build time as plain HTML with no JavaScript (`src/routes/dev/2026-update/index.html/+server.js` renders `Page.svelte`), so it shares no code with the piece.
 
+`/dev/2026-update/walkthrough/` is a shorter companion (`Walkthrough.svelte`): a summary, then every story step in two columns, the 2024 release beside today's piece, with a screenshot and the text of each, plus artist-search examples. Its screenshots live in `static/dev/2026-update/screens/` and are retaken with headless Chrome:
+
+```bash
+node tasks/dev-2026-update-screens.js before https://pudding.cool/2024/11/love-songs/
+npm run build && npm run preview   # then, in another terminal:
+node tasks/dev-2026-update-screens.js after http://localhost:4173/
+```
+
 Every number on it comes from `src/routes/dev/2026-update/report.json`. To regenerate after changing the data, the text or the story steps:
 
 ```bash

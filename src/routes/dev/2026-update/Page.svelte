@@ -240,7 +240,9 @@
 		<h1>What changed in “Is the Love Song Dying?”</h1>
 		<p class="dek">
 			For David and Michelle, before you re-review the piece. Everything below
-			compares the piece as it is now with the version readers see today.
+			compares the piece as it is now with the version readers see today. For
+			every step side by side with screenshots, see the
+			<a href="walkthrough/">walk-through</a>.
 		</p>
 		<div class="baseline">
 			<strong>Compared with:</strong>
