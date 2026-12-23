@@ -14,6 +14,10 @@
 	const pad = (n) => String(n).padStart(2, "0");
 	const shot = (side, n) => `../screens/${side}-${pad(n)}.webp`;
 	const whole = (text) => [["=", text || ""]];
+	const firstWords = (t, n = 9) => {
+		const w = t.split(/\s+/).filter(Boolean);
+		return w.slice(0, n).join(" ") + (w.length > n ? "…" : "");
+	};
 
 	const typeList = (codes) =>
 		codes.length === 7
@@ -177,7 +181,8 @@
 			Left: {meta.before.label}. Right: the piece today. In the text,
 			<del>struck-through words</del> were removed and
 			<ins>underlined words</ins> were added. Screenshots are 1280 × 800; click one
-			to open it full size. The bubbles settle in slightly different places on every
+			to open it full size. Steps that look the same in both versions are closed;
+			click one to open it. The bubbles settle in slightly different places on every
 			load, so small differences in their positions mean nothing.
 		</p>
 		<p class="jump">
@@ -186,8 +191,17 @@
 		</p>
 
 		{#each r.steps as s}
-			<div class="step" class:same={!stepChanged(s)} id="step-{s.number}">
-				<div class="step-head">
+			<!-- a step that looks the same in both versions is collapsed until clicked -->
+			<svelte:element
+				this={stepChanged(s) ? "div" : "details"}
+				class="step"
+				class:same={!stepChanged(s)}
+				id="step-{s.number}"
+			>
+				<svelte:element
+					this={stepChanged(s) ? "div" : "summary"}
+					class="step-head"
+				>
 					<h3>Step {s.number}</h3>
 					<div class="tags">
 						{#if s.text.changed}<span class="tag text"
@@ -201,9 +215,17 @@
 						{#if s.moved}<span class="tag pic"
 								>Moved: was step {s.numberBefore}</span
 							>{/if}
-						{#if !stepChanged(s)}<span class="tag none">No change</span>{/if}
+						{#if !stepChanged(s)}<span class="tag none"
+								>{s.caption.changed
+									? "Only the screen-reader description changed"
+									: "No change"}</span
+							><span class="quote"
+								>{s.text.after
+									? `“${firstWords(s.text.after)}”`
+									: "(no text box)"}</span
+							>{/if}
 					</div>
-				</div>
+				</svelte:element>
 				<div class="cols">
 					<figure>
 						<figcaption>
@@ -267,7 +289,7 @@
 						<Diff diff={s.caption.diff} />
 					</details>
 				{/if}
-			</div>
+			</svelte:element>
 		{/each}
 		<p class="note">
 			Step 26, the closing credits, has no screenshot here; its “learn more”
@@ -511,6 +533,32 @@
 		align-items: center;
 		gap: 6px 12px;
 		margin-bottom: 10px;
+	}
+	summary.step-head {
+		cursor: pointer;
+		margin-bottom: 0;
+		list-style: none;
+	}
+	summary.step-head::-webkit-details-marker {
+		display: none;
+	}
+	summary.step-head::before {
+		content: "▸";
+		color: var(--color-gray-600);
+	}
+	details[open] > summary.step-head::before {
+		content: "▾";
+	}
+	details[open] > summary.step-head {
+		margin-bottom: 10px;
+	}
+	summary.step-head h3 {
+		display: inline;
+	}
+	.quote {
+		font-family: var(--serif);
+		font-size: 14px;
+		color: var(--color-gray-700);
 	}
 	.tags {
 		display: flex;
