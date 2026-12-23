@@ -194,7 +194,28 @@ const performers = (r) =>
 		.filter(Boolean)
 		.map((p) => p.replace(/^& /, ""));
 const firstPerformer = (r) => norm(performers(r)[0] || "");
-const performerText = (r) => performers(r).join(", ");
+// as the piece shows them: a band joined to its leader, "Tom Petty & The Heartbreakers"
+const performerText = (r) =>
+	r[PERF].split("|")
+		.filter(Boolean)
+		.map((p, i) => (i === 0 ? p : p.startsWith("& ") ? ` ${p}` : `, ${p}`))
+		.join("");
+// words that identify an artist, for matching a billing to its corrected spelling ("U.S. Bonds", "Gary U.S. Bonds")
+const NAME_STOPWORDS = new Set(
+	"the and his her their with featuring feat of a orchestra band chorus singers group".split(
+		" "
+	)
+);
+const performerWords = (r) =>
+	new Set(
+		performers(r)
+			.flatMap((p) => norm(p).split(" "))
+			.filter((w) => w && !NAME_STOPWORDS.has(w))
+	);
+const sharesPerformerWord = (a, b) => {
+	const wb = performerWords(b);
+	return [...performerWords(a)].some((w) => wb.has(w));
+};
 const MONTHS = [
 	"Jan",
 	"Feb",
@@ -227,6 +248,8 @@ const song = (r) => ({
 // ---------- match songs across versions ----------
 // 1) same performers and title (nearest date when a key repeats); 2) leftovers: same lead performer (or one billing
 // contains the other) and one title's words contain the other's. Several old rows may land on one new row (a merge).
+// 3) leftovers whose artists were respelled or re-billed: the same title, a shared artist word, within three years,
+// and a new row that nothing else matched.
 const match = (oldRows, newRows) => {
 	const key = (r) => r[PERF] + "~" + r[TITLE];
 	const byKey = new Map();
@@ -270,6 +293,50 @@ const match = (oldRows, newRows) => {
 		const same = cands[0].n[TITLE] === r[TITLE] && cands[0].n[PERF] === r[PERF];
 		how[i] = taken.has(j) ? "merged" : same ? "same" : "renamed";
 		taken.add(j);
+	});
+	oldRows.forEach((r, i) => {
+		if (oldToNew[i] !== -1) return;
+		const t = norm(r[TITLE]);
+		const cands = newRows
+			.map((n, j) => ({ n, j }))
+			.filter(
+				({ n, j }) =>
+					!taken.has(j) &&
+					norm(n[TITLE]) === t &&
+					Math.abs(n[DATE] - r[DATE]) <= 3 &&
+					sharesPerformerWord(r, n)
+			)
+			.sort(
+				(a, b) => Math.abs(a.n[DATE] - r[DATE]) - Math.abs(b.n[DATE] - r[DATE])
+			);
+		if (!cands.length) return;
+		oldToNew[i] = cands[0].j;
+		how[i] = "renamed";
+		taken.add(cands[0].j);
+	});
+	// 4) the rest: within a year of each other, and either the same title once spaces and punctuation are dropped
+	// ("Born In The USA", "Born In The U.S.A."; the act may be re-billed, The Jacksons to The Jackson 5) or the same
+	// lead artist and first title word ("Fingertips - Pt 2", "Fingertips (Part II)").
+	const compact = (t) => norm(t).replace(/ /g, "");
+	oldRows.forEach((r, i) => {
+		if (oldToNew[i] !== -1) return;
+		const cands = newRows
+			.map((n, j) => ({ n, j }))
+			.filter(
+				({ n, j }) =>
+					!taken.has(j) &&
+					Math.abs(n[DATE] - r[DATE]) <= 1 &&
+					(compact(n[TITLE]) === compact(r[TITLE]) ||
+						(firstPerformer(n) === firstPerformer(r) &&
+							norm(n[TITLE]).split(" ")[0] === norm(r[TITLE]).split(" ")[0]))
+			)
+			.sort(
+				(a, b) => Math.abs(a.n[DATE] - r[DATE]) - Math.abs(b.n[DATE] - r[DATE])
+			);
+		if (!cands.length) return;
+		oldToNew[i] = cands[0].j;
+		how[i] = "renamed";
+		taken.add(cands[0].j);
 	});
 	// a row matched by key that also absorbed a fuzzy match is a merge target too
 	const hits = {};
@@ -334,13 +401,33 @@ const merged = Object.entries(groups)
 const removed = mBA.oldToNew
 	.map((j, i) => (j < 0 ? song(before[i]) : null))
 	.filter(Boolean);
-const renamed = mBA.oldToNew
-	.map((j, i) =>
-		mBA.how[i] === "renamed"
-			? { from: song(before[i]), to: song(after[j]) }
-			: null
-	)
-	.filter(Boolean);
+// "renamed" is a title change; a change only in how the artists are written is counted under artistNames
+const titleRenames = (m, oldRows) =>
+	m.oldToNew
+		.map((j, i) =>
+			j >= 0 && oldRows[i][TITLE] !== after[j][TITLE]
+				? { from: song(oldRows[i]), to: song(after[j]) }
+				: null
+		)
+		.filter(Boolean);
+const renamed = titleRenames(mBA, before);
+// artists as the piece shows them, 2024 against today, one line per distinct change
+const artistNames = (() => {
+	const byChange = new Map();
+	let songs = 0;
+	mBA.oldToNew.forEach((j, i) => {
+		if (j < 0) return;
+		const from = performerText(before[i]);
+		const to = performerText(after[j]);
+		if (from === to) return;
+		songs++;
+		const k = from + "\u0000" + to;
+		if (!byChange.has(k))
+			byChange.set(k, { from, to, songs: 0, example: after[j][TITLE] });
+		byChange.get(k).songs++;
+	});
+	return { songs, changes: [...byChange.values()] };
+})();
 // splits: one new key with several rows, where the old data had one row under that key
 const keyCount = (rows) => {
 	const c = {};
@@ -1161,6 +1248,7 @@ const headline = {
 	mergedGroups: merged.length,
 	removed: removed.length,
 	renamed: renamed.length,
+	artistNamesSongs: artistNames.songs,
 	redated: redated.length,
 	redatedOverAYear: bigMoves.length,
 	relabelled: relabelled.length,
@@ -1214,13 +1302,7 @@ const roundChanges = {
 			into: song(after[mDA.oldToNew[is[0]]]),
 			from: is.map((i) => song(draft[i]))
 		})),
-	renamed: mDA.oldToNew
-		.map((j, i) =>
-			mDA.how[i] === "renamed"
-				? { from: song(draft[i]), to: song(after[j]) }
-				: null
-		)
-		.filter(Boolean),
+	renamed: titleRenames(mDA, draft),
 	weeks: draftPairs
 		.filter((p) => p.a[WEEKS] !== p.d[WEEKS])
 		.map((p) => ({ ...song(p.a), weeksBefore: p.d[WEEKS] }))
@@ -1309,6 +1391,7 @@ const report = {
 		merged,
 		removed,
 		renamed,
+		artistNames,
 		split,
 		relabelMatrix,
 		biggestRelabelled,

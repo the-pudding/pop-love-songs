@@ -821,6 +821,15 @@
 						></tr
 					>
 					<tr
+						><td>Artists written differently</td><td class="n"
+							>{fmtInt(h.artistNamesSongs)}</td
+						><td
+							>Same song; its artists now come from the data repo under one
+							standard name each ({fmtInt(songs.artistNames.changes.length)} distinct
+							changes, listed below).</td
+						></tr
+					>
+					<tr
 						><td>Removed</td><td class="n">{fmtInt(h.removed)}</td><td
 							>{h.removed
 								? "See list below."
@@ -867,6 +876,24 @@
 				</li>
 			{/each}
 		</ul>
+		<h3>Artists written differently</h3>
+		<details>
+			<summary
+				>{fmtInt(songs.artistNames.changes.length)} changes across {fmtInt(
+					h.artistNamesSongs
+				)} songs (December 23: artists taken from the data repo)</summary
+			>
+			<ul class="compact">
+				{#each songs.artistNames.changes as c}
+					<li>
+						{c.from} → {c.to}
+						<span class="count"
+							>({c.songs === 1 ? c.example : `${c.songs} songs`})</span
+						>
+					</li>
+				{/each}
+			</ul>
+		</details>
 		<p class="note">
 			Not a change against 2024, but worth knowing: the December 20 draft had
 			swapped “The Love I Lost (Part 1)” (Harold Melvin And The Blue Notes) for

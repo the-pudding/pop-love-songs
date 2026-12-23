@@ -15,7 +15,7 @@
 		},
 		"after": {
 			"label": "the piece today",
-			"sourceCommit": "9921de0"
+			"sourceCommit": "0716468"
 		},
 		"types": [
 			{
@@ -80,21 +80,22 @@
 	"headline": {
 		"songsBefore": 5141,
 		"songsAfter": 5311,
-		"added": 179,
+		"added": 177,
 		"addedNew": 176,
 		"addedMissing": 0,
-		"addedSplit": 3,
+		"addedSplit": 1,
 		"mergedRows": 7,
 		"mergedGroups": 7,
-		"removed": 2,
-		"renamed": 13,
-		"redated": 4661,
+		"removed": 0,
+		"renamed": 10,
+		"artistNamesSongs": 314,
+		"redated": 4663,
 		"redatedOverAYear": 29,
 		"relabelled": 1617,
-		"relabelledPct": 31.6,
+		"relabelledPct": 31.5,
 		"relabelledWeeksPct": 30.1,
 		"loveFlip": 539,
-		"compared": 5125,
+		"compared": 5127,
 		"weeksChanged": 35,
 		"weeksBefore": 34000,
 		"weeksAfter": 35700,
@@ -108,7 +109,7 @@
 		"round": {
 			"songsDraft": 5313,
 			"relabelled": 0,
-			"redated": 4729,
+			"redated": 4731,
 			"weeksChanged": 36
 		}
 	},
@@ -10636,14 +10637,14 @@
 			},
 			{
 				"label": "1–4 weeks",
-				"songs": 1388,
-				"earlier": 1388,
+				"songs": 1389,
+				"earlier": 1389,
 				"later": 0
 			},
 			{
 				"label": "1–3 months",
-				"songs": 2855,
-				"earlier": 2855,
+				"songs": 2856,
+				"earlier": 2856,
 				"later": 0
 			},
 			{
@@ -10740,7 +10741,7 @@
 			},
 			{
 				"title": "The Star Spangled Banner",
-				"performers": "Whitney Houston",
+				"performers": "Whitney Houston, The Florida Orchestra, Jahja Ling",
 				"oldMonth": "Oct 2001",
 				"newMonth": "Mar 1991",
 				"years": -10.6,
@@ -10836,7 +10837,7 @@
 			},
 			{
 				"title": "Where Are You Now?",
-				"performers": "Jimmy Harnen with Synch",
+				"performers": "Jimmy Harnen & Synch",
 				"oldMonth": "Jun 1989",
 				"newMonth": "Feb 1986",
 				"years": -3.3,
@@ -10860,7 +10861,7 @@
 			},
 			{
 				"title": "She's Gone",
-				"performers": "Daryl Hall, John Oates",
+				"performers": "Daryl Hall & John Oates",
 				"oldMonth": "Oct 1976",
 				"newMonth": "Feb 1974",
 				"years": -2.7,
@@ -10980,7 +10981,7 @@
 			},
 			{
 				"title": "Layla",
-				"performers": "Derek and the Dominos",
+				"performers": "Derek & The Dominos",
 				"oldMonth": "Aug 1972",
 				"newMonth": "Mar 1971",
 				"years": -1.4,
@@ -12891,32 +12892,12 @@
 				"label": "A different record that had been counted as one with an older hit of the same name",
 				"songs": [
 					{
-						"title": "Fingertips (Part II)",
-						"performers": "Stevie Wonder",
-						"date": 1963.47,
-						"month": "Jun 1963",
-						"type": 0,
-						"weeks": 7,
-						"reason": "split",
-						"firstTop10Month": null
-					},
-					{
 						"title": "Breaking Up Is Hard To Do",
 						"performers": "Neil Sedaka",
 						"date": 1975.95,
 						"month": "Dec 1975",
 						"type": 2,
 						"weeks": 3,
-						"reason": "split",
-						"firstTop10Month": null
-					},
-					{
-						"title": "Born In The U.S.A.",
-						"performers": "Bruce Springsteen",
-						"date": 1984.86,
-						"month": "Nov 1984",
-						"type": 0,
-						"weeks": 2,
 						"reason": "split",
 						"firstTop10Month": null
 					}
@@ -13039,7 +13020,7 @@
 			{
 				"into": {
 					"title": "Levitating",
-					"performers": "Dua Lipa",
+					"performers": "Dua Lipa, DaBaby",
 					"date": 2020.8,
 					"month": "Oct 2020",
 					"type": 4,
@@ -13121,41 +13102,24 @@
 				]
 			}
 		],
-		"removed": [
-			{
-				"title": "Fingertips - Pt 2",
-				"performers": "Stevie Wonder",
-				"date": 1963.55,
-				"month": "Jul 1963",
-				"type": 0,
-				"weeks": 7
-			},
-			{
-				"title": "Born In The USA",
-				"performers": "Bruce Springsteen",
-				"date": 1985.03,
-				"month": "Jan 1985",
-				"type": 0,
-				"weeks": 2
-			}
-		],
+		"removed": [],
 		"renamed": [
 			{
 				"from": {
-					"title": "Take Me Home, Country Roads",
-					"performers": "John Denver",
-					"date": 1971.56,
-					"month": "Jul 1971",
+					"title": "Fingertips - Pt 2",
+					"performers": "Stevie Wonder",
+					"date": 1963.55,
+					"month": "Jul 1963",
 					"type": 0,
-					"weeks": 8
+					"weeks": 7
 				},
 				"to": {
-					"title": "Take Me Home, Country Roads",
-					"performers": "John Denver, Fat City",
-					"date": 1971.27,
-					"month": "Apr 1971",
+					"title": "Fingertips (Part II)",
+					"performers": "Stevie Wonder",
+					"date": 1963.47,
+					"month": "Jun 1963",
 					"type": 0,
-					"weeks": 8
+					"weeks": 7
 				}
 			},
 			{
@@ -13250,20 +13214,20 @@
 			},
 			{
 				"from": {
-					"title": "That's What Friends Are For",
-					"performers": "Dionne Warwick",
-					"date": 1985.97,
-					"month": "Dec 1985",
+					"title": "Born In The USA",
+					"performers": "Bruce Springsteen",
+					"date": 1985.03,
+					"month": "Jan 1985",
 					"type": 0,
-					"weeks": 10
+					"weeks": 2
 				},
 				"to": {
-					"title": "That's What Friends Are For",
-					"performers": "Dionne Warwick, Elton John, Gladys Knight, Stevie Wonder",
-					"date": 1985.86,
-					"month": "Nov 1985",
+					"title": "Born In The U.S.A.",
+					"performers": "Bruce Springsteen",
+					"date": 1984.86,
+					"month": "Nov 1984",
 					"type": 0,
-					"weeks": 10
+					"weeks": 2
 				}
 			},
 			{
@@ -13304,60 +13268,6 @@
 			},
 			{
 				"from": {
-					"title": "Sometimes Love Just Ain't Enough",
-					"performers": "Patty Smyth",
-					"date": 1992.7,
-					"month": "Sep 1992",
-					"type": 3,
-					"weeks": 11
-				},
-				"to": {
-					"title": "Sometimes Love Just Ain't Enough",
-					"performers": "Patty Smyth, Don Henley",
-					"date": 1992.62,
-					"month": "Aug 1992",
-					"type": 3,
-					"weeks": 11
-				}
-			},
-			{
-				"from": {
-					"title": "Savage",
-					"performers": "Megan Thee Stallion",
-					"date": 2020.36,
-					"month": "May 2020",
-					"type": 7,
-					"weeks": 14
-				},
-				"to": {
-					"title": "Savage",
-					"performers": "Megan Thee Stallion, Beyonce",
-					"date": 2020.24,
-					"month": "Mar 2020",
-					"type": 0,
-					"weeks": 14
-				}
-			},
-			{
-				"from": {
-					"title": "34+35",
-					"performers": "Ariana Grande",
-					"date": 2020.87,
-					"month": "Nov 2020",
-					"type": 6,
-					"weeks": 10
-				},
-				"to": {
-					"title": "34+35",
-					"performers": "Ariana Grande, Doja Cat, Megan Thee Stallion",
-					"date": 2020.87,
-					"month": "Nov 2020",
-					"type": 6,
-					"weeks": 10
-				}
-			},
-			{
-				"from": {
 					"title": "Let It Snow, Let It Snow, Let It Snow",
 					"performers": "Dean Martin",
 					"date": 2021.01,
@@ -13375,6 +13285,1187 @@
 				}
 			}
 		],
+		"artistNames": {
+			"songs": 314,
+			"changes": [
+				{
+					"from": "Duane Eddy, The Rebels",
+					"to": "Duane Eddy & The Rebels",
+					"songs": 3,
+					"example": "Rebel-'rouser"
+				},
+				{
+					"from": "Jimmy Clanton",
+					"to": "Jimmy Clanton & His Rockets",
+					"songs": 1,
+					"example": "Just A Dream"
+				},
+				{
+					"from": "Little Anthony And The Imperials",
+					"to": "Little Anthony & The Imperials",
+					"songs": 3,
+					"example": "Tears On My Pillow"
+				},
+				{
+					"from": "The Chipmunks, David Seville",
+					"to": "David Seville",
+					"songs": 1,
+					"example": "The Chipmunk Song"
+				},
+				{
+					"from": "Reg Owen & His Orchestra",
+					"to": "Reg Owen",
+					"songs": 1,
+					"example": "Manhattan Spiritual"
+				},
+				{
+					"from": "David Seville, The Chipmunks",
+					"to": "David Seville",
+					"songs": 1,
+					"example": "Alvin's Harmonica"
+				},
+				{
+					"from": "Thomas Wayne, The Delons",
+					"to": "Thomas Wayne & the Delons",
+					"songs": 1,
+					"example": "Tragedy"
+				},
+				{
+					"from": "Dion, The Belmonts",
+					"to": "Dion & The Belmonts",
+					"songs": 2,
+					"example": "A Teenager In Love"
+				},
+				{
+					"from": "Lloyd Price and His Orchestra",
+					"to": "Lloyd Price",
+					"songs": 1,
+					"example": "Personality"
+				},
+				{
+					"from": "Johnny And The Hurricanes",
+					"to": "Johnny & The Hurricanes",
+					"songs": 1,
+					"example": "Red River Rock"
+				},
+				{
+					"from": "Paul Evans, The Curls",
+					"to": "Paul Evans, the Curls",
+					"songs": 1,
+					"example": "(Seven Little Girls) Sitting In The Back Seat"
+				},
+				{
+					"from": "Ernie Fields & Orch.",
+					"to": "Ernie Fields",
+					"songs": 1,
+					"example": "In The Mood"
+				},
+				{
+					"from": "Freddie Cannon",
+					"to": "Freddy Cannon",
+					"songs": 1,
+					"example": "Way Down Yonder In New Orleans"
+				},
+				{
+					"from": "Ron Holden, The Thunderbirds",
+					"to": "Ron Holden & The Thunderbirds",
+					"songs": 1,
+					"example": "Love You So"
+				},
+				{
+					"from": "Hank Ballard And The Midnighters",
+					"to": "Hank Ballard & The Midnighters",
+					"songs": 2,
+					"example": "Finger Poppin' Time"
+				},
+				{
+					"from": "Jimmy Charles, The Revelletts",
+					"to": "Jimmy Charles & The Revelletts",
+					"songs": 1,
+					"example": "A Million To One"
+				},
+				{
+					"from": "U.S. Bonds",
+					"to": "Gary U.S. Bonds",
+					"songs": 2,
+					"example": "New Orleans"
+				},
+				{
+					"from": "Rosie And The Originals",
+					"to": "Rosie & The Originals",
+					"songs": 1,
+					"example": "Angel Baby"
+				},
+				{
+					"from": "Lawrence Welk And His Orchestra",
+					"to": "Lawrence Welk",
+					"songs": 1,
+					"example": "Calcutta"
+				},
+				{
+					"from": "The Miracles, Bill \"Smokey\" Robinson",
+					"to": "The Miracles, Smokey Robinson",
+					"songs": 1,
+					"example": "Shop Around"
+				},
+				{
+					"from": "Jorgen Ingmann & His Guitar",
+					"to": "Jorgen Ingmann",
+					"songs": 1,
+					"example": "Apache"
+				},
+				{
+					"from": "Shep And The Limelites",
+					"to": "Shep & The Limelites",
+					"songs": 1,
+					"example": "Daddy's Home"
+				},
+				{
+					"from": "Pips",
+					"to": "The Pips",
+					"songs": 1,
+					"example": "Every Beat Of My Heart"
+				},
+				{
+					"from": "Little Caesar and The Romans",
+					"to": "Little Caesar & The Romans",
+					"songs": 1,
+					"example": "Those Oldies But Goodies (Remind Me Of You)"
+				},
+				{
+					"from": "The Jive Five, Joe Rene And Orchestra",
+					"to": "The Jive Five, Joe Rene",
+					"songs": 1,
+					"example": "My True Story"
+				},
+				{
+					"from": "Lonnie Donegan And His Skiffle Group",
+					"to": "Lonnie Donegan",
+					"songs": 1,
+					"example": "Does Your Chewing Gum Lose It's Flavor (On The Bedpost Over Night)"
+				},
+				{
+					"from": "Bob Moore and His Orch.",
+					"to": "Bob Moore",
+					"songs": 1,
+					"example": "Mexico"
+				},
+				{
+					"from": "Ray Charles",
+					"to": "Ray Charles & The Raelettes",
+					"songs": 1,
+					"example": "Hit The Road Jack"
+				},
+				{
+					"from": "Hayley Mills, Hayley Mills",
+					"to": "Hayley Mills",
+					"songs": 1,
+					"example": "Let's Get Together"
+				},
+				{
+					"from": "Kenny Ball and his Jazzmen",
+					"to": "Kenny Ball",
+					"songs": 1,
+					"example": "Midnight In Moscow"
+				},
+				{
+					"from": "Rick Nelson",
+					"to": "Ricky Nelson",
+					"songs": 4,
+					"example": "Young World"
+				},
+				{
+					"from": "David Rose and His Orchestra",
+					"to": "David Rose",
+					"songs": 1,
+					"example": "The Stripper"
+				},
+				{
+					"from": "Baby Cortez",
+					"to": "Dave \"Baby\" Cortez",
+					"songs": 1,
+					"example": "Rinky Dink"
+				},
+				{
+					"from": "Bobby \"Boris\" Pickett And The Crypt-Kickers",
+					"to": "Bobby \"Boris\" Pickett & The Crypt-Kickers",
+					"songs": 1,
+					"example": "Monster Mash"
+				},
+				{
+					"from": "Herb Alpert And Tijuana Brass",
+					"to": "Herb Alpert & The Tijuana Brass",
+					"songs": 2,
+					"example": "The Lonely Bull (El Solo Torro)"
+				},
+				{
+					"from": "Bob B. Soxx And The Blue Jeans",
+					"to": "Bob B. Soxx & The Blue Jeans",
+					"songs": 1,
+					"example": "Zip-A-Dee Doo-Dah"
+				},
+				{
+					"from": "Paul & Paula",
+					"to": "Paul and Paula",
+					"songs": 2,
+					"example": "Hey Paula"
+				},
+				{
+					"from": "Ruby And The Romantics",
+					"to": "Ruby & The Romantics",
+					"songs": 1,
+					"example": "Our Day Will Come"
+				},
+				{
+					"from": "Martha & The Vandellas",
+					"to": "Martha Reeves & The Vandellas",
+					"songs": 6,
+					"example": "Heat Wave"
+				},
+				{
+					"from": "Jimmy Gilmer, The Fireballs",
+					"to": "Jimmy Gilmer & The Fireballs",
+					"songs": 1,
+					"example": "Sugar Shack"
+				},
+				{
+					"from": "Dion DiMucci",
+					"to": "Dion",
+					"songs": 2,
+					"example": "Donna The Prima Donna"
+				},
+				{
+					"from": "Nino Tempo, April Stevens",
+					"to": "Nino Tempo & April Stevens",
+					"songs": 1,
+					"example": "Deep Purple"
+				},
+				{
+					"from": "The Singing Nun (Soeur Sourire)",
+					"to": "The Singing Nun",
+					"songs": 1,
+					"example": "Dominique"
+				},
+				{
+					"from": "Louis Armstrong And The All Stars",
+					"to": "Louis Armstrong & The All Stars",
+					"songs": 1,
+					"example": "Hello, Dolly!"
+				},
+				{
+					"from": "Gerry And The Pacemakers",
+					"to": "Gerry & The Pacemakers",
+					"songs": 3,
+					"example": "Don't Let The Sun Catch You Crying"
+				},
+				{
+					"from": "Ronny And The Daytonas",
+					"to": "Ronny & The Daytonas",
+					"songs": 1,
+					"example": "G.T.O."
+				},
+				{
+					"from": "J. Frank Wilson and The Cavaliers",
+					"to": "J. Frank Wilson & The Cavaliers",
+					"songs": 1,
+					"example": "Last Kiss"
+				},
+				{
+					"from": "Gary Lewis And The Playboys",
+					"to": "Gary Lewis & The Playboys",
+					"songs": 7,
+					"example": "This Diamond Ring"
+				},
+				{
+					"from": "Freddie And The Dreamers",
+					"to": "Freddie & The Dreamers",
+					"songs": 1,
+					"example": "I'm Telling You Now"
+				},
+				{
+					"from": "Wayne Fontana, The Mindbenders",
+					"to": "Wayne Fontana & The Mindbenders",
+					"songs": 1,
+					"example": "Game Of Love"
+				},
+				{
+					"from": "Sam The Sham and the Pharaohs",
+					"to": "Sam The Sham & the Pharaohs",
+					"songs": 2,
+					"example": "Wooly Bully"
+				},
+				{
+					"from": "Ian Whitcomb And Bluesville",
+					"to": "Ian Whitcomb & Bluesville",
+					"songs": 1,
+					"example": "You Turn Me On (Turn On Song)"
+				},
+				{
+					"from": "James Brown And The Famous Flames",
+					"to": "James Brown & The Famous Flames",
+					"songs": 5,
+					"example": "Papa's Got A Brand New Bag (Part I)"
+				},
+				{
+					"from": "Ramsey Lewis Trio",
+					"to": "Ramsey Lewis",
+					"songs": 1,
+					"example": "The \"In\" Crowd"
+				},
+				{
+					"from": "Roy Head And The Traits",
+					"to": "Roy Head & The Traits",
+					"songs": 1,
+					"example": "Treat Her Right"
+				},
+				{
+					"from": "Mitch Ryder And The Detroit Wheels",
+					"to": "Mitch Ryder & The Detroit Wheels",
+					"songs": 3,
+					"example": "Jenny Take A Ride!"
+				},
+				{
+					"from": "B.J. Thomas, The Triumphs",
+					"to": "B.J. Thomas & The Triumphs",
+					"songs": 1,
+					"example": "I'm So Lonesome I Could Cry"
+				},
+				{
+					"from": "The Young Rascals",
+					"to": "The Rascals",
+					"songs": 4,
+					"example": "Good Lovin'"
+				},
+				{
+					"from": "Tommy James And The Shondells",
+					"to": "Tommy James & The Shondells",
+					"songs": 7,
+					"example": "Hanky Panky"
+				},
+				{
+					"from": "Ray Conniff And The Singers",
+					"to": "Ray Conniff",
+					"songs": 1,
+					"example": "Somewhere, My Love"
+				},
+				{
+					"from": "? and the Mysterians",
+					"to": "? & The Mysterians",
+					"songs": 1,
+					"example": "96 Tears"
+				},
+				{
+					"from": "Buffalo Springfield",
+					"to": "The Buffalo Springfield",
+					"songs": 1,
+					"example": "For What It's Worth (Stop, Hey What's That Sound)"
+				},
+				{
+					"from": "Diana Ross, The Supremes",
+					"to": "Diana Ross & The Supremes",
+					"songs": 5,
+					"example": "Reflections"
+				},
+				{
+					"from": "Bobby Vee And The Strangers",
+					"to": "Bobby Vee & The Strangers",
+					"songs": 1,
+					"example": "Come Back When You Grow Up"
+				},
+				{
+					"from": "Jay And The Techniques",
+					"to": "Jay & The Techniques",
+					"songs": 1,
+					"example": "Apples, Peaches, Pumpkin Pie"
+				},
+				{
+					"from": "Gladys Knight And The Pips",
+					"to": "Gladys Knight & The Pips",
+					"songs": 7,
+					"example": "I Heard It Through The Grapevine"
+				},
+				{
+					"from": "John Fred And The Playboys",
+					"to": "John Fred & The Playboys",
+					"songs": 1,
+					"example": "Judy In Disguise (With Glasses)"
+				},
+				{
+					"from": "Tommy Boyce, Bobby Hart",
+					"to": "Tommy Boyce & Bobby Hart",
+					"songs": 1,
+					"example": "I Wonder What She's Doing Tonite"
+				},
+				{
+					"from": "Archie Bell, The Drells",
+					"to": "Archie Bell & The Drells",
+					"songs": 2,
+					"example": "Tighten Up"
+				},
+				{
+					"from": "Cliff Nobles & Co.",
+					"to": "Cliff Nobles",
+					"songs": 1,
+					"example": "The Horse"
+				},
+				{
+					"from": "Gary Puckett And The Union Gap",
+					"to": "Gary Puckett & The Union Gap",
+					"songs": 3,
+					"example": "Lady Willpower"
+				},
+				{
+					"from": "Diana Ross, The Supremes, The Temptations",
+					"to": "Diana Ross & The Supremes, The Temptations",
+					"songs": 1,
+					"example": "I'm Gonna Make You Love Me"
+				},
+				{
+					"from": "The Edwin Hawkins' Singers, Dorothy Combs Morrison",
+					"to": "The Edwin Hawkins Singers, Dorothy Combs Morrison",
+					"songs": 1,
+					"example": "Oh Happy Day"
+				},
+				{
+					"from": "Henry Mancini And His Orchestra",
+					"to": "Henry Mancini",
+					"songs": 1,
+					"example": "Love Theme From Romeo & Juliet"
+				},
+				{
+					"from": "Desmond Dekker, The Aces",
+					"to": "Desmond Dekker & The Aces",
+					"songs": 1,
+					"example": "Israelites"
+				},
+				{
+					"from": "Kenny Rogers, The First Edition",
+					"to": "Kenny Rogers & The First Edition",
+					"songs": 1,
+					"example": "Ruby, Don't Take Your Love To Town"
+				},
+				{
+					"from": "Jackson 5",
+					"to": "The Jackson 5",
+					"songs": 8,
+					"example": "I Want You Back"
+				},
+				{
+					"from": "John Ono Lennon",
+					"to": "John Lennon",
+					"songs": 1,
+					"example": "Instant Karma (We All Shine On)"
+				},
+				{
+					"from": "Eric Burdon And War",
+					"to": "Eric Burdon, War",
+					"songs": 1,
+					"example": "Spill The Wine"
+				},
+				{
+					"from": "100 Proof, Aged in Soul",
+					"to": "100 Proof Aged in Soul",
+					"songs": 1,
+					"example": "Somebody's Been Sleeping"
+				},
+				{
+					"from": "Donny Osmond, The Osmonds",
+					"to": "Donny Osmond & The Osmonds",
+					"songs": 1,
+					"example": "Sweet And Innocent"
+				},
+				{
+					"from": "John Denver",
+					"to": "John Denver, Fat City",
+					"songs": 1,
+					"example": "Take Me Home, Country Roads"
+				},
+				{
+					"from": "John Lennon Plastic Ono Band",
+					"to": "John Lennon & Plastic Ono Band",
+					"songs": 1,
+					"example": "Imagine"
+				},
+				{
+					"from": "Dennis Coffey, The Detroit Guitar Band",
+					"to": "Dennis Coffey & The Detroit Guitar Band",
+					"songs": 1,
+					"example": "Scorpio"
+				},
+				{
+					"from": "Apollo featuring Tom Parker",
+					"to": "Apollo, Tom Parker",
+					"songs": 1,
+					"example": "Joy"
+				},
+				{
+					"from": "Dr. Hook, The Medicine Show",
+					"to": "Dr. Hook",
+					"songs": 2,
+					"example": "Sylvia's Mother"
+				},
+				{
+					"from": "Sammy Davis, Jr., The Mike Curb Congregation",
+					"to": "Sammy Davis Jr., The Mike Curb Congregation",
+					"songs": 1,
+					"example": "The Candy Man"
+				},
+				{
+					"from": "Derek and the Dominos",
+					"to": "Derek & The Dominos",
+					"songs": 1,
+					"example": "Layla"
+				},
+				{
+					"from": "Rick Nelson And The Stone Canyon Band",
+					"to": "Ricky Nelson & The Stone Canyon Band",
+					"songs": 1,
+					"example": "Garden Party"
+				},
+				{
+					"from": "Harold Melvin And The Blue Notes",
+					"to": "Harold Melvin & The Blue Notes",
+					"songs": 2,
+					"example": "If You Don't Know Me By Now"
+				},
+				{
+					"from": "Kenny Loggins, Jim Messina",
+					"to": "Loggins & Messina",
+					"songs": 1,
+					"example": "Your Mama Don't Dance"
+				},
+				{
+					"from": "Paul McCartney, Wings",
+					"to": "Paul McCartney & Wings",
+					"songs": 6,
+					"example": "My Love"
+				},
+				{
+					"from": "Sylvia (r&b)",
+					"to": "Sylvia",
+					"songs": 1,
+					"example": "Pillow Talk"
+				},
+				{
+					"from": "Charlie Daniels",
+					"to": "The Charlie Daniels Band",
+					"songs": 1,
+					"example": "Uneasy Rider"
+				},
+				{
+					"from": "Garfunkel",
+					"to": "Art Garfunkel",
+					"songs": 1,
+					"example": "All I Know"
+				},
+				{
+					"from": "The Steve Miller Band",
+					"to": "Steve Miller Band",
+					"songs": 3,
+					"example": "The Joker"
+				},
+				{
+					"from": "Bo Donaldson And The Heywoods",
+					"to": "Bo Donaldson & The Heywoods",
+					"songs": 1,
+					"example": "Billy, Don't Be A Hero"
+				},
+				{
+					"from": "Dionne Warwick, Spinners",
+					"to": "Dionne Warwick, The Spinners",
+					"songs": 1,
+					"example": "Then Came You"
+				},
+				{
+					"from": "Tony Orlando, Dawn",
+					"to": "Tony Orlando & Dawn",
+					"songs": 2,
+					"example": "Steppin' Out (Gonna Boogie Tonight)"
+				},
+				{
+					"from": "John Lennon, The Plastic Ono Nuclear Band",
+					"to": "John Lennon & Plastic Ono Band",
+					"songs": 1,
+					"example": "Whatever Gets You Thru The Night"
+				},
+				{
+					"from": "Disco-Tex and the Sex-O-Lettes, Sir Monti Rock III",
+					"to": "Disco Tex & The Sex-O-Lettes",
+					"songs": 1,
+					"example": "Get Dancin'"
+				},
+				{
+					"from": "The Captain, Tennille",
+					"to": "Captain & Tennille",
+					"songs": 1,
+					"example": "Love Will Keep Us Together"
+				},
+				{
+					"from": "Van McCoy, The Soul City Symphony",
+					"to": "Van McCoy & The Soul City Symphony",
+					"songs": 1,
+					"example": "The Hustle"
+				},
+				{
+					"from": "KC And The Sunshine Band",
+					"to": "KC & The Sunshine Band",
+					"songs": 6,
+					"example": "Get Down Tonight"
+				},
+				{
+					"from": "Sweet",
+					"to": "The Sweet",
+					"songs": 3,
+					"example": "Ballroom Blitz"
+				},
+				{
+					"from": "Pratt & McClain, Brother Love",
+					"to": "Pratt & McClain & Brother Love",
+					"songs": 1,
+					"example": "Happy Days"
+				},
+				{
+					"from": "Daryl Hall, John Oates",
+					"to": "Daryl Hall & John Oates",
+					"songs": 16,
+					"example": "Sara Smile"
+				},
+				{
+					"from": "Walter Murphy, The Big Apple Band",
+					"to": "Walter Murphy & The Big Apple Band",
+					"songs": 1,
+					"example": "A Fifth Of Beethoven"
+				},
+				{
+					"from": "Rick Dees & His Cast Of Idiots",
+					"to": "Rick Dees",
+					"songs": 1,
+					"example": "Disco Duck (Part I)"
+				},
+				{
+					"from": "Steve Miller",
+					"to": "Steve Miller Band",
+					"songs": 2,
+					"example": "Rock'n Me"
+				},
+				{
+					"from": "Barry DeVorzon, Perry Botkin Jr.",
+					"to": "Barry DeVorzon, Perry Botkin, Jr.",
+					"songs": 1,
+					"example": "Nadia's Theme (The Young And The Restless)"
+				},
+				{
+					"from": "The Jacksons",
+					"to": "The Jackson 5",
+					"songs": 3,
+					"example": "Enjoy Yourself"
+				},
+				{
+					"from": "Bob Seger & The Silver Bullet Band",
+					"to": "Bob Seger",
+					"songs": 1,
+					"example": "Night Moves"
+				},
+				{
+					"from": "LTD",
+					"to": "L.T.D.",
+					"songs": 1,
+					"example": "(Every Time I Turn Around) Back In Love Again"
+				},
+				{
+					"from": "John Travolta, Olivia Newton-John, Cast",
+					"to": "John Travolta, Olivia Newton-John, Grease Cast",
+					"songs": 1,
+					"example": "Summer Nights"
+				},
+				{
+					"from": "Eric Clapton And His Band",
+					"to": "Eric Clapton",
+					"songs": 2,
+					"example": "Promises"
+				},
+				{
+					"from": "Randy VanWarmer",
+					"to": "Randy Vanwarmer",
+					"songs": 1,
+					"example": "Just When I Needed You Most"
+				},
+				{
+					"from": "Tom Petty And The Heartbreakers",
+					"to": "Tom Petty & The Heartbreakers",
+					"songs": 1,
+					"example": "Don't Do Me Like That"
+				},
+				{
+					"from": "Teri DeSario, K.C.",
+					"to": "Teri DeSario, KC",
+					"songs": 1,
+					"example": "Yes, I'm Ready"
+				},
+				{
+					"from": "Ray, Goodman & Brown",
+					"to": "The Moments",
+					"songs": 1,
+					"example": "Special Lady"
+				},
+				{
+					"from": "Olivia Newton-John, The Electric Light Orchestra",
+					"to": "Olivia Newton-John, Electric Light Orchestra",
+					"songs": 1,
+					"example": "Xanadu"
+				},
+				{
+					"from": "Ray Parker Jr., Raydio",
+					"to": "Ray Parker Jr. & Raydio",
+					"songs": 1,
+					"example": "A Woman Needs Love (Just Like You Do)"
+				},
+				{
+					"from": "Stevie Nicks, Tom Petty And The Heartbreakers",
+					"to": "Stevie Nicks, Tom Petty & The Heartbreakers",
+					"songs": 1,
+					"example": "Stop Draggin' My Heart Around"
+				},
+				{
+					"from": "Joan Jett, the Blackhearts",
+					"to": "Joan Jett & the Blackhearts",
+					"songs": 3,
+					"example": "I Love Rock 'N Roll"
+				},
+				{
+					"from": "John Cougar",
+					"to": "John Mellencamp",
+					"songs": 2,
+					"example": "Hurts So Good"
+				},
+				{
+					"from": "Dexys Midnight Runners",
+					"to": "Dexy's Midnight Runners",
+					"songs": 1,
+					"example": "Come On Eileen"
+				},
+				{
+					"from": "John Cougar Mellencamp",
+					"to": "John Mellencamp",
+					"songs": 1,
+					"example": "Crumblin' Down"
+				},
+				{
+					"from": "Prince And The Revolution",
+					"to": "Prince & The Revolution",
+					"songs": 6,
+					"example": "Let's Go Crazy"
+				},
+				{
+					"from": "Katrina And The Waves",
+					"to": "Katrina & The Waves",
+					"songs": 1,
+					"example": "Walking On Sunshine"
+				},
+				{
+					"from": "Dionne Warwick",
+					"to": "Dionne Warwick, Elton John, Gladys Knight, Stevie Wonder",
+					"songs": 1,
+					"example": "That's What Friends Are For"
+				},
+				{
+					"from": "Mike + The Mechanics",
+					"to": "Mike & The Mechanics",
+					"songs": 3,
+					"example": "Silent Running (On Dangerous Ground)"
+				},
+				{
+					"from": "Lisa Lisa And Cult Jam, Full Force, Paul Anthony, Bow Legged Lou",
+					"to": "Lisa Lisa & Cult Jam, Full Force, Paul Anthony, Bow Legged Lou",
+					"songs": 1,
+					"example": "All Cried Out"
+				},
+				{
+					"from": "Billy Vera, The Beaters",
+					"to": "Billy Vera & The Beaters",
+					"songs": 1,
+					"example": "At This Moment"
+				},
+				{
+					"from": "Lisa Lisa And Cult Jam",
+					"to": "Lisa Lisa & Cult Jam",
+					"songs": 2,
+					"example": "Head To Toe"
+				},
+				{
+					"from": "Gloria Estefan, Miami Sound Machine",
+					"to": "Gloria Estefan & Miami Sound Machine",
+					"songs": 4,
+					"example": "Rhythm Is Gonna Get You"
+				},
+				{
+					"from": "Thirty Eight Special",
+					"to": "38 Special",
+					"songs": 1,
+					"example": "Second Chance"
+				},
+				{
+					"from": "Jimmy Harnen with Synch",
+					"to": "Jimmy Harnen & Synch",
+					"songs": 1,
+					"example": "Where Are You Now?"
+				},
+				{
+					"from": "Jody Watley, Eric B., Rakim",
+					"to": "Jody Watley, Eric B. & Rakim",
+					"songs": 1,
+					"example": "Friends"
+				},
+				{
+					"from": "Tony Toni Tone",
+					"to": "Tony! Toni! Tone!",
+					"songs": 3,
+					"example": "Feels Good"
+				},
+				{
+					"from": "D.J. Jazzy Jeff, The Fresh Prince",
+					"to": "D.J. Jazzy Jeff & The Fresh Prince",
+					"songs": 1,
+					"example": "Summertime"
+				},
+				{
+					"from": "Prince And The N.P.G.",
+					"to": "Prince & The New Power Generation",
+					"songs": 2,
+					"example": "Cream"
+				},
+				{
+					"from": "Luther Vandross, Janet Jackson, BBD, Ralph Tresvant",
+					"to": "Luther Vandross, Janet Jackson, Bell Biv DeVoe, Ralph Tresvant",
+					"songs": 1,
+					"example": "The Best Things In Life Are Free"
+				},
+				{
+					"from": "Patty Smyth",
+					"to": "Patty Smyth, Don Henley",
+					"songs": 1,
+					"example": "Sometimes Love Just Ain't Enough"
+				},
+				{
+					"from": "Prince And The New Power Generation",
+					"to": "Prince & The New Power Generation",
+					"songs": 1,
+					"example": "7"
+				},
+				{
+					"from": "Snoop Doggy Dogg",
+					"to": "Snoop Dogg",
+					"songs": 1,
+					"example": "Gin And Juice"
+				},
+				{
+					"from": "2Pac, K-Ci And JoJo",
+					"to": "2Pac, K-Ci & JoJo",
+					"songs": 1,
+					"example": "How Do U Want It/California Love"
+				},
+				{
+					"from": "Puff Daddy, Mase",
+					"to": "Diddy, Mase",
+					"songs": 1,
+					"example": "Can't Nobody Hold Me Down"
+				},
+				{
+					"from": "Puff Daddy, Faith Evans, 112",
+					"to": "Diddy, Faith Evans, 112",
+					"songs": 1,
+					"example": "I'll Be Missing You"
+				},
+				{
+					"from": "The Notorious B.I.G., Puff Daddy, Mase",
+					"to": "The Notorious B.I.G., Diddy, Mase",
+					"songs": 1,
+					"example": "Mo Money Mo Problems"
+				},
+				{
+					"from": "Trina & Tamara, Somethin' For The People",
+					"to": "Somethin' For The People, Trina & Tamara",
+					"songs": 1,
+					"example": "My Love Is The Shhh!"
+				},
+				{
+					"from": "Puff Daddy & The Family, The Notorious B.I.G., Mase",
+					"to": "Diddy & The Family, The Notorious B.I.G., Mase",
+					"songs": 1,
+					"example": "Been Around The World"
+				},
+				{
+					"from": "Jon B",
+					"to": "Jon B.",
+					"songs": 1,
+					"example": "They Don't Know"
+				},
+				{
+					"from": "Puff Daddy, Jimmy Page",
+					"to": "Diddy, Jimmy Page",
+					"songs": 1,
+					"example": "Come With Me"
+				},
+				{
+					"from": "Nicole, Missy \"Misdemeanor\" Elliott, Mocha",
+					"to": "Nicole, Missy Elliott, Mocha",
+					"songs": 1,
+					"example": "Make It Hot"
+				},
+				{
+					"from": "Mase, Puff Daddy",
+					"to": "Mase, Diddy",
+					"songs": 1,
+					"example": "Lookin' At Me"
+				},
+				{
+					"from": "Faith Evans, Puff Daddy",
+					"to": "Faith Evans, Diddy",
+					"songs": 1,
+					"example": "All Night Long"
+				},
+				{
+					"from": "Will Smith, Dru Hill, Kool Mo Dee",
+					"to": "Will Smith, Dru Hill, Kool Moe Dee",
+					"songs": 1,
+					"example": "Wild Wild West"
+				},
+				{
+					"from": "Puff Daddy, R. Kelly",
+					"to": "Diddy, R. Kelly",
+					"songs": 1,
+					"example": "Satisfy You"
+				},
+				{
+					"from": "Missy \"Misdemeanor\" Elliott, Nas, Eve, Q-Tip",
+					"to": "Missy Elliott, Nas, Eve, Q-Tip",
+					"songs": 1,
+					"example": "Hot Boyz"
+				},
+				{
+					"from": "Missy \"Misdemeanor\" Elliott",
+					"to": "Missy Elliott",
+					"songs": 2,
+					"example": "Get Ur Freak On"
+				},
+				{
+					"from": "Whitney Houston",
+					"to": "Whitney Houston, The Florida Orchestra, Jahja Ling",
+					"songs": 1,
+					"example": "The Star Spangled Banner"
+				},
+				{
+					"from": "P. Diddy, Usher, Loon",
+					"to": "Diddy, Usher, Loon",
+					"songs": 1,
+					"example": "I Need A Girl (Part One)"
+				},
+				{
+					"from": "Cam'Ron, Juelz Santana",
+					"to": "Cam'ron, Juelz Santana",
+					"songs": 1,
+					"example": "Oh Boy"
+				},
+				{
+					"from": "P. Diddy, Ginuwine, Loon, Mario Winans, Tammy Ruggeri",
+					"to": "Diddy, Ginuwine, Loon, Mario Winans, Tammy Ruggeri",
+					"songs": 1,
+					"example": "I Need A Girl (Part Two)"
+				},
+				{
+					"from": "Irv Gotti, Ja Rule, Ashanti, Charli Baltimore, Vita",
+					"to": "Irv Gotti, The Inc., Ja Rule, Ashanti, Charli Baltimore, Vita",
+					"songs": 1,
+					"example": "Down 4 U"
+				},
+				{
+					"from": "Cam'Ron, Juelz Santana, Freekey Zekey, Toya",
+					"to": "Cam'ron, Juelz Santana, Freekey Zekey, Toya",
+					"songs": 1,
+					"example": "Hey Ma"
+				},
+				{
+					"from": "Jennifer Lopez, Styles, Jadakiss",
+					"to": "Jennifer Lopez, Styles P., Jadakiss",
+					"songs": 1,
+					"example": "Jenny From The Block"
+				},
+				{
+					"from": "B2K, P. Diddy",
+					"to": "B2K, Diddy",
+					"songs": 1,
+					"example": "Bump, Bump, Bump"
+				},
+				{
+					"from": "Missy \"Misdemeanor\" Elliott, Ludacris",
+					"to": "Missy Elliott, Ludacris",
+					"songs": 1,
+					"example": "Gossip Folks"
+				},
+				{
+					"from": "Snoop Dogg, Pharrell, Uncle Charlie Wilson",
+					"to": "Snoop Dogg, Pharrell Williams, Uncle Charlie Wilson",
+					"songs": 1,
+					"example": "Beautiful"
+				},
+				{
+					"from": "Lil Jon, The East Side Boyz, Ying Yang Twins",
+					"to": "Lil Jon & The East Side Boyz, Ying Yang Twins",
+					"songs": 1,
+					"example": "Get Low"
+				},
+				{
+					"from": "Pharrell, Jay-Z",
+					"to": "Pharrell Williams, Jay-Z",
+					"songs": 1,
+					"example": "Frontin'"
+				},
+				{
+					"from": "Nelly, P. Diddy, Murphy Lee",
+					"to": "Nelly, Diddy, Murphy Lee",
+					"songs": 1,
+					"example": "Shake Ya Tailfeather"
+				},
+				{
+					"from": "Mario Winans, Enya, P. Diddy",
+					"to": "Mario Winans, Enya, Diddy",
+					"songs": 1,
+					"example": "I Don't Wanna Know"
+				},
+				{
+					"from": "Snoop Dogg, Pharrell",
+					"to": "Snoop Dogg, Pharrell Williams",
+					"songs": 1,
+					"example": "Drop It Like It's Hot"
+				},
+				{
+					"from": "Lil Jon, The East Side Boyz, Usher, Ludacris",
+					"to": "Lil Jon & The East Side Boyz, Usher, Ludacris",
+					"songs": 1,
+					"example": "Lovers And Friends"
+				},
+				{
+					"from": "Young Jeezy, Akon",
+					"to": "Jeezy, Akon",
+					"songs": 1,
+					"example": "Soul Survivor"
+				},
+				{
+					"from": "Ludacris, Pharrell",
+					"to": "Ludacris, Pharrell Williams",
+					"songs": 1,
+					"example": "Money Maker"
+				},
+				{
+					"from": "Usher, Young Jeezy",
+					"to": "Usher, Jeezy",
+					"songs": 1,
+					"example": "Love In This Club"
+				},
+				{
+					"from": "Flo Rida, Diana Gordon",
+					"to": "Flo Rida, Wynter Gordon",
+					"songs": 1,
+					"example": "Sugar"
+				},
+				{
+					"from": "CeeLo Green",
+					"to": "Cee Lo Green",
+					"songs": 1,
+					"example": "F**k You! (Forget You)"
+				},
+				{
+					"from": "Snoop Dogg & Wiz Khalifa, Bruno Mars",
+					"to": "Snoop Dogg, Wiz Khalifa, Bruno Mars",
+					"songs": 1,
+					"example": "Young, Wild & Free"
+				},
+				{
+					"from": "Macklemore, Ryan Lewis, Wanz",
+					"to": "Macklemore & Ryan Lewis, Wanz",
+					"songs": 1,
+					"example": "Thrift Shop"
+				},
+				{
+					"from": "Macklemore, Ryan Lewis, Ray Dalton",
+					"to": "Macklemore & Ryan Lewis, Ray Dalton",
+					"songs": 1,
+					"example": "Can't Hold Us"
+				},
+				{
+					"from": "Icona Pop, Charli XCX",
+					"to": "Icona Pop, Charli xcx",
+					"songs": 1,
+					"example": "I Love It"
+				},
+				{
+					"from": "Robin Thicke, T.I., Pharrell",
+					"to": "Robin Thicke, T.I., Pharrell Williams",
+					"songs": 1,
+					"example": "Blurred Lines"
+				},
+				{
+					"from": "Iggy Azalea, Charli XCX",
+					"to": "Iggy Azalea, Charli xcx",
+					"songs": 1,
+					"example": "Fancy"
+				},
+				{
+					"from": "Charli XCX",
+					"to": "Charli xcx",
+					"songs": 1,
+					"example": "Boom Clap"
+				},
+				{
+					"from": "Skrillex & Diplo, Justin Bieber",
+					"to": "Skrillex, Diplo, Justin Bieber",
+					"songs": 1,
+					"example": "Where Are U Now"
+				},
+				{
+					"from": "Megan Thee Stallion",
+					"to": "Megan Thee Stallion, Beyonce",
+					"songs": 1,
+					"example": "Savage"
+				},
+				{
+					"from": "Ariana Grande",
+					"to": "Ariana Grande, Doja Cat, Megan Thee Stallion",
+					"songs": 1,
+					"example": "34+35"
+				},
+				{
+					"from": "The Weeknd",
+					"to": "The Weeknd, Ariana Grande",
+					"songs": 2,
+					"example": "Save Your Tears"
+				},
+				{
+					"from": "Silk Sonic (Bruno Mars & Anderson .Paak)",
+					"to": "Silk Sonic, Bruno Mars, Anderson .Paak",
+					"songs": 2,
+					"example": "Leave The Door Open"
+				},
+				{
+					"from": "The Kid LAROI, Miley Cyrus",
+					"to": "The Kid LAROI",
+					"songs": 1,
+					"example": "Without You"
+				},
+				{
+					"from": "Dua Lipa",
+					"to": "Dua Lipa, DaBaby",
+					"songs": 1,
+					"example": "Levitating"
+				},
+				{
+					"from": "Taylor Swift",
+					"to": "Taylor Swift, Ice Spice",
+					"songs": 1,
+					"example": "Karma"
+				}
+			]
+		},
 		"split": [
 			{
 				"before": [
@@ -13409,7 +14500,7 @@
 		],
 		"relabelMatrix": [
 			[
-				1469,
+				1471,
 				80,
 				82,
 				31,
@@ -13904,42 +14995,18 @@
 	"roundChanges": {
 		"removed": [
 			{
-				"title": "Fingertips - Pt 2",
-				"performers": "Stevie Wonder",
-				"date": 1963.55,
-				"month": "Jul 1963",
-				"type": 0,
-				"weeks": 7
-			},
-			{
 				"title": "The Whole Town's Laughing At Me",
 				"performers": "Teddy Pendergrass",
 				"date": 1973.9,
 				"month": "Nov 1973",
 				"type": 2,
 				"weeks": 3
-			},
-			{
-				"title": "Born In The USA",
-				"performers": "Bruce Springsteen",
-				"date": 1985.03,
-				"month": "Jan 1985",
-				"type": 0,
-				"weeks": 2
 			}
 		],
 		"added": [
 			{
-				"title": "Fingertips (Part II)",
-				"performers": "Stevie Wonder",
-				"date": 1963.47,
-				"month": "Jun 1963",
-				"type": 0,
-				"weeks": 7
-			},
-			{
 				"title": "The Love I Lost (Part 1)",
-				"performers": "Harold Melvin And The Blue Notes",
+				"performers": "Harold Melvin & The Blue Notes",
 				"date": 1973.75,
 				"month": "Oct 1973",
 				"type": 2,
@@ -13952,21 +15019,13 @@
 				"month": "Dec 1975",
 				"type": 2,
 				"weeks": 3
-			},
-			{
-				"title": "Born In The U.S.A.",
-				"performers": "Bruce Springsteen",
-				"date": 1984.86,
-				"month": "Nov 1984",
-				"type": 0,
-				"weeks": 2
 			}
 		],
 		"merged": [
 			{
 				"into": {
 					"title": "Levitating",
-					"performers": "Dua Lipa",
+					"performers": "Dua Lipa, DaBaby",
 					"date": 2020.8,
 					"month": "Oct 2020",
 					"type": 4,
@@ -14051,6 +15110,24 @@
 		"renamed": [
 			{
 				"from": {
+					"title": "Fingertips - Pt 2",
+					"performers": "Stevie Wonder",
+					"date": 1963.55,
+					"month": "Jul 1963",
+					"type": 0,
+					"weeks": 7
+				},
+				"to": {
+					"title": "Fingertips (Part II)",
+					"performers": "Stevie Wonder",
+					"date": 1963.47,
+					"month": "Jun 1963",
+					"type": 0,
+					"weeks": 7
+				}
+			},
+			{
+				"from": {
 					"title": "A Natural Woman (You Make Me Feel Like)",
 					"performers": "Aretha Franklin",
 					"date": 1967.82,
@@ -14083,24 +15160,6 @@
 					"month": "Mar 1969",
 					"type": 0,
 					"weeks": 11
-				}
-			},
-			{
-				"from": {
-					"title": "Take Me Home, Country Roads",
-					"performers": "John Denver",
-					"date": 1971.56,
-					"month": "Jul 1971",
-					"type": 0,
-					"weeks": 8
-				},
-				"to": {
-					"title": "Take Me Home, Country Roads",
-					"performers": "John Denver, Fat City",
-					"date": 1971.27,
-					"month": "Apr 1971",
-					"type": 0,
-					"weeks": 8
 				}
 			},
 			{
@@ -14177,20 +15236,20 @@
 			},
 			{
 				"from": {
-					"title": "That's What Friends Are For",
-					"performers": "Dionne Warwick",
-					"date": 1985.97,
-					"month": "Dec 1985",
+					"title": "Born In The USA",
+					"performers": "Bruce Springsteen",
+					"date": 1985.03,
+					"month": "Jan 1985",
 					"type": 0,
-					"weeks": 10
+					"weeks": 2
 				},
 				"to": {
-					"title": "That's What Friends Are For",
-					"performers": "Dionne Warwick, Elton John, Gladys Knight, Stevie Wonder",
-					"date": 1985.86,
-					"month": "Nov 1985",
+					"title": "Born In The U.S.A.",
+					"performers": "Bruce Springsteen",
+					"date": 1984.86,
+					"month": "Nov 1984",
 					"type": 0,
-					"weeks": 10
+					"weeks": 2
 				}
 			},
 			{
@@ -14245,42 +15304,6 @@
 					"month": "Dec 1991",
 					"type": 0,
 					"weeks": 8
-				}
-			},
-			{
-				"from": {
-					"title": "Sometimes Love Just Ain't Enough",
-					"performers": "Patty Smyth",
-					"date": 1992.7,
-					"month": "Sep 1992",
-					"type": 3,
-					"weeks": 11
-				},
-				"to": {
-					"title": "Sometimes Love Just Ain't Enough",
-					"performers": "Patty Smyth, Don Henley",
-					"date": 1992.62,
-					"month": "Aug 1992",
-					"type": 3,
-					"weeks": 11
-				}
-			},
-			{
-				"from": {
-					"title": "Savage",
-					"performers": "Megan Thee Stallion",
-					"date": 2020.36,
-					"month": "May 2020",
-					"type": 0,
-					"weeks": 14
-				},
-				"to": {
-					"title": "Savage",
-					"performers": "Megan Thee Stallion, Beyonce",
-					"date": 2020.24,
-					"month": "Mar 2020",
-					"type": 0,
-					"weeks": 14
 				}
 			},
 			{
@@ -14548,7 +15571,7 @@
 			},
 			{
 				"title": "Levitating",
-				"performers": "Dua Lipa",
+				"performers": "Dua Lipa, DaBaby",
 				"date": 2020.8,
 				"month": "Oct 2020",
 				"type": 4,
@@ -14566,7 +15589,7 @@
 			},
 			{
 				"title": "Levitating",
-				"performers": "Dua Lipa",
+				"performers": "Dua Lipa, DaBaby",
 				"date": 2020.8,
 				"month": "Oct 2020",
 				"type": 4,
