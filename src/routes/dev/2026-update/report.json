@@ -15,7 +15,7 @@
 		},
 		"after": {
 			"label": "the piece today",
-			"sourceCommit": "8e5a147"
+			"sourceCommit": "9921de0"
 		},
 		"types": [
 			{
@@ -80,24 +80,24 @@
 	"headline": {
 		"songsBefore": 5141,
 		"songsAfter": 5311,
-		"added": 177,
+		"added": 179,
 		"addedNew": 176,
 		"addedMissing": 0,
-		"addedSplit": 1,
+		"addedSplit": 3,
 		"mergedRows": 7,
 		"mergedGroups": 7,
-		"removed": 0,
-		"renamed": 4,
-		"redated": 4663,
+		"removed": 2,
+		"renamed": 13,
+		"redated": 4661,
 		"redatedOverAYear": 29,
 		"relabelled": 1617,
-		"relabelledPct": 31.5,
+		"relabelledPct": 31.6,
 		"relabelledWeeksPct": 30.1,
 		"loveFlip": 539,
-		"compared": 5127,
+		"compared": 5125,
 		"weeksChanged": 35,
 		"weeksBefore": 34000,
-		"weeksAfter": 35690,
+		"weeksAfter": 35700,
 		"medianMoveWeeks": 6,
 		"stepsToReread": 19,
 		"stepsTextChanged": 11,
@@ -108,8 +108,8 @@
 		"round": {
 			"songsDraft": 5313,
 			"relabelled": 0,
-			"redated": 4731,
-			"weeksChanged": 27
+			"redated": 4729,
+			"weeksChanged": 36
 		}
 	},
 	"unchanged": {
@@ -190,7 +190,7 @@
 					13.3
 				],
 				"after": [
-					16.9,
+					16.8,
 					18.9,
 					20.2,
 					20,
@@ -419,20 +419,20 @@
 				"thisRound": 0.4
 			},
 			{
+				"type": 1,
+				"period": "1958–69",
+				"before": 22.8,
+				"after": 16.8,
+				"change": -6,
+				"thisRound": -0.4
+			},
+			{
 				"type": 2,
 				"period": "2020s",
 				"before": 15.1,
 				"after": 21.1,
 				"change": 6,
 				"thisRound": 0.6
-			},
-			{
-				"type": 1,
-				"period": "1958–69",
-				"before": 22.8,
-				"after": 16.9,
-				"change": -5.9,
-				"thisRound": -0.3
 			},
 			{
 				"type": 2,
@@ -1025,7 +1025,7 @@
 					21.9
 				],
 				"afterShares": [
-					16.9,
+					16.8,
 					27.3
 				]
 			},
@@ -1572,12 +1572,12 @@
 				1792
 			],
 			"after": [
-				6118,
+				6121,
 				5264,
 				5214,
 				5266,
-				5273,
-				5375,
+				5274,
+				5381,
 				3180
 			]
 		}
@@ -2441,7 +2441,7 @@
 					12.2
 				],
 				"byPeriodAfter": [
-					16.9,
+					16.8,
 					18.9,
 					20.2,
 					20,
@@ -3863,7 +3863,7 @@
 					53.4
 				],
 				"byPeriodAfter": [
-					63,
+					62.9,
 					56.4,
 					64.2,
 					63.4,
@@ -4609,12 +4609,12 @@
 					69.4
 				],
 				"byPeriodAfter": [
-					63.5,
+					63.4,
 					57.3,
 					65.6,
 					64.7,
 					53.2,
-					51.9,
+					51.8,
 					63.6
 				],
 				"typesBefore": [
@@ -10360,7 +10360,7 @@
 				],
 				[
 					"+",
-					"19,"
+					"26,"
 				],
 				[
 					"=",
@@ -10452,7 +10452,7 @@
 				],
 				[
 					"+",
-					"11"
+					"12"
 				],
 				[
 					"=",
@@ -10636,14 +10636,14 @@
 			},
 			{
 				"label": "1–4 weeks",
-				"songs": 1389,
-				"earlier": 1389,
+				"songs": 1388,
+				"earlier": 1388,
 				"later": 0
 			},
 			{
 				"label": "1–3 months",
-				"songs": 2856,
-				"earlier": 2856,
+				"songs": 2855,
+				"earlier": 2855,
 				"later": 0
 			},
 			{
@@ -10672,7 +10672,7 @@
 				"oldMonth": "Jan 2023",
 				"newMonth": "Dec 1960",
 				"years": -62.1,
-				"weeks": 7,
+				"weeks": 8,
 				"type": 0,
 				"oldPeriod": "2020s",
 				"newPeriod": "1958–69",
@@ -10696,7 +10696,7 @@
 				"oldMonth": "Jan 2019",
 				"newMonth": "Dec 1958",
 				"years": -60,
-				"weeks": 36,
+				"weeks": 37,
 				"type": 0,
 				"oldPeriod": "(left out)",
 				"newPeriod": "1958–69",
@@ -10708,7 +10708,7 @@
 				"oldMonth": "Jan 2019",
 				"newMonth": "Dec 1960",
 				"years": -58.1,
-				"weeks": 38,
+				"weeks": 39,
 				"type": 0,
 				"oldPeriod": "(left out)",
 				"newPeriod": "1958–69",
@@ -10732,7 +10732,7 @@
 				"oldMonth": "Dec 2017",
 				"newMonth": "Jan 2000",
 				"years": -18,
-				"weeks": 47,
+				"weeks": 48,
 				"type": 2,
 				"oldPeriod": "2010s",
 				"newPeriod": "2000s",
@@ -10804,7 +10804,7 @@
 				"oldMonth": "Jan 2021",
 				"newMonth": "Jan 2017",
 				"years": -4,
-				"weeks": 26,
+				"weeks": 27,
 				"type": 2,
 				"oldPeriod": "2020s",
 				"newPeriod": "2010s",
@@ -10816,7 +10816,7 @@
 				"oldMonth": "Dec 2020",
 				"newMonth": "Jan 2017",
 				"years": -4,
-				"weeks": 10,
+				"weeks": 11,
 				"type": 0,
 				"oldPeriod": "2020s",
 				"newPeriod": "2010s",
@@ -10852,7 +10852,7 @@
 				"oldMonth": "Jan 2022",
 				"newMonth": "Dec 2018",
 				"years": -3,
-				"weeks": 7,
+				"weeks": 8,
 				"type": 0,
 				"oldPeriod": "2020s",
 				"newPeriod": "2010s",
@@ -10895,7 +10895,7 @@
 				"christmas": false
 			},
 			{
-				"title": "Let It Snow, Let It Snow, Let It Snow",
+				"title": "Let It Snow! Let It Snow! Let It Snow!",
 				"performers": "Dean Martin",
 				"oldMonth": "Jan 2021",
 				"newMonth": "Dec 2018",
@@ -10948,7 +10948,7 @@
 				"oldMonth": "Dec 2018",
 				"newMonth": "Jan 2017",
 				"years": -2,
-				"weeks": 27,
+				"weeks": 28,
 				"type": 0,
 				"oldPeriod": "2010s",
 				"newPeriod": "2010s",
@@ -11021,7 +11021,7 @@
 				"performers": "Kelly Clarkson",
 				"newMonth": "Dec 2013",
 				"firstTop10Month": "Dec 2024",
-				"weeks": 7,
+				"weeks": 8,
 				"type": 1
 			},
 			{
@@ -11029,7 +11029,7 @@
 				"performers": "Ariana Grande",
 				"newMonth": "Dec 2014",
 				"firstTop10Month": "Dec 2024",
-				"weeks": 9,
+				"weeks": 10,
 				"type": 3
 			},
 			{
@@ -11054,19 +11054,19 @@
 		"medianMoveWeeks": 6,
 		"crossedPeriod": {
 			"songs": 85,
-			"weeks": 676,
+			"weeks": 683,
 			"flows": [
 				{
 					"from": "2020s",
 					"to": "2010s",
 					"songs": 9,
-					"weeks": 152
+					"weeks": 155
 				},
 				{
 					"from": "2010s",
 					"to": "2000s",
 					"songs": 12,
-					"weeks": 129
+					"weeks": 130
 				},
 				{
 					"from": "2000s",
@@ -11090,7 +11090,7 @@
 					"from": "2010s",
 					"to": "1958–69",
 					"songs": 2,
-					"weeks": 74
+					"weeks": 76
 				},
 				{
 					"from": "1970s",
@@ -11108,7 +11108,7 @@
 					"from": "2020s",
 					"to": "1958–69",
 					"songs": 2,
-					"weeks": 8
+					"weeks": 9
 				}
 			]
 		}
@@ -11125,7 +11125,7 @@
 						"date": 2013.97,
 						"month": "Dec 2013",
 						"type": 1,
-						"weeks": 7,
+						"weeks": 8,
 						"reason": "new",
 						"firstTop10Month": "Dec 2024"
 					},
@@ -11135,7 +11135,7 @@
 						"date": 2014.95,
 						"month": "Dec 2014",
 						"type": 3,
-						"weeks": 9,
+						"weeks": 10,
 						"reason": "new",
 						"firstTop10Month": "Dec 2024"
 					},
@@ -12891,12 +12891,32 @@
 				"label": "A different record that had been counted as one with an older hit of the same name",
 				"songs": [
 					{
+						"title": "Fingertips (Part II)",
+						"performers": "Stevie Wonder",
+						"date": 1963.47,
+						"month": "Jun 1963",
+						"type": 0,
+						"weeks": 7,
+						"reason": "split",
+						"firstTop10Month": null
+					},
+					{
 						"title": "Breaking Up Is Hard To Do",
 						"performers": "Neil Sedaka",
 						"date": 1975.95,
 						"month": "Dec 1975",
 						"type": 2,
 						"weeks": 3,
+						"reason": "split",
+						"firstTop10Month": null
+					},
+					{
+						"title": "Born In The U.S.A.",
+						"performers": "Bruce Springsteen",
+						"date": 1984.86,
+						"month": "Nov 1984",
+						"type": 0,
+						"weeks": 2,
 						"reason": "split",
 						"firstTop10Month": null
 					}
@@ -13101,42 +13121,77 @@
 				]
 			}
 		],
-		"removed": [],
+		"removed": [
+			{
+				"title": "Fingertips - Pt 2",
+				"performers": "Stevie Wonder",
+				"date": 1963.55,
+				"month": "Jul 1963",
+				"type": 0,
+				"weeks": 7
+			},
+			{
+				"title": "Born In The USA",
+				"performers": "Bruce Springsteen",
+				"date": 1985.03,
+				"month": "Jan 1985",
+				"type": 0,
+				"weeks": 2
+			}
+		],
 		"renamed": [
 			{
 				"from": {
-					"title": "(You Make Me Feel Like) A Natural Woman",
-					"performers": "Aretha Franklin",
-					"date": 1967.82,
-					"month": "Oct 1967",
-					"type": 1,
-					"weeks": 3
+					"title": "Take Me Home, Country Roads",
+					"performers": "John Denver",
+					"date": 1971.56,
+					"month": "Jul 1971",
+					"type": 0,
+					"weeks": 8
 				},
 				"to": {
-					"title": "A Natural Woman (You Make Me Feel Like)",
-					"performers": "Aretha Franklin",
-					"date": 1967.75,
-					"month": "Oct 1967",
-					"type": 1,
-					"weeks": 3
+					"title": "Take Me Home, Country Roads",
+					"performers": "John Denver, Fat City",
+					"date": 1971.27,
+					"month": "Apr 1971",
+					"type": 0,
+					"weeks": 8
 				}
 			},
 			{
 				"from": {
-					"title": "Aquarius/Let The Sunshine In (The Flesh Failures)",
-					"performers": "The 5th Dimension",
-					"date": 1969.24,
-					"month": "Mar 1969",
-					"type": 0,
-					"weeks": 11
+					"title": "ANNIE's SONG",
+					"performers": "John Denver",
+					"date": 1974.49,
+					"month": "Jun 1974",
+					"type": 1,
+					"weeks": 7
 				},
 				"to": {
-					"title": "Aquarius/Let The Sunshine In",
-					"performers": "The 5th Dimension",
-					"date": 1969.18,
-					"month": "Mar 1969",
+					"title": "Annie's Song",
+					"performers": "John Denver",
+					"date": 1974.42,
+					"month": "Jun 1974",
+					"type": 1,
+					"weeks": 7
+				}
+			},
+			{
+				"from": {
+					"title": "(your Love Has Lifted Me) Higher And Higher",
+					"performers": "Rita Coolidge",
+					"date": 1977.58,
+					"month": "Jul 1977",
 					"type": 0,
-					"weeks": 11
+					"weeks": 7
+				},
+				"to": {
+					"title": "(Your Love Has Lifted Me) Higher And Higher",
+					"performers": "Rita Coolidge",
+					"date": 1977.35,
+					"month": "May 1977",
+					"type": 1,
+					"weeks": 7
 				}
 			},
 			{
@@ -13159,20 +13214,164 @@
 			},
 			{
 				"from": {
-					"title": "Smells Like Teen Spirit",
-					"performers": "Nirvana",
-					"date": 1992.03,
-					"month": "Jan 1992",
+					"title": "Don't Stop 'til You Get Enough",
+					"performers": "Michael Jackson",
+					"date": 1979.74,
+					"month": "Sep 1979",
 					"type": 0,
+					"weeks": 6
+				},
+				"to": {
+					"title": "Don't Stop 'Til You Get Enough",
+					"performers": "Michael Jackson",
+					"date": 1979.57,
+					"month": "Jul 1979",
+					"type": 6,
+					"weeks": 6
+				}
+			},
+			{
+				"from": {
+					"title": "TUSK",
+					"performers": "Fleetwood Mac",
+					"date": 1979.82,
+					"month": "Oct 1979",
+					"type": 0,
+					"weeks": 5
+				},
+				"to": {
+					"title": "Tusk",
+					"performers": "Fleetwood Mac",
+					"date": 1979.76,
+					"month": "Oct 1979",
+					"type": 3,
+					"weeks": 5
+				}
+			},
+			{
+				"from": {
+					"title": "That's What Friends Are For",
+					"performers": "Dionne Warwick",
+					"date": 1985.97,
+					"month": "Dec 1985",
+					"type": 0,
+					"weeks": 10
+				},
+				"to": {
+					"title": "That's What Friends Are For",
+					"performers": "Dionne Warwick, Elton John, Gladys Knight, Stevie Wonder",
+					"date": 1985.86,
+					"month": "Nov 1985",
+					"type": 0,
+					"weeks": 10
+				}
+			},
+			{
+				"from": {
+					"title": "With or Without You",
+					"performers": "U2",
+					"date": 1987.31,
+					"month": "Apr 1987",
+					"type": 3,
 					"weeks": 8
 				},
 				"to": {
-					"title": "Smells Like Teen Spirit!",
-					"performers": "Nirvana",
-					"date": 1991.93,
-					"month": "Dec 1991",
-					"type": 0,
+					"title": "With Or Without You",
+					"performers": "U2",
+					"date": 1987.22,
+					"month": "Mar 1987",
+					"type": 3,
 					"weeks": 8
+				}
+			},
+			{
+				"from": {
+					"title": "Mony Mony",
+					"performers": "Billy Idol",
+					"date": 1987.81,
+					"month": "Oct 1987",
+					"type": 4,
+					"weeks": 6
+				},
+				"to": {
+					"title": "Mony Mony \"Live\"",
+					"performers": "Billy Idol",
+					"date": 1987.68,
+					"month": "Sep 1987",
+					"type": 6,
+					"weeks": 6
+				}
+			},
+			{
+				"from": {
+					"title": "Sometimes Love Just Ain't Enough",
+					"performers": "Patty Smyth",
+					"date": 1992.7,
+					"month": "Sep 1992",
+					"type": 3,
+					"weeks": 11
+				},
+				"to": {
+					"title": "Sometimes Love Just Ain't Enough",
+					"performers": "Patty Smyth, Don Henley",
+					"date": 1992.62,
+					"month": "Aug 1992",
+					"type": 3,
+					"weeks": 11
+				}
+			},
+			{
+				"from": {
+					"title": "Savage",
+					"performers": "Megan Thee Stallion",
+					"date": 2020.36,
+					"month": "May 2020",
+					"type": 7,
+					"weeks": 14
+				},
+				"to": {
+					"title": "Savage",
+					"performers": "Megan Thee Stallion, Beyonce",
+					"date": 2020.24,
+					"month": "Mar 2020",
+					"type": 0,
+					"weeks": 14
+				}
+			},
+			{
+				"from": {
+					"title": "34+35",
+					"performers": "Ariana Grande",
+					"date": 2020.87,
+					"month": "Nov 2020",
+					"type": 6,
+					"weeks": 10
+				},
+				"to": {
+					"title": "34+35",
+					"performers": "Ariana Grande, Doja Cat, Megan Thee Stallion",
+					"date": 2020.87,
+					"month": "Nov 2020",
+					"type": 6,
+					"weeks": 10
+				}
+			},
+			{
+				"from": {
+					"title": "Let It Snow, Let It Snow, Let It Snow",
+					"performers": "Dean Martin",
+					"date": 2021.01,
+					"month": "Jan 2021",
+					"type": 0,
+					"weeks": 1
+				},
+				"to": {
+					"title": "Let It Snow! Let It Snow! Let It Snow!",
+					"performers": "Dean Martin",
+					"date": 2018.96,
+					"month": "Dec 2018",
+					"type": 1,
+					"weeks": 9
 				}
 			}
 		],
@@ -13210,7 +13409,7 @@
 		],
 		"relabelMatrix": [
 			[
-				1471,
+				1469,
 				80,
 				82,
 				31,
@@ -13297,7 +13496,7 @@
 				"date": 2000.02,
 				"month": "Jan 2000",
 				"type": 2,
-				"weeks": 47,
+				"weeks": 48,
 				"typeBefore": 1
 			},
 			{
@@ -13525,7 +13724,7 @@
 				"date": 2000.02,
 				"month": "Jan 2000",
 				"type": 2,
-				"weeks": 47,
+				"weeks": 48,
 				"weeksBefore": 25
 			},
 			{
@@ -13547,6 +13746,33 @@
 				"weeksBefore": 5
 			},
 			{
+				"title": "Rockin' Around The Christmas Tree",
+				"performers": "Brenda Lee",
+				"date": 1960.95,
+				"month": "Dec 1960",
+				"type": 0,
+				"weeks": 39,
+				"weeksBefore": 20
+			},
+			{
+				"title": "Jingle Bell Rock",
+				"performers": "Bobby Helms",
+				"date": 1958.97,
+				"month": "Dec 1958",
+				"type": 0,
+				"weeks": 37,
+				"weeksBefore": 18
+			},
+			{
+				"title": "Last Christmas",
+				"performers": "Wham!",
+				"date": 2017.02,
+				"month": "Jan 2017",
+				"type": 2,
+				"weeks": 27,
+				"weeksBefore": 8
+			},
+			{
 				"title": "I Remember Everything",
 				"performers": "Zach Bryan, Kacey Musgraves",
 				"date": 2023.69,
@@ -13556,31 +13782,13 @@
 				"weeksBefore": 4
 			},
 			{
-				"title": "Rockin' Around The Christmas Tree",
-				"performers": "Brenda Lee",
-				"date": 1960.95,
-				"month": "Dec 1960",
-				"type": 0,
-				"weeks": 38,
-				"weeksBefore": 20
-			},
-			{
-				"title": "Jingle Bell Rock",
-				"performers": "Bobby Helms",
-				"date": 1958.97,
-				"month": "Dec 1958",
-				"type": 0,
-				"weeks": 36,
-				"weeksBefore": 18
-			},
-			{
-				"title": "Last Christmas",
-				"performers": "Wham!",
+				"title": "It's The Most Wonderful Time Of The Year",
+				"performers": "Andy Williams",
 				"date": 2017.02,
 				"month": "Jan 2017",
-				"type": 2,
-				"weeks": 26,
-				"weeksBefore": 8
+				"type": 0,
+				"weeks": 28,
+				"weeksBefore": 13
 			},
 			{
 				"title": "Paint The Town Red",
@@ -13592,15 +13800,6 @@
 				"weeksBefore": 5
 			},
 			{
-				"title": "It's The Most Wonderful Time Of The Year",
-				"performers": "Andy Williams",
-				"date": 2017.02,
-				"month": "Jan 2017",
-				"type": 0,
-				"weeks": 27,
-				"weeksBefore": 13
-			},
-			{
 				"title": "A Holly Jolly Christmas",
 				"performers": "Burl Ives",
 				"date": 2017.02,
@@ -13610,7 +13809,7 @@
 				"weeksBefore": 17
 			},
 			{
-				"title": "Let It Snow, Let It Snow, Let It Snow",
+				"title": "Let It Snow! Let It Snow! Let It Snow!",
 				"performers": "Dean Martin",
 				"date": 2018.96,
 				"month": "Dec 2018",
@@ -13642,7 +13841,7 @@
 				"date": 2018.98,
 				"month": "Dec 2018",
 				"type": 0,
-				"weeks": 7,
+				"weeks": 8,
 				"weeksBefore": 1
 			},
 			{
@@ -13651,8 +13850,17 @@
 				"date": 1960.95,
 				"month": "Dec 1960",
 				"type": 0,
-				"weeks": 7,
+				"weeks": 8,
 				"weeksBefore": 1
+			},
+			{
+				"title": "Feliz Navidad",
+				"performers": "Jose Feliciano",
+				"date": 2017.02,
+				"month": "Jan 2017",
+				"type": 0,
+				"weeks": 11,
+				"weeksBefore": 7
 			},
 			{
 				"title": "Thinkin' Bout Me",
@@ -13671,15 +13879,6 @@
 				"type": 2,
 				"weeks": 7,
 				"weeksBefore": 10
-			},
-			{
-				"title": "Feliz Navidad",
-				"performers": "Jose Feliciano",
-				"date": 2017.02,
-				"month": "Jan 2017",
-				"type": 0,
-				"weeks": 10,
-				"weeksBefore": 7
 			},
 			{
 				"title": "Fukumean",
@@ -13705,15 +13904,39 @@
 	"roundChanges": {
 		"removed": [
 			{
+				"title": "Fingertips - Pt 2",
+				"performers": "Stevie Wonder",
+				"date": 1963.55,
+				"month": "Jul 1963",
+				"type": 0,
+				"weeks": 7
+			},
+			{
 				"title": "The Whole Town's Laughing At Me",
 				"performers": "Teddy Pendergrass",
 				"date": 1973.9,
 				"month": "Nov 1973",
 				"type": 2,
 				"weeks": 3
+			},
+			{
+				"title": "Born In The USA",
+				"performers": "Bruce Springsteen",
+				"date": 1985.03,
+				"month": "Jan 1985",
+				"type": 0,
+				"weeks": 2
 			}
 		],
 		"added": [
+			{
+				"title": "Fingertips (Part II)",
+				"performers": "Stevie Wonder",
+				"date": 1963.47,
+				"month": "Jun 1963",
+				"type": 0,
+				"weeks": 7
+			},
 			{
 				"title": "The Love I Lost (Part 1)",
 				"performers": "Harold Melvin And The Blue Notes",
@@ -13729,6 +13952,14 @@
 				"month": "Dec 1975",
 				"type": 2,
 				"weeks": 3
+			},
+			{
+				"title": "Born In The U.S.A.",
+				"performers": "Bruce Springsteen",
+				"date": 1984.86,
+				"month": "Nov 1984",
+				"type": 0,
+				"weeks": 2
 			}
 		],
 		"merged": [
@@ -13763,7 +13994,7 @@
 			{
 				"into": {
 					"title": "34+35",
-					"performers": "Ariana Grande",
+					"performers": "Ariana Grande, Doja Cat, Megan Thee Stallion",
 					"date": 2020.87,
 					"month": "Nov 2020",
 					"type": 6,
@@ -13817,7 +14048,260 @@
 				]
 			}
 		],
-		"renamed": [],
+		"renamed": [
+			{
+				"from": {
+					"title": "A Natural Woman (You Make Me Feel Like)",
+					"performers": "Aretha Franklin",
+					"date": 1967.82,
+					"month": "Oct 1967",
+					"type": 1,
+					"weeks": 3
+				},
+				"to": {
+					"title": "(You Make Me Feel Like) A Natural Woman",
+					"performers": "Aretha Franklin",
+					"date": 1967.75,
+					"month": "Oct 1967",
+					"type": 1,
+					"weeks": 3
+				}
+			},
+			{
+				"from": {
+					"title": "Aquarius/Let The Sunshine In",
+					"performers": "The 5th Dimension",
+					"date": 1969.24,
+					"month": "Mar 1969",
+					"type": 0,
+					"weeks": 11
+				},
+				"to": {
+					"title": "Aquarius/Let The Sunshine In (The Flesh Failures)",
+					"performers": "The 5th Dimension",
+					"date": 1969.18,
+					"month": "Mar 1969",
+					"type": 0,
+					"weeks": 11
+				}
+			},
+			{
+				"from": {
+					"title": "Take Me Home, Country Roads",
+					"performers": "John Denver",
+					"date": 1971.56,
+					"month": "Jul 1971",
+					"type": 0,
+					"weeks": 8
+				},
+				"to": {
+					"title": "Take Me Home, Country Roads",
+					"performers": "John Denver, Fat City",
+					"date": 1971.27,
+					"month": "Apr 1971",
+					"type": 0,
+					"weeks": 8
+				}
+			},
+			{
+				"from": {
+					"title": "ANNIE's SONG",
+					"performers": "John Denver",
+					"date": 1974.49,
+					"month": "Jun 1974",
+					"type": 1,
+					"weeks": 7
+				},
+				"to": {
+					"title": "Annie's Song",
+					"performers": "John Denver",
+					"date": 1974.42,
+					"month": "Jun 1974",
+					"type": 1,
+					"weeks": 7
+				}
+			},
+			{
+				"from": {
+					"title": "(your Love Has Lifted Me) Higher And Higher",
+					"performers": "Rita Coolidge",
+					"date": 1977.58,
+					"month": "Jul 1977",
+					"type": 1,
+					"weeks": 7
+				},
+				"to": {
+					"title": "(Your Love Has Lifted Me) Higher And Higher",
+					"performers": "Rita Coolidge",
+					"date": 1977.35,
+					"month": "May 1977",
+					"type": 1,
+					"weeks": 7
+				}
+			},
+			{
+				"from": {
+					"title": "Don't Stop 'til You Get Enough",
+					"performers": "Michael Jackson",
+					"date": 1979.75,
+					"month": "Oct 1979",
+					"type": 6,
+					"weeks": 6
+				},
+				"to": {
+					"title": "Don't Stop 'Til You Get Enough",
+					"performers": "Michael Jackson",
+					"date": 1979.57,
+					"month": "Jul 1979",
+					"type": 6,
+					"weeks": 6
+				}
+			},
+			{
+				"from": {
+					"title": "TUSK",
+					"performers": "Fleetwood Mac",
+					"date": 1979.82,
+					"month": "Oct 1979",
+					"type": 3,
+					"weeks": 5
+				},
+				"to": {
+					"title": "Tusk",
+					"performers": "Fleetwood Mac",
+					"date": 1979.76,
+					"month": "Oct 1979",
+					"type": 3,
+					"weeks": 5
+				}
+			},
+			{
+				"from": {
+					"title": "That's What Friends Are For",
+					"performers": "Dionne Warwick",
+					"date": 1985.97,
+					"month": "Dec 1985",
+					"type": 0,
+					"weeks": 10
+				},
+				"to": {
+					"title": "That's What Friends Are For",
+					"performers": "Dionne Warwick, Elton John, Gladys Knight, Stevie Wonder",
+					"date": 1985.86,
+					"month": "Nov 1985",
+					"type": 0,
+					"weeks": 10
+				}
+			},
+			{
+				"from": {
+					"title": "With or Without You",
+					"performers": "U2",
+					"date": 1987.32,
+					"month": "Apr 1987",
+					"type": 3,
+					"weeks": 8
+				},
+				"to": {
+					"title": "With Or Without You",
+					"performers": "U2",
+					"date": 1987.22,
+					"month": "Mar 1987",
+					"type": 3,
+					"weeks": 8
+				}
+			},
+			{
+				"from": {
+					"title": "Mony Mony",
+					"performers": "Billy Idol",
+					"date": 1987.81,
+					"month": "Oct 1987",
+					"type": 6,
+					"weeks": 6
+				},
+				"to": {
+					"title": "Mony Mony \"Live\"",
+					"performers": "Billy Idol",
+					"date": 1987.68,
+					"month": "Sep 1987",
+					"type": 6,
+					"weeks": 6
+				}
+			},
+			{
+				"from": {
+					"title": "Smells Like Teen Spirit!",
+					"performers": "Nirvana",
+					"date": 1992.03,
+					"month": "Jan 1992",
+					"type": 0,
+					"weeks": 8
+				},
+				"to": {
+					"title": "Smells Like Teen Spirit",
+					"performers": "Nirvana",
+					"date": 1991.93,
+					"month": "Dec 1991",
+					"type": 0,
+					"weeks": 8
+				}
+			},
+			{
+				"from": {
+					"title": "Sometimes Love Just Ain't Enough",
+					"performers": "Patty Smyth",
+					"date": 1992.7,
+					"month": "Sep 1992",
+					"type": 3,
+					"weeks": 11
+				},
+				"to": {
+					"title": "Sometimes Love Just Ain't Enough",
+					"performers": "Patty Smyth, Don Henley",
+					"date": 1992.62,
+					"month": "Aug 1992",
+					"type": 3,
+					"weeks": 11
+				}
+			},
+			{
+				"from": {
+					"title": "Savage",
+					"performers": "Megan Thee Stallion",
+					"date": 2020.36,
+					"month": "May 2020",
+					"type": 0,
+					"weeks": 14
+				},
+				"to": {
+					"title": "Savage",
+					"performers": "Megan Thee Stallion, Beyonce",
+					"date": 2020.24,
+					"month": "Mar 2020",
+					"type": 0,
+					"weeks": 14
+				}
+			},
+			{
+				"from": {
+					"title": "Let It Snow, Let It Snow, Let It Snow",
+					"performers": "Dean Martin",
+					"date": 2021.01,
+					"month": "Jan 2021",
+					"type": 1,
+					"weeks": 9
+				},
+				"to": {
+					"title": "Let It Snow! Let It Snow! Let It Snow!",
+					"performers": "Dean Martin",
+					"date": 2018.96,
+					"month": "Dec 2018",
+					"type": 1,
+					"weeks": 9
+				}
+			}
+		],
 		"weeks": [
 			{
 				"title": "The Twist",
@@ -13996,7 +14480,7 @@
 				"date": 2000.02,
 				"month": "Jan 2000",
 				"type": 2,
-				"weeks": 47,
+				"weeks": 48,
 				"weeksBefore": 46
 			},
 			{
@@ -14009,13 +14493,58 @@
 				"weeksBefore": 6
 			},
 			{
+				"title": "It's The Most Wonderful Time Of The Year",
+				"performers": "Andy Williams",
+				"date": 2017.02,
+				"month": "Jan 2017",
+				"type": 0,
+				"weeks": 28,
+				"weeksBefore": 27
+			},
+			{
+				"title": "Jingle Bell Rock",
+				"performers": "Bobby Helms",
+				"date": 1958.97,
+				"month": "Dec 1958",
+				"type": 0,
+				"weeks": 37,
+				"weeksBefore": 36
+			},
+			{
+				"title": "Rockin' Around The Christmas Tree",
+				"performers": "Brenda Lee",
+				"date": 1960.95,
+				"month": "Dec 1960",
+				"type": 0,
+				"weeks": 39,
+				"weeksBefore": 38
+			},
+			{
 				"title": "34+35",
-				"performers": "Ariana Grande",
+				"performers": "Ariana Grande, Doja Cat, Megan Thee Stallion",
 				"date": 2020.87,
 				"month": "Nov 2020",
 				"type": 6,
 				"weeks": 10,
 				"weeksBefore": 1
+			},
+			{
+				"title": "Feliz Navidad",
+				"performers": "Jose Feliciano",
+				"date": 2017.02,
+				"month": "Jan 2017",
+				"type": 0,
+				"weeks": 11,
+				"weeksBefore": 10
+			},
+			{
+				"title": "Last Christmas",
+				"performers": "Wham!",
+				"date": 2017.02,
+				"month": "Jan 2017",
+				"type": 2,
+				"weeks": 27,
+				"weeksBefore": 26
 			},
 			{
 				"title": "Levitating",
@@ -14028,7 +14557,7 @@
 			},
 			{
 				"title": "34+35",
-				"performers": "Ariana Grande",
+				"performers": "Ariana Grande, Doja Cat, Megan Thee Stallion",
 				"date": 2020.87,
 				"month": "Nov 2020",
 				"type": 6,
@@ -14045,6 +14574,15 @@
 				"weeksBefore": 21
 			},
 			{
+				"title": "Sleigh Ride",
+				"performers": "The Ronettes",
+				"date": 2018.98,
+				"month": "Dec 2018",
+				"type": 0,
+				"weeks": 8,
+				"weeksBefore": 7
+			},
+			{
 				"title": "Karma",
 				"performers": "Taylor Swift, Ice Spice",
 				"date": 2022.85,
@@ -14054,11 +14592,38 @@
 				"weeksBefore": 1
 			},
 			{
+				"title": "The Christmas Song (Merry Christmas To You)",
+				"performers": "Nat King Cole",
+				"date": 1960.95,
+				"month": "Dec 1960",
+				"type": 0,
+				"weeks": 8,
+				"weeksBefore": 7
+			},
+			{
 				"title": "Karma",
 				"performers": "Taylor Swift, Ice Spice",
 				"date": 2022.85,
 				"month": "Nov 2022",
 				"type": 0,
+				"weeks": 8,
+				"weeksBefore": 7
+			},
+			{
+				"title": "Santa Tell Me",
+				"performers": "Ariana Grande",
+				"date": 2014.95,
+				"month": "Dec 2014",
+				"type": 3,
+				"weeks": 10,
+				"weeksBefore": 9
+			},
+			{
+				"title": "Underneath The Tree",
+				"performers": "Kelly Clarkson",
+				"date": 2013.97,
+				"month": "Dec 2013",
+				"type": 1,
 				"weeks": 8,
 				"weeksBefore": 7
 			}
@@ -14211,7 +14776,7 @@
 			},
 			{
 				"key": "lastChartDate",
-				"after": "December 19, 2026",
+				"after": "December 26, 2026",
 				"before": [],
 				"draft": [
 					"December 19, 2026"
@@ -14223,7 +14788,7 @@
 			},
 			{
 				"key": "lastWeeksFromSecondScrape",
-				"after": "11",
+				"after": "12",
 				"before": [],
 				"draft": [
 					"11"
@@ -14560,7 +15125,7 @@
 				"period": "1958–69",
 				"text": "17%",
 				"chart": "17%",
-				"exact": 16.85,
+				"exact": 16.84,
 				"agrees": true,
 				"stepNumber": 7
 			},
@@ -14580,7 +15145,7 @@
 				"period": "1958–69",
 				"text": "44%",
 				"chart": "44%",
-				"exact": 44.18,
+				"exact": 44.16,
 				"agrees": true,
 				"stepNumber": 13
 			},
@@ -14600,7 +15165,7 @@
 				"period": "1958–69",
 				"text": "63%",
 				"chart": "63%",
-				"exact": 63.45,
+				"exact": 63.42,
 				"agrees": true,
 				"stepNumber": 21
 			},
