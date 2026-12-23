@@ -2,6 +2,7 @@
 	"name": "svelte-starter",
 	"version": "5.13.0",
 	"scripts": {
+		"receive": "node tasks/receive-data.js",
 		"style": "node tasks/style-dictionary.js",
 		"dev-2026-update": "node tasks/dev-2026-update.js",
 		"dev": "vite dev",

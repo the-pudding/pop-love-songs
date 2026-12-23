@@ -17,7 +17,7 @@ yarn.lock
 # Saved snapshots for the /dev/2026-update review page: keep them byte-for-byte
 src/routes/dev/2026-update/baseline
 src/routes/dev/2026-update/report.json
-# Written by `make piece` in the data repo
+# Written by `npm run receive`
 src/data/pop-love-songs-data.json
 src/data/copy-figures.json
 # Prompt records: keep byte-for-byte

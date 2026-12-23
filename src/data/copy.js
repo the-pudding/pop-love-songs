@@ -2,7 +2,7 @@
 //
 // The text may contain HTML. Love song types are styled by class name (e.g. <span class=serenade>), see app.css.
 // In a figCaption, SIXTIES_PERCENT and MODERN_PERCENT are replaced with the percentages on the chart (see figCaption.js).
-// Figures come from copy-figures.json, written with the data by `make piece` in foundational-billboard-hits-data.
+// Figures come from copy-figures.json, written with the data by `npm run receive` (tasks/receive-data.js).
 //
 import f from "./copy-figures.json";
 
