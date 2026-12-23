@@ -20,3 +20,6 @@ src/routes/dev/2026-update/report.json
 # Written by `make piece` in the data repo
 src/data/pop-love-songs-data.json
 src/data/copy-figures.json
+# Prompt records: keep byte-for-byte
+/Claude prompt used to label love song types.md
+/GPT prompt used to label love song types.md
