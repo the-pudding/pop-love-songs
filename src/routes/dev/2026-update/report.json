@@ -91,10 +91,10 @@
 		"artistNamesSongs": 314,
 		"redated": 4663,
 		"redatedOverAYear": 29,
-		"relabelled": 1617,
+		"relabelled": 1615,
 		"relabelledPct": 31.5,
 		"relabelledWeeksPct": 30.1,
-		"loveFlip": 539,
+		"loveFlip": 538,
 		"compared": 5127,
 		"weeksChanged": 35,
 		"weeksBefore": 34000,
@@ -108,7 +108,7 @@
 		"lastDateBefore": "Oct 2023",
 		"round": {
 			"songsDraft": 5313,
-			"relabelled": 0,
+			"relabelled": 2,
 			"redated": 4731,
 			"weeksChanged": 36
 		}
@@ -163,7 +163,7 @@
 				"after": [
 					34.8,
 					37,
-					28.3,
+					28.4,
 					23.5,
 					28.2,
 					35.5,
@@ -191,9 +191,9 @@
 					13.3
 				],
 				"after": [
-					16.8,
+					16.7,
 					18.9,
-					20.2,
+					20.1,
 					20,
 					12.9,
 					9.4,
@@ -221,7 +221,7 @@
 					20.5
 				],
 				"after": [
-					27.3,
+					27.4,
 					20.3,
 					21.3,
 					22.1,
@@ -403,7 +403,7 @@
 			"after": [
 				65.2,
 				63,
-				71.7,
+				71.6,
 				76.5,
 				71.8,
 				64.5,
@@ -423,9 +423,9 @@
 				"type": 1,
 				"period": "1958–69",
 				"before": 22.8,
-				"after": 16.8,
-				"change": -6,
-				"thisRound": -0.4
+				"after": 16.7,
+				"change": -6.1,
+				"thisRound": -0.5
 			},
 			{
 				"type": 2,
@@ -447,9 +447,9 @@
 				"type": 2,
 				"period": "1958–69",
 				"before": 21.9,
-				"after": 27.3,
-				"change": 5.4,
-				"thisRound": -0.5
+				"after": 27.4,
+				"change": 5.5,
+				"thisRound": -0.4
 			},
 			{
 				"type": 3,
@@ -596,14 +596,6 @@
 				"thisRound": -0.6
 			},
 			{
-				"type": 0,
-				"period": "1980s",
-				"before": 30.5,
-				"after": 28.3,
-				"change": -2.2,
-				"thisRound": -0.2
-			},
-			{
 				"type": 2,
 				"period": "1990s",
 				"before": 19.9,
@@ -629,6 +621,14 @@
 			},
 			{
 				"type": 0,
+				"period": "1980s",
+				"before": 30.5,
+				"after": 28.4,
+				"change": -2.1,
+				"thisRound": -0.1
+			},
+			{
+				"type": 0,
 				"period": "1990s",
 				"before": 25.6,
 				"after": 23.5,
@@ -639,9 +639,9 @@
 				"type": 1,
 				"period": "1980s",
 				"before": 22.2,
-				"after": 20.2,
-				"change": -2,
-				"thisRound": 0
+				"after": 20.1,
+				"change": -2.1,
+				"thisRound": -0.1
 			},
 			{
 				"type": 3,
@@ -1026,8 +1026,8 @@
 					21.9
 				],
 				"afterShares": [
-					16.8,
-					27.3
+					16.7,
+					27.4
 				]
 			},
 			{
@@ -1091,7 +1091,7 @@
 					15.7
 				],
 				"afterShares": [
-					20.2,
+					20.1,
 					21.3
 				]
 			},
@@ -2442,9 +2442,9 @@
 					12.2
 				],
 				"byPeriodAfter": [
-					16.8,
+					16.7,
 					18.9,
-					20.2,
+					20.1,
 					20,
 					12.9,
 					9.4,
@@ -3326,7 +3326,7 @@
 				"byPeriodAfter": [
 					44.2,
 					39.2,
-					41.4,
+					41.3,
 					42.1,
 					26.7,
 					22.5,
@@ -3468,7 +3468,7 @@
 				"byPeriodAfter": [
 					57,
 					48.5,
-					52.9,
+					52.8,
 					51.7,
 					37.2,
 					32.5,
@@ -3728,7 +3728,7 @@
 				"byPeriodAfter": [
 					60.5,
 					53.9,
-					62.4,
+					62.3,
 					60.7,
 					44.2,
 					42.1,
@@ -3866,7 +3866,7 @@
 				"byPeriodAfter": [
 					62.9,
 					56.4,
-					64.2,
+					64.1,
 					63.4,
 					50.3,
 					47.4,
@@ -4612,7 +4612,7 @@
 				"byPeriodAfter": [
 					63.4,
 					57.3,
-					65.6,
+					65.5,
 					64.7,
 					53.2,
 					51.8,
@@ -5493,7 +5493,7 @@
 				"byPeriodAfter": [
 					65.2,
 					63,
-					71.7,
+					71.6,
 					76.5,
 					71.8,
 					64.5,
@@ -5646,7 +5646,7 @@
 				"byPeriodAfter": [
 					65.2,
 					63,
-					71.7,
+					71.6,
 					76.5,
 					71.8,
 					64.5,
@@ -5714,7 +5714,7 @@
 				"byPeriodAfter": [
 					65.2,
 					63,
-					71.7,
+					71.6,
 					76.5,
 					71.8,
 					64.5,
@@ -14500,8 +14500,8 @@
 		],
 		"relabelMatrix": [
 			[
-				1471,
-				80,
+				1472,
+				79,
 				82,
 				31,
 				57,
@@ -14521,8 +14521,8 @@
 			],
 			[
 				30,
-				43,
-				632,
+				42,
+				633,
 				32,
 				49,
 				30,
@@ -14807,7 +14807,26 @@
 				"typeBefore": 1
 			}
 		],
-		"relabelledThisRound": [],
+		"relabelledThisRound": [
+			{
+				"title": "Just A Dream",
+				"performers": "Jimmy Clanton & His Rockets",
+				"date": 1958.59,
+				"month": "Aug 1958",
+				"type": 2,
+				"weeks": 8,
+				"typeBefore": 1
+			},
+			{
+				"title": "Cars",
+				"performers": "Gary Numan",
+				"date": 1980.13,
+				"month": "Feb 1980",
+				"type": 0,
+				"weeks": 5,
+				"typeBefore": 1
+			}
+		],
 		"weeksChanges": [
 			{
 				"title": "All I Want For Christmas Is You",
@@ -16089,7 +16108,7 @@
 				"computed": "890",
 				"inFile": "890",
 				"agrees": true,
-				"note": "894, which the text rounds to the nearest ten"
+				"note": "892, which the text rounds to the nearest ten"
 			},
 			{
 				"key": "serenadeShare1960s",
@@ -16148,7 +16167,7 @@
 				"period": "1958–69",
 				"text": "17%",
 				"chart": "17%",
-				"exact": 16.84,
+				"exact": 16.71,
 				"agrees": true,
 				"stepNumber": 7
 			},
