@@ -173,7 +173,9 @@
 			<li>
 				<strong>Interaction.</strong> Playable example songs show a progress border
 				and dim the other examples; two audio clips were added; mobile tap regions
-				flash briefly instead of staying gray.
+				flash briefly instead of staying gray. On the last chart step (25), the chart
+				now slides down to make room for the search bars, which then fade in; it
+				used to jump.
 			</li>
 		</ul>
 	</section>
