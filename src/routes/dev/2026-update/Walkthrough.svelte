@@ -166,8 +166,8 @@
 			<li>
 				<strong>Text.</strong>
 				{h.stepsTextChanged} steps have new wording, mostly new numbers; {h.methodsChanged}
-				of {r.methods.length} methods sections were rewritten. Every figure in the
-				text is now computed from the data.
+				of {r.methods.length} methods sections changed. Every figure in the text
+				is now computed from the data.
 			</li>
 			<li>
 				<strong>Artists.</strong> Artists come from the shared data repo under

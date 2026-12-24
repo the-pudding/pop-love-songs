@@ -343,7 +343,7 @@
 						which becomes the last type.
 					</li>
 					<li>
-						Text rewritten where the numbers changed; the methods rewritten; new
+						Text rewritten where the numbers changed; the methods updated; new
 						example songs and audio for It’s Complicated.
 					</li>
 				</ul>

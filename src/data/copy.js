@@ -49,15 +49,22 @@ export default {
 			]
 		},
 		{
-			title: `[SPOILER ALERT] How did you come up with your ${f.loveSongTypesWords} love song types?`,
+			title: `[SPOILER ALERT] How did you develop and then assign your ${f.loveSongTypesWords} love song types?`,
 			paragraphs: [
-				"By hand. We started with a grid made of two questions:",
+				"I, Michelle, come from a qualitative research background, so we used a process called “clustering” to find “themes” in a large volume of qualitative data (in this case, music and lyrics). (Mentally, this is a similar process to what happens when Humanities scholars find the themes in a body of literary or philosophical work!)",
+				"We started with the most obvious song types—the Serenade—and slowly expanded towards types that seemed to defy these, until we had created a collection of themes that seemed to represent the vast majority, if not all of the songs. This process involved going back and forth between our own lived experience of what love songs existed, and testing the framework—with GPT4o’s help—against the actual data to find exceptions and improve our model. Every time GPT4o came back with labelled data, we combed through by hand to see how much we agreed. The disagreements produced new insights.",
+				"Still not satisfied? <i>Ok, here’s a bit more of the details:</i>",
+				"At our least structured, we were simply assessing the songs we saw, and adjusting categories to better match them.",
+				"At our most structured (and where we tried to start the process), we came up with a matrix made of two metrics. Here it is:",
 				"love-song-type-matrix-attempt.png",
-				"Given love songs are fundamentally about the romantic dynamics between (at least) two people, the rows ask how the other person feels: you love(d) them, and they either (a) might love you, (b) do love you back, or (c) don’t love you (but might have once). The columns ask how traditional the song’s view of love is. As you can see, the less traditional types refuse to stay in one row.",
-				"In the end, we felt the grid was more confusing than helpful, but it helped us land on our ultimate love song categories.",
-				"I, Michelle, come from a qualitative research background, so from there we used a process called “clustering” to find “themes” in a large volume of qualitative data (in this case, music and lyrics). (Mentally, this is a similar process to what happens when Humanities scholars find the themes in a body of literary or philosophical work!)",
-				"We started with the most obvious song type—the Serenade—and slowly expanded towards types that seemed to defy it, until we had a collection of themes that seemed to represent the vast majority, if not all of the songs. This meant going back and forth between our own lived experience of what love songs existed and the actual songs, looking for exceptions. We combed through labeled songs by hand to see how much we agreed, and the disagreements produced new insights.",
-				"Ultimately, there is no perfect set of categories that could capture the nuance of every love song, and we had to make a lot of interpretive leaps. Many songs straddle the line between two categories, and in those cases, we had to make judgement calls."
+				"Here’s how it worked: Given love songs are fundamentally about the romantic dynamics between (at least) two people, the first metric defined the relationship between the speaker and their subject: the speaker has/had feelings toward someone, and they either (a) might love them back, (b) do love them back or (c) don’t love them back (but might have once). The second metric was how traditional the treatment of love was. As you can see, the less traditional love song types often straddle multiple relationship categories.",
+				"In the end, we felt the framework was more confusing than helpful, but it helped us land on our ultimate love song categories.",
+				"Ultimately, there is no perfect set of categories that could capture the nuance of every love song, and we had to make a lot of interpretive leaps. Many songs straddle the line between two categories, and in those cases, we had to make judgement calls.",
+				"<i>For the data nerds</i>:",
+				"We did also try looking for clusters in a text embedding of each song’s lyrics. This yielded poor initial results, so we didn’t explore it further.",
+				"Text embedding tended to cluster songs around the literal words and images they used, rather than the meaning or intent behind the words.",
+				"For example, while <a href=https://github.com/the-pudding/pop-love-songs/blob/main/GPT%20prompt%20used%20to%20label%20love%20song%20types.md target=_blank>our ChatGPT prompt</a> was able to correctly place <span class=song-title>Urgent</span> by Foreigner into the category <span class=sexual-confidence>Sexual Confidence</span>, text embedding failed to cluster it with other such songs because it consists largely of innuendo (eg “That’s why you call me in the middle of the night / You say it’s urgent”).",
+				"The prevalence of songs like <span class=song-title>Urgent</span>—which are thematically related but textually quite different from other songs like <span class=song-title>WAP</span>—made LLMs a better choice than text embedding. Or maybe I, David, just need to get better at embedding and clustering 🤷."
 			]
 		},
 		{
