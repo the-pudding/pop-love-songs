@@ -706,9 +706,8 @@ const leftOutByOldRule = (() => {
 	};
 })();
 
-// love-song share on each aggregate step, as the chart labels it (one decimal under 10%, see displayLoveSongPercentage)
-const display = (x) =>
-	100 * x < 10 ? (100 * x).toFixed(1) : (100 * x).toFixed(0);
+// love-song share on each aggregate step, as the chart labels it (whole percent, see displayLoveSongPercentage)
+const display = (x) => (100 * x).toFixed(0);
 const loveShare = (bands, types, p) =>
 	sum(types.map((c) => bands.weeks[p][c])) / bands.totals[p];
 // What the chart itself prints. aggregateSnakeChartPositions.js gives every love-song type with no weeks in the band
@@ -880,7 +879,7 @@ const recomputed = {
 		TYPES.map((t) => [t.code, after.filter((r) => r[TYPE] === t.code).length])
 	),
 	serenadeShare1960s: display(sh(A, T.serenade, 0)),
-	serenadeShare2010s: round(100 * sh(A, T.serenade, 5), 0), // whole, as in the text; the chart prints a decimal
+	serenadeShare2010s: display(sh(A, T.serenade, 5)),
 	serenadeShare2020s: display(sh(A, T.serenade, 6)),
 	withHeartacheShare1960s: display(
 		loveShare(A, upTo("serenade", "heartache"), 0)

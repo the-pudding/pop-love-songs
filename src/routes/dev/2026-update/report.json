@@ -15,7 +15,7 @@
 		},
 		"after": {
 			"label": "the piece today",
-			"sourceCommit": "4d85c7e"
+			"sourceCommit": "fcbde6c"
 		},
 		"types": [
 			{
@@ -2226,7 +2226,7 @@
 				"changed": true,
 				"when": "both",
 				"before": "To see, here are the Serenades compared to all other Billboard Top 10 hits. The proportion of love songs in the 1960s was 23%. In the 2020s, it’s 12%. The proportion of love songs has almost halved! So, was Boomer Bob right? Are love songs, in fact, dying?",
-				"after": "To see, here are the Serenades compared to all other Billboard Top 10 hits. The proportion of love songs in the 1960s was 17%. In the 2020s, it’s 13%. In the 2010s, it dips as low as 9%, a drop of almost half from what we saw in the ’60s! So, was Boomer Bob right? Are love songs, in fact, dying?",
+				"after": "To see, here are the Serenades compared to all other Billboard Top 10 hits. The proportion of love songs in the 1960s was 17%. In the 2020s, it’s 13%. In the 2010s, it dips as low as 9%, almost half the ’60s. So, was Boomer Bob right? Are love songs, in fact, dying?",
 				"diff": [
 					[
 						"=",
@@ -2330,7 +2330,7 @@
 					],
 					[
 						"+",
-						"low as 9%, a drop of "
+						"low as 9%, "
 					],
 					[
 						"=",
@@ -2350,7 +2350,7 @@
 					],
 					[
 						"+",
-						"from what we saw in the ’60s! "
+						"the ’60s. "
 					],
 					[
 						"=",

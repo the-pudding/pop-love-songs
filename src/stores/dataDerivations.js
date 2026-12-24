@@ -4,10 +4,7 @@ import {
 	LOVE_SONG_TYPE_CONSTANTS,
 	SONG_DATA_COLUMNS_ENUM
 } from "$data/data-constants";
-import {
-	getArrayOfPerformers,
-	onlyShowOneDecimalPlaceIfLessThan10
-} from "$data/data-utils.js";
+import { getArrayOfPerformers } from "$data/data-utils.js";
 import {
 	selectedSong,
 	selectedPerformers,

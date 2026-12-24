@@ -26,8 +26,8 @@ export const formatPerformersForDisplay = (song) =>
 		)
 		.join("");
 
-export const onlyShowOneDecimalPlaceIfLessThan10 = (number) => {
-	return number < 10 ? number.toFixed(1) : number.toFixed(0);
+export const roundPercentage = (number) => {
+	return number.toFixed(0);
 };
 
 export const formatYearForDisplay = (year) => {
@@ -106,7 +106,7 @@ export const getModernYScreenPercentage = (coordsForLoveTypes) => {
 };
 
 export const displayLoveSongPercentage = (percentage) =>
-	onlyShowOneDecimalPlaceIfLessThan10(100 * (1 - percentage));
+	roundPercentage(100 * (1 - percentage));
 
 // A region's start and stop are the first and last YEARS it covers, while songs are dated with decimals.
 // So a song from mid-1969 (1969.5) belongs to the region that stops in 1969.

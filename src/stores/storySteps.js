@@ -160,6 +160,7 @@ const stepsWithoutText = {
 				ANNOTATION_METADATA.serenadeComparisons.manuallySetPositions
 		},
 		showLoveSongChange: true,
+		largeLabelDecades: [2010], // the text of this step points at the 2010s
 		typeToShowInProgressBar: LOVE_SONG_TYPE_CONSTANTS.serenade
 	},
 

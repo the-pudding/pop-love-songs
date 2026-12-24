@@ -3,7 +3,7 @@
 		displayLoveSongPercentage,
 		getModernYScreenPercentage,
 		getSixtiesYScreenPercentage,
-		onlyShowOneDecimalPlaceIfLessThan10
+		roundPercentage
 	} from "$data/data-utils";
 
 	import { currentStoryStep } from "$stores/storySteps";
@@ -64,7 +64,8 @@
 				{y}
 				{x}
 				{decade}
-				percentage={onlyShowOneDecimalPlaceIfLessThan10(
+				isLarge={$currentStoryStep.largeLabelDecades?.includes(decade)}
+				percentage={roundPercentage(
 					100 *
 						(1 -
 							($svgCoordsForSnakeChartOutline.find(({ x }) => x === decade).y1 -
