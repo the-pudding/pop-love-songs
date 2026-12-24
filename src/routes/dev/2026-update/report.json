@@ -15,7 +15,7 @@
 		},
 		"after": {
 			"label": "the piece today",
-			"sourceCommit": "e2e7090"
+			"sourceCommit": "bc94596"
 		},
 		"types": [
 			{
@@ -4744,9 +4744,9 @@
 			"text": {
 				"field": "copy",
 				"changed": true,
-				"when": "draft",
+				"when": "both",
 				"before": "As Boomers bemoan, these Sexual Confidence songs exploded in popularity, nearly eclipsing the Serenade in the 2000s. When we include this sensual side of love, the love song isn’t dying after all, but nearly as popular as in Boomer Bob’s day! But we’re not done quite yet.",
-				"after": "As Boomers bemoan, these Sexual Confidence songs exploded in popularity, eclipsing even the Serenade to become the biggest love song type of the 2000s. It may not be the love Boomer Bob had in mind, but it’s a side of love all the same. So now let’s return to our central question: Is the love song dying?",
+				"after": "As Boomers bemoan, these Sexual Confidence songs exploded in popularity, eclipsing every other type of love song in the 2000s. With this more sensual side of love included, let’s return to our central question: Is the love song dying?",
 				"diff": [
 					[
 						"=",
@@ -4761,112 +4761,12 @@
 						"eclipsing "
 					],
 					[
-						"+",
-						"even "
-					],
-					[
-						"=",
-						"the Serenade "
-					],
-					[
 						"-",
-						"in"
-					],
-					[
-						"+",
-						"to"
-					],
-					[
-						"=",
-						" "
-					],
-					[
-						"+",
-						"become "
-					],
-					[
-						"=",
-						"the "
-					],
-					[
-						"-",
-						"2000s."
-					],
-					[
-						"+",
-						"biggest"
-					],
-					[
-						"=",
-						" "
-					],
-					[
-						"-",
-						"When"
-					],
-					[
-						"+",
-						"love"
-					],
-					[
-						"=",
-						" "
-					],
-					[
-						"-",
-						"we"
-					],
-					[
-						"+",
-						"song"
-					],
-					[
-						"=",
-						" "
-					],
-					[
-						"-",
-						"include"
-					],
-					[
-						"+",
-						"type"
-					],
-					[
-						"=",
-						" "
-					],
-					[
-						"-",
-						"this"
-					],
-					[
-						"+",
-						"of"
-					],
-					[
-						"=",
-						" "
-					],
-					[
-						"-",
-						"sensual"
-					],
-					[
-						"+",
 						"the"
 					],
 					[
-						"=",
-						" "
-					],
-					[
-						"-",
-						"side"
-					],
-					[
 						"+",
-						"2000s."
+						"every"
 					],
 					[
 						"=",
@@ -4874,23 +4774,11 @@
 					],
 					[
 						"-",
-						"of"
+						"Serenade"
 					],
 					[
 						"+",
-						"It"
-					],
-					[
-						"=",
-						" "
-					],
-					[
-						"-",
-						"love,"
-					],
-					[
-						"+",
-						"may"
+						"other"
 					],
 					[
 						"=",
@@ -4898,79 +4786,47 @@
 					],
 					[
 						"+",
-						"not be "
+						"type of love song "
 					],
 					[
 						"=",
-						"the love "
+						"in the 2000s. "
 					],
 					[
 						"-",
-						"song"
+						"When we include"
 					],
 					[
 						"+",
-						"Boomer"
+						"With"
 					],
 					[
 						"=",
-						" "
-					],
-					[
-						"-",
-						"isn’t"
+						" this "
 					],
 					[
 						"+",
-						"Bob"
+						"more "
 					],
 					[
 						"=",
-						" "
+						"sensual side of "
 					],
 					[
 						"-",
-						"dying"
-					],
-					[
-						"+",
-						"had"
+						"love, the "
 					],
 					[
 						"=",
-						" "
+						"love "
 					],
 					[
 						"-",
-						"after"
+						"song isn’t dying after all, but nearly as popular"
 					],
 					[
 						"+",
-						"in"
-					],
-					[
-						"=",
-						" "
-					],
-					[
-						"-",
-						"all,"
-					],
-					[
-						"+",
-						"mind,"
-					],
-					[
-						"=",
-						" but "
-					],
-					[
-						"-",
-						"nearly"
-					],
-					[
-						"+",
-						"it’s"
+						"included,"
 					],
 					[
 						"=",
@@ -4979,114 +4835,6 @@
 					[
 						"-",
 						"as"
-					],
-					[
-						"+",
-						"a"
-					],
-					[
-						"=",
-						" "
-					],
-					[
-						"-",
-						"popular"
-					],
-					[
-						"+",
-						"side"
-					],
-					[
-						"=",
-						" "
-					],
-					[
-						"-",
-						"as"
-					],
-					[
-						"+",
-						"of"
-					],
-					[
-						"=",
-						" "
-					],
-					[
-						"-",
-						"in"
-					],
-					[
-						"+",
-						"love"
-					],
-					[
-						"=",
-						" "
-					],
-					[
-						"-",
-						"Boomer"
-					],
-					[
-						"+",
-						"all"
-					],
-					[
-						"=",
-						" "
-					],
-					[
-						"-",
-						"Bob’s"
-					],
-					[
-						"+",
-						"the"
-					],
-					[
-						"=",
-						" "
-					],
-					[
-						"-",
-						"day!"
-					],
-					[
-						"+",
-						"same."
-					],
-					[
-						"=",
-						" "
-					],
-					[
-						"-",
-						"But"
-					],
-					[
-						"+",
-						"So"
-					],
-					[
-						"=",
-						" "
-					],
-					[
-						"-",
-						"we’re"
-					],
-					[
-						"+",
-						"now"
-					],
-					[
-						"=",
-						" "
-					],
-					[
-						"-",
-						"not"
 					],
 					[
 						"+",
@@ -5098,7 +4846,7 @@
 					],
 					[
 						"-",
-						"done"
+						"in"
 					],
 					[
 						"+",
@@ -5110,7 +4858,7 @@
 					],
 					[
 						"-",
-						"quite"
+						"Boomer"
 					],
 					[
 						"+",
@@ -5122,11 +4870,95 @@
 					],
 					[
 						"-",
+						"Bob’s"
+					],
+					[
+						"+",
+						"our"
+					],
+					[
+						"=",
+						" "
+					],
+					[
+						"-",
+						"day!"
+					],
+					[
+						"+",
+						"central"
+					],
+					[
+						"=",
+						" "
+					],
+					[
+						"-",
+						"But"
+					],
+					[
+						"+",
+						"question:"
+					],
+					[
+						"=",
+						" "
+					],
+					[
+						"-",
+						"we’re"
+					],
+					[
+						"+",
+						"Is"
+					],
+					[
+						"=",
+						" "
+					],
+					[
+						"-",
+						"not"
+					],
+					[
+						"+",
+						"the"
+					],
+					[
+						"=",
+						" "
+					],
+					[
+						"-",
+						"done"
+					],
+					[
+						"+",
+						"love"
+					],
+					[
+						"=",
+						" "
+					],
+					[
+						"-",
+						"quite"
+					],
+					[
+						"+",
+						"song"
+					],
+					[
+						"=",
+						" "
+					],
+					[
+						"-",
 						"yet."
 					],
 					[
 						"+",
-						"our central question: Is the love song dying?"
+						"dying?"
 					]
 				]
 			},

@@ -89,7 +89,7 @@
 		},
 		{
 			where: "Sexual Confidence step",
-			text: "“eclipsing even the Serenade to become the biggest love song type of the 2000s”",
+			text: "“eclipsing every other type of love song in the 2000s”",
 			holds: ca.biggestLoveType2000s === 6,
 			evidence: `Biggest love-song type of the 2000s: ${name(ca.biggestLoveType2000s)} (2024 data: ${name(cb.biggestLoveType2000s)}).`
 		},

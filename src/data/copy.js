@@ -191,7 +191,7 @@ export default {
 			figCaption: `All ${f.sexualConfidenceSongsWords} Sexual Confidence category love songs spread across a horizontal timeline from ${f.firstYear} to ${f.lastYear}, generally increasing from the 1970s, with a peak in the 2000s. Three playable songs are labeled.`
 		},
 		didSexualConfidenceTipTheScales: {
-			copy: "As Boomers bemoan, these <span class=sexual-confidence>Sexual Confidence</span> songs exploded in popularity, eclipsing even the <span class=serenade>Serenade</span> to become the biggest love song type of the 2000s. It may not be the love Boomer Bob had in mind, but it’s a side of love all the same. So now let’s return to our central question: Is the love song dying?",
+			copy: "As Boomers bemoan, these <span class=sexual-confidence>Sexual Confidence</span> songs exploded in popularity, eclipsing every other type of love song in the 2000s. With this more sensual side of love included, let’s return to our central question: Is the love song dying?",
 			figCaption:
 				"Chart of the proportion of love songs (with Sexual Confidence highlighted) vs all other songs, where Sexual Confidence is one of the least popular love song types in the 1960s, grows to become the most popular one in the 2000s, and shrinks again in the 2020s."
 		},
