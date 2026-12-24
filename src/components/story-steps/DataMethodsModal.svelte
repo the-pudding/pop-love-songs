@@ -65,8 +65,7 @@
 
 	details :global(h3) {
 		margin: 20px 0 4px;
-		font-size: 18px;
-		font-weight: bold;
+		font-size: 20px;
 	}
 
 	details :global(ol) {
