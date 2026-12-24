@@ -11,6 +11,7 @@ import { fileURLToPath } from "url";
 
 const [side, url, only] = process.argv.slice(2);
 const ONLY_SEARCH = only === "search"; // add "search" to retake just the artist-search screenshots
+const ONLY_STEP = Number(only) || null; // add a step number to retake just that step
 if (!["before", "after"].includes(side) || !url)
 	throw new Error("usage: dev-2026-update-screens.js before|after <url>");
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -86,7 +87,7 @@ try {
 	});
 	await send("Page.navigate", { url });
 	await sleep(SETTLE_MS + 5000);
-	for (let step = 1; step <= STEPS; step++) {
+	for (let step = 1; step <= (ONLY_STEP ?? STEPS); step++) {
 		if (step > 1) {
 			for (const type of ["keyDown", "keyUp"])
 				await send("Input.dispatchKeyEvent", {
@@ -97,7 +98,7 @@ try {
 				});
 			await sleep(SETTLE_MS);
 		}
-		if (ONLY_SEARCH) continue;
+		if (ONLY_SEARCH || (ONLY_STEP && step !== ONLY_STEP)) continue;
 		await shot(`${side}-${String(step).padStart(2, "0")}.webp`);
 	}
 
@@ -114,13 +115,13 @@ try {
 		send("Runtime.evaluate", {
 			expression: `document.querySelector('input[placeholder^="Highlight artists"]').focus()`
 		});
-	await sleep(3000);
+	if (!ONLY_STEP) await sleep(3000);
 	const search = async (q) => {
 		await focusSearch();
 		await send("Input.insertText", { text: q });
 		await sleep(1500);
 	};
-	for (const q of SEARCHES) {
+	for (const q of ONLY_STEP ? [] : SEARCHES) {
 		await search(q);
 		await shot(`${side}-search-${q}.webp`, {
 			x: 0,
@@ -133,11 +134,13 @@ try {
 		await sleep(800);
 	}
 	// last, because selecting an artist moves the focus to the song search
-	await search(SEARCHES[0]);
-	await key("ArrowDown", 40);
-	await key("Enter", 13);
-	await sleep(6000);
-	await shot(`${side}-search-${SEARCHES[0]}-selected.webp`);
+	if (!ONLY_STEP) {
+		await search(SEARCHES[0]);
+		await key("ArrowDown", 40);
+		await key("Enter", 13);
+		await sleep(6000);
+		await shot(`${side}-search-${SEARCHES[0]}-selected.webp`);
+	}
 	ws.close();
 } finally {
 	chrome.kill();

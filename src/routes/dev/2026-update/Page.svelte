@@ -77,7 +77,7 @@
 		},
 		{
 			where: "First band chart",
-			text: "“(and the 2010s were even worse)” — Serenades",
+			text: "“In the 2010s, it dips as low as …” — Serenades",
 			holds: ca.serenadeLowest === "2010s",
 			evidence: `Serenades’ smallest share is in the ${ca.serenadeLowest} (2024 data: ${cb.serenadeLowest}).`
 		},
@@ -212,8 +212,8 @@
 		loveSongForTheSelfSongsWords:
 			"Love Song for the Self songs, in words (caption)",
 		serenadeSongs: "Number of Serenades (step 5)",
-		serenadeDrop1960sTo2020s: "Serenades’ fall, in words (step 7)",
 		serenadeShare1960s: "Serenades’ share, 1958–69 (step 7)",
+		serenadeShare2010s: "Serenades’ share, 2010s (step 7)",
 		serenadeShare2020s: "Serenades’ share, 2020s (step 7)",
 		withHeartacheShare1960s: "Serenade + Heartache share, 1958–69 (step 13)",
 		withHeartacheShare2020s: "Serenade + Heartache share, 2020s (step 13)",

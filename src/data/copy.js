@@ -117,7 +117,7 @@ export default {
 			figCaption: `All ${f.serenadeSongsWords} Serenade category love songs spread across a horizontal timeline from ${f.firstYear} to ${f.lastYear}, thinning out from the 2000s on.`
 		},
 		anAggSnakeChartMakesBoomerBobSeemRight: {
-			copy: `To see, here are the <span class=serenade>Serenades</span> compared to <span class=not-a-love-song>all other Billboard Top 10 hits</span>. The proportion of love songs in the 1960s was <b>${f.serenadeShare1960s}</b>. In the 2020s, it’s <b>${f.serenadeShare2020s}</b>. That’s ${f.serenadeDrop1960sTo2020s} (and the 2010s were even worse)! So, was Boomer Bob right? Are love songs, in fact, dying?`,
+			copy: `To see, here are the <span class=serenade>Serenades</span> compared to <span class=not-a-love-song>all other Billboard Top 10 hits</span>. The proportion of love songs in the 1960s was <b>${f.serenadeShare1960s}</b>. In the 2020s, it’s <b>${f.serenadeShare2020s}</b>. In the 2010s, it dips as low as <b>${f.serenadeShare2010s}</b>, a drop of almost half from what we saw in the ’60s! So, was Boomer Bob right? Are love songs, in fact, dying?`,
 			figCaption:
 				"Chart of the proportion of songs that are Serenades vs all other songs, where Serenades decrease from SIXTIES_PERCENT% in the 60s to MODERN_PERCENT% in the 2020s, dropping after the 1990s to a low point in the 2010s."
 		},

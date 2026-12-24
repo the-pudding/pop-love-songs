@@ -880,6 +880,7 @@ const recomputed = {
 		TYPES.map((t) => [t.code, after.filter((r) => r[TYPE] === t.code).length])
 	),
 	serenadeShare1960s: display(sh(A, T.serenade, 0)),
+	serenadeShare2010s: round(100 * sh(A, T.serenade, 5), 0), // whole, as in the text; the chart prints a decimal
 	serenadeShare2020s: display(sh(A, T.serenade, 6)),
 	withHeartacheShare1960s: display(
 		loveShare(A, upTo("serenade", "heartache"), 0)
@@ -909,6 +910,11 @@ const figureChecks = [
 		"serenadeShare1960s",
 		recomputed.serenadeShare1960s + "%",
 		figures.serenadeShare1960s
+	],
+	[
+		"serenadeShare2010s",
+		recomputed.serenadeShare2010s + "%",
+		figures.serenadeShare2010s
 	],
 	[
 		"serenadeShare2020s",

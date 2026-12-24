@@ -266,37 +266,6 @@ function addPerformers(songs) {
 
 // ---------- the figures in the text ----------
 
-const FRACTIONS = [
-	["a tenth", 1 / 10],
-	["a sixth", 1 / 6],
-	["a fifth", 1 / 5],
-	["a quarter", 1 / 4],
-	["a third", 1 / 3],
-	["a half", 1 / 2]
-];
-
-/** A fall from `before` to `after` in words: the relative drop as the nearest plain fraction, "about" within one
- * percentage point of it, else "nearly" (below) or "more than" (above). 0.169 -> 0.137 is "down by about a fifth". */
-function dropWords(before, after) {
-	if (!(after < before)) {
-		const [from, to] = [before, after].map((x) => `${(x * 100).toFixed(1)}%`);
-		stop(
-			`the text says the share fell, but it went from ${from} to ${to}: rewrite it`
-		);
-	}
-	const drop = 1 - after / before;
-	const [name, fraction] = FRACTIONS.reduce((best, f) =>
-		Math.abs(drop - f[1]) < Math.abs(drop - best[1]) ? f : best
-	);
-	const how =
-		Math.abs(drop - fraction) <= 0.01
-			? "about"
-			: drop < fraction
-				? "nearly"
-				: "more than";
-	return `down by ${how} ${name}`;
-}
-
 const PERIODS = [
 	"1958-1969",
 	"1970s",
@@ -328,6 +297,19 @@ function checkClaims(songs) {
 	if (!(pursuit > serenade))
 		stop(
 			`the text says Pursuit edges above Serenade in the 2010s; it does not (${pursuit} vs ${serenade} weeks)`
+		);
+	const serenadeShare = (p) => of("Serenade", p) / sum(weeks.get(p).values());
+	const lowest = PERIODS.reduce((a, b) =>
+		serenadeShare(b) < serenadeShare(a) ? b : a
+	);
+	if (lowest !== "2010s")
+		stop(
+			`the text says Serenade's share is lowest in the 2010s; it is lowest in the ${lowest}`
+		);
+	const drop = 1 - serenadeShare("2010s") / serenadeShare(PERIODS[0]);
+	if (!(drop >= 0.4 && drop < 0.5))
+		stop(
+			`the text says Serenade's share drops by almost half from the 1960s to the 2010s; the drop is ${percent(drop)}`
 		);
 }
 
@@ -395,6 +377,7 @@ function figures(songs) {
 		return sum(held, (d) => d.weeks) / sum(theirs, (d) => d.weeks);
 	};
 	const sixties = (year) => year <= 1969;
+	const tens = (year) => year >= 2010 && year <= 2019;
 	const twenties = (year) => year >= 2020;
 
 	const blindingLights =
@@ -433,10 +416,7 @@ function figures(songs) {
 		out[`${name}SongsWords`] = words(about(code));
 	}
 	out.serenadeSongs = String(about(1));
-	out.serenadeDrop1960sTo2020s = dropWords(
-		share([1], sixties),
-		share([1], twenties)
-	);
+	out.serenadeShare2010s = percent(share([1], tens));
 	// The text adds types in this order: Serenade, Heartache, Pursuit, It's Complicated, Good Riddance, Love Song for the Self.
 	for (const [name, codes] of [
 		["serenade", [1]],
