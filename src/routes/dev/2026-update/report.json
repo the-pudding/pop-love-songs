@@ -88,7 +88,7 @@
 		"mergedGroups": 7,
 		"removed": 0,
 		"renamed": 10,
-		"artistNamesSongs": 314,
+		"artistNamesSongs": 316,
 		"redated": 4663,
 		"redatedOverAYear": 29,
 		"relabelled": 1615,
@@ -13017,7 +13017,7 @@
 			}
 		],
 		"artistNames": {
-			"songs": 314,
+			"songs": 316,
 			"changes": [
 				{
 					"from": "Duane Eddy, The Rebels",
@@ -13242,6 +13242,12 @@
 					"example": "Hey Paula"
 				},
 				{
+					"from": "The Rebels",
+					"to": "The Rockin' Rebels",
+					"songs": 1,
+					"example": "Wild Weekend"
+				},
+				{
 					"from": "Ruby And The Romantics",
 					"to": "Ruby & The Romantics",
 					"songs": 1,
@@ -13279,7 +13285,7 @@
 				},
 				{
 					"from": "Louis Armstrong And The All Stars",
-					"to": "Louis Armstrong & The All Stars",
+					"to": "Louis Armstrong & His All Stars",
 					"songs": 1,
 					"example": "Hello, Dolly!"
 				},
@@ -13417,7 +13423,7 @@
 				},
 				{
 					"from": "John Fred And The Playboys",
-					"to": "John Fred & The Playboys",
+					"to": "John Fred & His Playboy Band",
 					"songs": 1,
 					"example": "Judy In Disguise (With Glasses)"
 				},
@@ -13573,7 +13579,7 @@
 				},
 				{
 					"from": "Sylvia (r&b)",
-					"to": "Sylvia",
+					"to": "Sylvia Robinson",
 					"songs": 1,
 					"example": "Pillow Talk"
 				},
@@ -13780,6 +13786,12 @@
 					"to": "John Mellencamp",
 					"songs": 1,
 					"example": "Crumblin' Down"
+				},
+				{
+					"from": "The Romantics",
+					"to": "The Romantics (rock band)",
+					"songs": 1,
+					"example": "Talking In Your Sleep"
 				},
 				{
 					"from": "Prince And The Revolution",
