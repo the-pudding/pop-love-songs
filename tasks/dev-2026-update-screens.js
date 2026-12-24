@@ -22,8 +22,8 @@ const OUT = path.join(ROOT, "static/dev/2026-update/screens");
 const STEPS = 25;
 const [WIDTH, HEIGHT] = [1280, 800];
 const SETTLE_MS = ONLY_SEARCH ? 1200 : 7000; // the bubbles keep moving for a few seconds after each step
-// artist searches whose results differ between the two versions; the first is also selected, to show the highlight
-const SEARCHES = ["diddy", "nelson", "jackson", "mellencamp", "kool"];
+// artist searches whose results differ between the two versions
+const SEARCHES = ["diddy", "kool"];
 const PORT = 9300 + Math.floor(Math.random() * 500);
 const CHROME =
 	process.env.CHROME ||
@@ -136,14 +136,6 @@ try {
 		});
 		await key("Escape", 27);
 		await sleep(800);
-	}
-	// last, because selecting an artist moves the focus to the song search
-	if (!RANGE) {
-		await search(SEARCHES[0]);
-		await key("ArrowDown", 40);
-		await key("Enter", 13);
-		await sleep(6000);
-		await shot(`${side}-search-${SEARCHES[0]}-selected.webp`);
 	}
 	ws.close();
 } finally {

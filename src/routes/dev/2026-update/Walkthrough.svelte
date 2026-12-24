@@ -56,19 +56,7 @@
 	const SEARCHES = [
 		{
 			q: "diddy",
-			note: "In 2024 his songs were spread over four names: P. Diddy, Diddy, Puff Daddy and Puff Daddy & The Family. Now one name, Diddy, finds them all."
-		},
-		{
-			q: "nelson",
-			note: "Ricky Nelson and Rick Nelson were two results in 2024; now one."
-		},
-		{
-			q: "jackson",
-			note: "Jackson 5 and The Jacksons were two results in 2024; now one, The Jackson 5."
-		},
-		{
-			q: "mellencamp",
-			note: "John Cougar, John Cougar Mellencamp and John Mellencamp are now one artist, John Mellencamp (“cougar” finds nothing today)."
+			note: "In 2024 his songs were spread over four names: P. Diddy, Diddy, Puff Daddy and Puff Daddy & The Family. Now one name, Diddy, finds them all: choosing it outlines 15 songs on the chart, where the first result in 2024, P. Diddy, outlined 5."
 		},
 		{
 			q: "kool",
@@ -329,7 +317,7 @@
 			the data repo. {fmtInt(songs.artistNames.changes.length)} distinct changes
 			touch
 			{fmtInt(h.artistNamesSongs)} songs (the
-			<a href="../#songs">full list</a> is in the review report). Five searches where
+			<a href="../#songs">full list</a> is in the review report). Two searches where
 			the results differ:
 		</p>
 		{#each SEARCHES as s}
@@ -366,42 +354,6 @@
 				</div>
 			</div>
 		{/each}
-		<div class="step">
-			<div class="step-head">
-				<h3>Choosing the first result for “diddy”</h3>
-			</div>
-			<p class="detail first">
-				The chosen artist’s songs are outlined on the chart and listed in the
-				song box. In 2024 the first result, P. Diddy, outlined 5 songs; today
-				Diddy outlines 15, including those billed as Puff Daddy.
-			</p>
-			<div class="cols">
-				<figure>
-					<figcaption>2024 (pudding.cool)</figcaption>
-					<a href="../screens/before-search-diddy-selected.webp"
-						><img
-							src="../screens/before-search-diddy-selected.webp"
-							alt="P. Diddy selected in the 2024 release"
-							width="1280"
-							height="800"
-							loading="lazy"
-						/></a
-					>
-				</figure>
-				<figure>
-					<figcaption>Now</figcaption>
-					<a href="../screens/after-search-diddy-selected.webp"
-						><img
-							src="../screens/after-search-diddy-selected.webp"
-							alt="Diddy selected today"
-							width="1280"
-							height="800"
-							loading="lazy"
-						/></a
-					>
-				</figure>
-			</div>
-		</div>
 	</section>
 
 	<section id="methods">
