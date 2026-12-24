@@ -15,7 +15,7 @@
 		},
 		"after": {
 			"label": "the piece today",
-			"sourceCommit": "e4360ca"
+			"sourceCommit": "8033f9f"
 		},
 		"types": [
 			{
@@ -100,8 +100,8 @@
 		"weeksBefore": 34000,
 		"weeksAfter": 35700,
 		"medianMoveWeeks": 6,
-		"stepsToReread": 21,
-		"stepsTextChanged": 17,
+		"stepsToReread": 19,
+		"stepsTextChanged": 10,
 		"stepsTotal": 25,
 		"methodsChanged": 3,
 		"orderChangedPeriods": 7,
@@ -1762,27 +1762,14 @@
 			"number": 2,
 			"numberBefore": 2,
 			"moved": false,
-			"tier": 1,
+			"tier": 0,
 			"text": {
 				"field": "copy",
-				"changed": true,
-				"when": "round",
-				"before": "This Baby Boomer-centric sentiment seems to crystallize around one topic in particular: modern pop music’s treatment of love and romance—or the lack thereof. According to Boomer Bob, the love song is dying. But is it true? Let’s investigate...",
+				"changed": false,
+				"when": null,
+				"before": "This Baby Boomer-centric sentiment seems to crystallize around one topic in particular: modern pop music’s treatment of love and romance—or the lack thereof. According to Boomer Bob, the love song is dying. But is it true? Let’s investigate…",
 				"after": "This Baby Boomer-centric sentiment seems to crystallize around one topic in particular: modern pop music’s treatment of love and romance—or the lack thereof. According to Boomer Bob, the love song is dying. But is it true? Let’s investigate…",
-				"diff": [
-					[
-						"=",
-						"This Baby Boomer-centric sentiment seems to crystallize around one topic in particular: modern pop music’s treatment of love and romance—or the lack thereof. According to Boomer Bob, the love song is dying. But is it true? Let’s "
-					],
-					[
-						"-",
-						"investigate..."
-					],
-					[
-						"+",
-						"investigate…"
-					]
-				]
+				"diff": null
 			},
 			"caption": {
 				"field": "figCaption",
@@ -2527,31 +2514,14 @@
 			"number": 10,
 			"numberBefore": 10,
 			"moved": false,
-			"tier": 1,
+			"tier": 0,
 			"text": {
 				"field": "copy",
-				"changed": true,
-				"when": "round",
-				"before": "But what happens if you love them, but they just... don’t? Maybe you broke up, or maybe it’s just unrequited. Let’s call this type of love song Heartache.",
+				"changed": false,
+				"when": null,
+				"before": "But what happens if you love them, but they just… don’t? Maybe you broke up, or maybe it’s just unrequited. Let’s call this type of love song Heartache.",
 				"after": "But what happens if you love them, but they just… don’t? Maybe you broke up, or maybe it’s just unrequited. Let’s call this type of love song Heartache.",
-				"diff": [
-					[
-						"=",
-						"But what happens if you love them, but they "
-					],
-					[
-						"-",
-						"just..."
-					],
-					[
-						"+",
-						"just…"
-					],
-					[
-						"=",
-						" don’t? Maybe you broke up, or maybe it’s just unrequited. Let’s call this type of love song Heartache."
-					]
-				]
+				"diff": null
 			},
 			"caption": {
 				"field": "figCaption",
@@ -3347,31 +3317,14 @@
 			"number": 14,
 			"numberBefore": 14,
 			"moved": false,
-			"tier": 1,
+			"tier": 3,
 			"text": {
 				"field": "copy",
-				"changed": true,
-				"when": "round",
-				"before": "But we’re just getting started... How about when you love someone, and it might become something more? You just spotted someone, your heart is beating fast, and who KNOWS where this thing might lead? It might be time for a little Pursuit.",
+				"changed": false,
+				"when": null,
+				"before": "But we’re just getting started… How about when you love someone, and it might become something more? You just spotted someone, your heart is beating fast, and who KNOWS where this thing might lead? It might be time for a little Pursuit.",
 				"after": "But we’re just getting started… How about when you love someone, and it might become something more? You just spotted someone, your heart is beating fast, and who KNOWS where this thing might lead? It might be time for a little Pursuit.",
-				"diff": [
-					[
-						"=",
-						"But we’re just getting "
-					],
-					[
-						"-",
-						"started..."
-					],
-					[
-						"+",
-						"started…"
-					],
-					[
-						"=",
-						" How about when you love someone, and it might become something more? You just spotted someone, your heart is beating fast, and who KNOWS where this thing might lead? It might be time for a little Pursuit."
-					]
-				]
+				"diff": null
 			},
 			"caption": {
 				"field": "figCaption",
@@ -3508,43 +3461,14 @@
 			"number": 16,
 			"numberBefore": 16,
 			"moved": false,
-			"tier": 1,
+			"tier": 2,
 			"text": {
 				"field": "copy",
-				"changed": true,
-				"when": "round",
-				"before": "From our perspective: a lot, if you’re willing to explore the messier side of romance. What about when a relationship isn’t clearly good or bad? Maybe you fight constantly. Maybe they’re unfaithful. But you still try to make it work, because... well, It's Complicated!",
+				"changed": false,
+				"when": null,
+				"before": "From our perspective: a lot, if you’re willing to explore the messier side of romance. What about when a relationship isn’t clearly good or bad? Maybe you fight constantly. Maybe they’re unfaithful. But you still try to make it work, because… well, It’s Complicated!",
 				"after": "From our perspective: a lot, if you’re willing to explore the messier side of romance. What about when a relationship isn’t clearly good or bad? Maybe you fight constantly. Maybe they’re unfaithful. But you still try to make it work, because… well, It’s Complicated!",
-				"diff": [
-					[
-						"=",
-						"From our perspective: a lot, if you’re willing to explore the messier side of romance. What about when a relationship isn’t clearly good or bad? Maybe you fight constantly. Maybe they’re unfaithful. But you still try to make it work, "
-					],
-					[
-						"-",
-						"because..."
-					],
-					[
-						"+",
-						"because…"
-					],
-					[
-						"=",
-						" well, "
-					],
-					[
-						"-",
-						"It's"
-					],
-					[
-						"+",
-						"It’s"
-					],
-					[
-						"=",
-						" Complicated!"
-					]
-				]
+				"diff": null
 			},
 			"caption": {
 				"field": "figCaption",
@@ -3799,31 +3723,14 @@
 			"number": 18,
 			"numberBefore": 18,
 			"moved": false,
-			"tier": 1,
+			"tier": 2,
 			"text": {
 				"field": "copy",
-				"changed": true,
-				"when": "round",
-				"before": "What about those songs where the relationship is clearly over, but the songwriter’s heartbreak has resurrected into... righteous power? They’re not crying, they’re yelling “Good Riddance!”",
+				"changed": false,
+				"when": null,
+				"before": "What about those songs where the relationship is clearly over, but the songwriter’s heartbreak has resurrected into… righteous power? They’re not crying, they’re yelling “Good Riddance!”",
 				"after": "What about those songs where the relationship is clearly over, but the songwriter’s heartbreak has resurrected into… righteous power? They’re not crying, they’re yelling “Good Riddance!”",
-				"diff": [
-					[
-						"=",
-						"What about those songs where the relationship is clearly over, but the songwriter’s heartbreak has resurrected "
-					],
-					[
-						"-",
-						"into..."
-					],
-					[
-						"+",
-						"into…"
-					],
-					[
-						"=",
-						" righteous power? They’re not crying, they’re yelling “Good Riddance!”"
-					]
-				]
+				"diff": null
 			},
 			"caption": {
 				"field": "figCaption",
@@ -3892,31 +3799,14 @@
 			"number": 19,
 			"numberBefore": 19,
 			"moved": false,
-			"tier": 1,
+			"tier": 2,
 			"text": {
 				"field": "copy",
-				"changed": true,
-				"when": "round",
-				"before": "With the predominantly modern Good Riddance love song added to the mix, maybe love is not dead -- it’s just a little wounded.",
+				"changed": false,
+				"when": null,
+				"before": "With the predominantly modern Good Riddance love song added to the mix, maybe love is not dead—it’s just a little wounded.",
 				"after": "With the predominantly modern Good Riddance love song added to the mix, maybe love is not dead—it’s just a little wounded.",
-				"diff": [
-					[
-						"=",
-						"With the predominantly modern Good Riddance love song added to the mix, maybe love is not "
-					],
-					[
-						"-",
-						"dead -- it’s"
-					],
-					[
-						"+",
-						"dead—it’s"
-					],
-					[
-						"=",
-						" just a little wounded."
-					]
-				]
+				"diff": null
 			},
 			"caption": {
 				"field": "figCaption",
@@ -3973,31 +3863,14 @@
 			"number": 20,
 			"numberBefore": 22,
 			"moved": true,
-			"tier": 1,
+			"tier": 2,
 			"text": {
 				"field": "copy",
-				"changed": true,
-				"when": "round",
-				"before": "We’ve ventured very far from the Serenade. Far enough to find its reincarnation: songs where heartbreak turns love back onto the OG, yourself. “You don't love me? That’s ok, because I do! In fact, I’ll buy myself flowers…”",
+				"changed": false,
+				"when": null,
+				"before": "We’ve ventured very far from the Serenade. Far enough to find its reincarnation: songs where heartbreak turns love back onto the OG, yourself. “You don’t love me? That’s ok, because I do! In fact, I’ll buy myself flowers…”",
 				"after": "We’ve ventured very far from the Serenade. Far enough to find its reincarnation: songs where heartbreak turns love back onto the OG, yourself. “You don’t love me? That’s ok, because I do! In fact, I’ll buy myself flowers…”",
-				"diff": [
-					[
-						"=",
-						"We’ve ventured very far from the Serenade. Far enough to find its reincarnation: songs where heartbreak turns love back onto the OG, yourself. “You "
-					],
-					[
-						"-",
-						"don't"
-					],
-					[
-						"+",
-						"don’t"
-					],
-					[
-						"=",
-						" love me? That’s ok, because I do! In fact, I’ll buy myself flowers…”"
-					]
-				]
+				"diff": null
 			},
 			"caption": {
 				"field": "figCaption",
@@ -4744,7 +4617,7 @@
 				"field": "copy",
 				"changed": true,
 				"when": "draft",
-				"before": "What about songs that get a little steamy? Think artists like Nicki Minaj and Drake, who dominate this category that's all about getting into bed with someone. Ah, the Sexual Confidence!",
+				"before": "What about songs that get a little steamy? Think artists like Nicki Minaj and Drake, who dominate this category that’s all about getting into bed with someone. Ah, the Sexual Confidence!",
 				"after": "What about songs that get a little steamy? Think artists like Ludacris, Nicki Minaj and Drake, who top this category that’s all about getting into bed with someone. Ah, the Sexual Confidence!",
 				"diff": [
 					[
@@ -4769,19 +4642,7 @@
 					],
 					[
 						"=",
-						" this category "
-					],
-					[
-						"-",
-						"that's"
-					],
-					[
-						"+",
-						"that’s"
-					],
-					[
-						"=",
-						" all about getting into bed with someone. Ah, the Sexual Confidence!"
+						" this category that’s all about getting into bed with someone. Ah, the Sexual Confidence!"
 					]
 				]
 			},
@@ -5851,7 +5712,7 @@
 			"title": "[SPOILER ALERT] How did you come up with your seven love song types?",
 			"titleBefore": "[SPOILER ALERT] How did you develop and and then assign your seven love song types?",
 			"changed": true,
-			"when": "both",
+			"when": "draft",
 			"diff": [
 				[
 					"=",
@@ -5895,7 +5756,7 @@
 				],
 				[
 					"-",
-					"I, Michelle, come from a qualitative research background, so we used a process called \"clustering\" to find \"themes\" in a large volume of qualitative data (in this case, music and lyrics). (Mentally, this is a similar process to what happens when Humanities scholars find the themes in a body of literary or philosophical"
+					"I, Michelle, come from a qualitative research background, so we used a process called “clustering” to find “themes” in a large volume of qualitative data (in this case, music and lyrics). (Mentally, this is a similar process to what happens when Humanities scholars find the themes in a body of literary or philosophical"
 				],
 				[
 					"+",
@@ -5919,7 +5780,7 @@
 				],
 				[
 					"-",
-					"the most obvious song types -- the Serenade -- and slowly expanded towards types that seemed to defy these, until we had created "
+					"the most obvious song types—the Serenade—and slowly expanded towards types that seemed to defy these, until we had created "
 				],
 				[
 					"=",
@@ -5927,7 +5788,7 @@
 				],
 				[
 					"-",
-					"collection of themes that seemed to represent the vast majority, if not all of the songs. This process involved going back and forth between our own lived experience of what love songs existed, and testing the framework -- with GPT4o's help -- against the actual data to find exceptions and improve our model. Every time GPT4o came back with labelled data, we combed through by hand to see how much we agreed. The disagreements produced new insights. Still not satisfied? Ok, here’s a bit more of the details: At our least structured, we were simply assessing the songs we saw, and adjusting categories to better match them. At our most structured (and where we tried to start the process), we came up with a matrix"
+					"collection of themes that seemed to represent the vast majority, if not all of the songs. This process involved going back and forth between our own lived experience of what love songs existed, and testing the framework—with GPT4o’s help—against the actual data to find exceptions and improve our model. Every time GPT4o came back with labelled data, we combed through by hand to see how much we agreed. The disagreements produced new insights. Still not satisfied? Ok, here’s a bit more of the details: At our least structured, we were simply assessing the songs we saw, and adjusting categories to better match them. At our most structured (and where we tried to start the process), we came up with a matrix"
 				],
 				[
 					"+",
@@ -6251,7 +6112,7 @@
 				],
 				[
 					"-",
-					"Ultimately, there is no"
+					"Ultimately, there"
 				],
 				[
 					"+",
@@ -6263,7 +6124,7 @@
 				],
 				[
 					"-",
-					"perfect"
+					"is"
 				],
 				[
 					"+",
@@ -6275,7 +6136,7 @@
 				],
 				[
 					"-",
-					"set"
+					"no"
 				],
 				[
 					"+",
@@ -6287,7 +6148,7 @@
 				],
 				[
 					"-",
-					"of"
+					"perfect"
 				],
 				[
 					"+",
@@ -6299,7 +6160,7 @@
 				],
 				[
 					"-",
-					"categories"
+					"set"
 				],
 				[
 					"+",
@@ -6311,7 +6172,7 @@
 				],
 				[
 					"-",
-					"that"
+					"of"
 				],
 				[
 					"+",
@@ -6323,7 +6184,7 @@
 				],
 				[
 					"-",
-					"could"
+					"categories"
 				],
 				[
 					"+",
@@ -6335,7 +6196,7 @@
 				],
 				[
 					"-",
-					"capture"
+					"that"
 				],
 				[
 					"+",
@@ -6347,7 +6208,7 @@
 				],
 				[
 					"-",
-					"the"
+					"could"
 				],
 				[
 					"+",
@@ -6359,7 +6220,7 @@
 				],
 				[
 					"-",
-					"nuance"
+					"capture"
 				],
 				[
 					"+",
@@ -6371,7 +6232,7 @@
 				],
 				[
 					"-",
-					"of"
+					"the"
 				],
 				[
 					"+",
@@ -6383,7 +6244,7 @@
 				],
 				[
 					"-",
-					"every"
+					"nuance"
 				],
 				[
 					"+",
@@ -6395,7 +6256,7 @@
 				],
 				[
 					"-",
-					"love"
+					"of"
 				],
 				[
 					"+",
@@ -6407,7 +6268,7 @@
 				],
 				[
 					"-",
-					"song,"
+					"every"
 				],
 				[
 					"+",
@@ -6419,7 +6280,7 @@
 				],
 				[
 					"-",
-					"and"
+					"love"
 				],
 				[
 					"+",
@@ -6431,7 +6292,7 @@
 				],
 				[
 					"-",
-					"we"
+					"song,"
 				],
 				[
 					"+",
@@ -6443,7 +6304,7 @@
 				],
 				[
 					"-",
-					"had"
+					"and"
 				],
 				[
 					"+",
@@ -6451,11 +6312,23 @@
 				],
 				[
 					"=",
-					" to "
+					" "
 				],
 				[
 					"-",
-					"make a"
+					"we"
+				],
+				[
+					"+",
+					"to"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"had"
 				],
 				[
 					"+",
@@ -6467,7 +6340,7 @@
 				],
 				[
 					"-",
-					"lot"
+					"to"
 				],
 				[
 					"+",
@@ -6479,7 +6352,7 @@
 				],
 				[
 					"-",
-					"of"
+					"make"
 				],
 				[
 					"+",
@@ -6487,23 +6360,11 @@
 				],
 				[
 					"=",
-					" "
+					" a "
 				],
 				[
 					"-",
-					"interpretive"
-				],
-				[
-					"+",
-					"a"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"leaps."
+					"lot"
 				],
 				[
 					"+",
@@ -6514,32 +6375,16 @@
 					" "
 				],
 				[
-					"-",
-					"Many"
-				],
-				[
 					"+",
-					"volume"
+					"volume "
 				],
 				[
 					"=",
-					" "
+					"of "
 				],
 				[
 					"-",
-					"songs"
-				],
-				[
-					"+",
-					"of"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"straddle"
+					"interpretive"
 				],
 				[
 					"+",
@@ -6551,7 +6396,7 @@
 				],
 				[
 					"-",
-					"the"
+					"leaps."
 				],
 				[
 					"+",
@@ -6563,7 +6408,7 @@
 				],
 				[
 					"-",
-					"line"
+					"Many"
 				],
 				[
 					"+",
@@ -6575,7 +6420,7 @@
 				],
 				[
 					"-",
-					"between"
+					"songs"
 				],
 				[
 					"+",
@@ -6587,7 +6432,7 @@
 				],
 				[
 					"-",
-					"two"
+					"straddle"
 				],
 				[
 					"+",
@@ -6599,7 +6444,7 @@
 				],
 				[
 					"-",
-					"categories,"
+					"the"
 				],
 				[
 					"+",
@@ -6607,11 +6452,23 @@
 				],
 				[
 					"=",
-					" and "
+					" "
 				],
 				[
 					"-",
-					"in those cases, we had"
+					"line"
+				],
+				[
+					"+",
+					"and"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"between"
 				],
 				[
 					"+",
@@ -6623,7 +6480,7 @@
 				],
 				[
 					"-",
-					"to"
+					"two"
 				],
 				[
 					"+",
@@ -6635,7 +6492,7 @@
 				],
 				[
 					"-",
-					"make"
+					"categories,"
 				],
 				[
 					"+",
@@ -6647,7 +6504,7 @@
 				],
 				[
 					"-",
-					"judgement"
+					"and"
 				],
 				[
 					"+",
@@ -6659,7 +6516,7 @@
 				],
 				[
 					"-",
-					"calls."
+					"in"
 				],
 				[
 					"+",
@@ -6671,7 +6528,7 @@
 				],
 				[
 					"-",
-					"For"
+					"those"
 				],
 				[
 					"+",
@@ -6683,7 +6540,7 @@
 				],
 				[
 					"-",
-					"the"
+					"cases,"
 				],
 				[
 					"+",
@@ -6695,7 +6552,7 @@
 				],
 				[
 					"-",
-					"data"
+					"we"
 				],
 				[
 					"+",
@@ -6707,7 +6564,7 @@
 				],
 				[
 					"-",
-					"nerds:"
+					"had"
 				],
 				[
 					"+",
@@ -6719,7 +6576,7 @@
 				],
 				[
 					"-",
-					"We"
+					"to"
 				],
 				[
 					"+",
@@ -6731,7 +6588,7 @@
 				],
 				[
 					"-",
-					"did"
+					"make"
 				],
 				[
 					"+",
@@ -6743,7 +6600,7 @@
 				],
 				[
 					"-",
-					"also"
+					"judgement"
 				],
 				[
 					"+",
@@ -6755,7 +6612,7 @@
 				],
 				[
 					"-",
-					"try"
+					"calls."
 				],
 				[
 					"+",
@@ -6767,7 +6624,7 @@
 				],
 				[
 					"-",
-					"looking"
+					"For"
 				],
 				[
 					"+",
@@ -6775,23 +6632,11 @@
 				],
 				[
 					"=",
-					" "
+					" the "
 				],
 				[
 					"-",
-					"for"
-				],
-				[
-					"+",
-					"the"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"clusters"
+					"data"
 				],
 				[
 					"+",
@@ -6799,11 +6644,35 @@
 				],
 				[
 					"=",
-					" in a "
+					" "
 				],
 				[
 					"-",
-					"text embedding"
+					"nerds:"
+				],
+				[
+					"+",
+					"in"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"We"
+				],
+				[
+					"+",
+					"a"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"did"
 				],
 				[
 					"+",
@@ -6811,11 +6680,23 @@
 				],
 				[
 					"=",
-					" of "
+					" "
 				],
 				[
 					"-",
-					"each song’s lyrics."
+					"also"
+				],
+				[
+					"+",
+					"of"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"try"
 				],
 				[
 					"+",
@@ -6827,7 +6708,7 @@
 				],
 				[
 					"-",
-					"This"
+					"looking"
 				],
 				[
 					"+",
@@ -6839,7 +6720,7 @@
 				],
 				[
 					"-",
-					"yielded"
+					"for"
 				],
 				[
 					"+",
@@ -6851,7 +6732,7 @@
 				],
 				[
 					"-",
-					"poor"
+					"clusters"
 				],
 				[
 					"+",
@@ -6863,7 +6744,7 @@
 				],
 				[
 					"-",
-					"initial"
+					"in"
 				],
 				[
 					"+",
@@ -6875,7 +6756,7 @@
 				],
 				[
 					"-",
-					"results,"
+					"a"
 				],
 				[
 					"+",
@@ -6887,7 +6768,7 @@
 				],
 				[
 					"-",
-					"so"
+					"text"
 				],
 				[
 					"+",
@@ -6899,7 +6780,7 @@
 				],
 				[
 					"-",
-					"we"
+					"embedding"
 				],
 				[
 					"+",
@@ -6911,7 +6792,7 @@
 				],
 				[
 					"-",
-					"didn’t"
+					"of"
 				],
 				[
 					"+",
@@ -6923,7 +6804,7 @@
 				],
 				[
 					"-",
-					"explore"
+					"each"
 				],
 				[
 					"+",
@@ -6935,7 +6816,7 @@
 				],
 				[
 					"-",
-					"it"
+					"song’s"
 				],
 				[
 					"+",
@@ -6947,7 +6828,7 @@
 				],
 				[
 					"-",
-					"futher."
+					"lyrics."
 				],
 				[
 					"+",
@@ -6959,7 +6840,7 @@
 				],
 				[
 					"-",
-					"Text"
+					"This"
 				],
 				[
 					"+",
@@ -6971,7 +6852,7 @@
 				],
 				[
 					"-",
-					"embedding"
+					"yielded"
 				],
 				[
 					"+",
@@ -6983,7 +6864,7 @@
 				],
 				[
 					"-",
-					"tended"
+					"poor"
 				],
 				[
 					"+",
@@ -6995,7 +6876,7 @@
 				],
 				[
 					"-",
-					"to"
+					"initial"
 				],
 				[
 					"+",
@@ -7007,7 +6888,7 @@
 				],
 				[
 					"-",
-					"cluster"
+					"results,"
 				],
 				[
 					"+",
@@ -7019,7 +6900,7 @@
 				],
 				[
 					"-",
-					"songs"
+					"so"
 				],
 				[
 					"+",
@@ -7031,7 +6912,7 @@
 				],
 				[
 					"-",
-					"around"
+					"we"
 				],
 				[
 					"+",
@@ -7043,7 +6924,7 @@
 				],
 				[
 					"-",
-					"the"
+					"didn’t"
 				],
 				[
 					"+",
@@ -7055,7 +6936,7 @@
 				],
 				[
 					"-",
-					"literal"
+					"explore"
 				],
 				[
 					"+",
@@ -7067,7 +6948,7 @@
 				],
 				[
 					"-",
-					"words"
+					"it"
 				],
 				[
 					"+",
@@ -7079,7 +6960,7 @@
 				],
 				[
 					"-",
-					"and"
+					"futher."
 				],
 				[
 					"+",
@@ -7091,7 +6972,7 @@
 				],
 				[
 					"-",
-					"images"
+					"Text"
 				],
 				[
 					"+",
@@ -7103,7 +6984,7 @@
 				],
 				[
 					"-",
-					"they"
+					"embedding"
 				],
 				[
 					"+",
@@ -7115,7 +6996,7 @@
 				],
 				[
 					"-",
-					"used,"
+					"tended"
 				],
 				[
 					"+",
@@ -7127,7 +7008,7 @@
 				],
 				[
 					"-",
-					"rather"
+					"to"
 				],
 				[
 					"+",
@@ -7139,7 +7020,7 @@
 				],
 				[
 					"-",
-					"than"
+					"cluster"
 				],
 				[
 					"+",
@@ -7151,7 +7032,7 @@
 				],
 				[
 					"-",
-					"the"
+					"songs"
 				],
 				[
 					"+",
@@ -7163,7 +7044,7 @@
 				],
 				[
 					"-",
-					"meaning"
+					"around"
 				],
 				[
 					"+",
@@ -7175,7 +7056,7 @@
 				],
 				[
 					"-",
-					"or"
+					"the"
 				],
 				[
 					"+",
@@ -7187,7 +7068,7 @@
 				],
 				[
 					"-",
-					"intent"
+					"literal"
 				],
 				[
 					"+",
@@ -7199,7 +7080,7 @@
 				],
 				[
 					"-",
-					"behind"
+					"words"
 				],
 				[
 					"+",
@@ -7207,11 +7088,23 @@
 				],
 				[
 					"=",
-					" the "
+					" "
 				],
 				[
 					"-",
-					"words. For"
+					"and"
+				],
+				[
+					"+",
+					"the"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"images"
 				],
 				[
 					"+",
@@ -7223,7 +7116,7 @@
 				],
 				[
 					"-",
-					"example,"
+					"they"
 				],
 				[
 					"+",
@@ -7235,7 +7128,7 @@
 				],
 				[
 					"-",
-					"while"
+					"used,"
 				],
 				[
 					"+",
@@ -7247,7 +7140,7 @@
 				],
 				[
 					"-",
-					"our"
+					"rather"
 				],
 				[
 					"+",
@@ -7259,7 +7152,7 @@
 				],
 				[
 					"-",
-					"ChatGPT"
+					"than"
 				],
 				[
 					"+",
@@ -7271,7 +7164,7 @@
 				],
 				[
 					"-",
-					"prompt"
+					"the"
 				],
 				[
 					"+",
@@ -7283,7 +7176,7 @@
 				],
 				[
 					"-",
-					"was"
+					"meaning"
 				],
 				[
 					"+",
@@ -7295,7 +7188,7 @@
 				],
 				[
 					"-",
-					"able"
+					"or"
 				],
 				[
 					"+",
@@ -7307,7 +7200,7 @@
 				],
 				[
 					"-",
-					"to"
+					"intent"
 				],
 				[
 					"+",
@@ -7319,7 +7212,7 @@
 				],
 				[
 					"-",
-					"correctly"
+					"behind"
 				],
 				[
 					"+",
@@ -7331,7 +7224,7 @@
 				],
 				[
 					"-",
-					"place"
+					"the"
 				],
 				[
 					"+",
@@ -7343,7 +7236,7 @@
 				],
 				[
 					"-",
-					"Urgent"
+					"words."
 				],
 				[
 					"+",
@@ -7355,7 +7248,7 @@
 				],
 				[
 					"-",
-					"by"
+					"For"
 				],
 				[
 					"+",
@@ -7367,7 +7260,7 @@
 				],
 				[
 					"-",
-					"Foreigner"
+					"example,"
 				],
 				[
 					"+",
@@ -7379,7 +7272,7 @@
 				],
 				[
 					"-",
-					"into"
+					"while"
 				],
 				[
 					"+",
@@ -7387,23 +7280,11 @@
 				],
 				[
 					"=",
-					" "
+					" our "
 				],
 				[
 					"-",
-					"the"
-				],
-				[
-					"+",
-					"our"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"category"
+					"ChatGPT prompt was"
 				],
 				[
 					"+",
@@ -7415,7 +7296,7 @@
 				],
 				[
 					"-",
-					"Sexual"
+					"able"
 				],
 				[
 					"+",
@@ -7427,7 +7308,7 @@
 				],
 				[
 					"-",
-					"Confidence,"
+					"to"
 				],
 				[
 					"+",
@@ -7439,7 +7320,7 @@
 				],
 				[
 					"-",
-					"text"
+					"correctly"
 				],
 				[
 					"+",
@@ -7451,7 +7332,7 @@
 				],
 				[
 					"-",
-					"embedding"
+					"place"
 				],
 				[
 					"+",
@@ -7463,7 +7344,7 @@
 				],
 				[
 					"-",
-					"failed"
+					"Urgent"
 				],
 				[
 					"+",
@@ -7475,7 +7356,7 @@
 				],
 				[
 					"-",
-					"to"
+					"by"
 				],
 				[
 					"+",
@@ -7487,7 +7368,7 @@
 				],
 				[
 					"-",
-					"cluster"
+					"Foreigner"
 				],
 				[
 					"+",
@@ -7499,247 +7380,7 @@
 				],
 				[
 					"-",
-					"it"
-				],
-				[
-					"+",
-					"and"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"with"
-				],
-				[
-					"+",
-					"the"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"other"
-				],
-				[
-					"+",
-					"actual"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"such"
-				],
-				[
-					"+",
-					"songs,"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"songs"
-				],
-				[
-					"+",
-					"looking"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"because"
-				],
-				[
-					"+",
-					"for"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"it"
-				],
-				[
-					"+",
-					"exceptions."
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"consists"
-				],
-				[
-					"+",
-					"We"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"largely"
-				],
-				[
-					"+",
-					"combed"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"of"
-				],
-				[
-					"+",
-					"through"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"innuendo"
-				],
-				[
-					"+",
-					"labeled"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"(eg"
-				],
-				[
-					"+",
-					"songs"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"“That's"
-				],
-				[
-					"+",
-					"by"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"why"
-				],
-				[
-					"+",
-					"hand"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"you"
-				],
-				[
-					"+",
-					"to"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"call"
-				],
-				[
-					"+",
-					"see"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"me"
-				],
-				[
-					"+",
-					"how"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"in"
-				],
-				[
-					"+",
-					"much"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"the"
-				],
-				[
-					"+",
-					"we"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"middle"
-				],
-				[
-					"+",
-					"agreed,"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"of"
+					"into"
 				],
 				[
 					"+",
@@ -7751,11 +7392,11 @@
 				],
 				[
 					"-",
-					"night"
+					"category Sexual"
 				],
 				[
 					"+",
-					"disagreements"
+					"actual"
 				],
 				[
 					"=",
@@ -7763,383 +7404,11 @@
 				],
 				[
 					"-",
-					"/"
+					"Confidence,"
 				],
 				[
 					"+",
-					"produced"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"You"
-				],
-				[
-					"+",
-					"new"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"say"
-				],
-				[
-					"+",
-					"insights."
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"it's"
-				],
-				[
-					"+",
-					"Ultimately,"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"urgent”)."
-				],
-				[
-					"+",
-					"there"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"The"
-				],
-				[
-					"+",
-					"is"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"prevalence"
-				],
-				[
-					"+",
-					"no"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"of"
-				],
-				[
-					"+",
-					"perfect"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"songs"
-				],
-				[
-					"+",
-					"set"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"like"
-				],
-				[
-					"+",
-					"of"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"Urgent"
-				],
-				[
-					"+",
-					"categories"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"--"
-				],
-				[
-					"+",
-					"that"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"which"
-				],
-				[
-					"+",
-					"could"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"are"
-				],
-				[
-					"+",
-					"capture"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"thematically"
-				],
-				[
-					"+",
-					"the"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"related"
-				],
-				[
-					"+",
-					"nuance"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"but"
-				],
-				[
-					"+",
-					"of"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"textually"
-				],
-				[
-					"+",
-					"every"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"quite"
-				],
-				[
-					"+",
-					"love"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"different"
-				],
-				[
-					"+",
-					"song,"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"from"
-				],
-				[
-					"+",
-					"and"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"other"
-				],
-				[
-					"+",
-					"we"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"songs"
-				],
-				[
-					"+",
-					"had"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"like"
-				],
-				[
-					"+",
-					"to"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"WAP"
-				],
-				[
-					"+",
-					"make"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"--"
-				],
-				[
-					"+",
-					"a"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"made"
-				],
-				[
-					"+",
-					"lot"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"LLMs"
-				],
-				[
-					"+",
-					"of"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"a"
-				],
-				[
-					"+",
-					"interpretive"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"better"
-				],
-				[
-					"+",
-					"leaps."
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"choice"
-				],
-				[
-					"+",
-					"Many"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"than"
-				],
-				[
-					"+",
-					"songs"
+					"songs,"
 				],
 				[
 					"=",
@@ -8151,139 +7420,7 @@
 				],
 				[
 					"+",
-					"straddle"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"embedding."
-				],
-				[
-					"+",
-					"the"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"Or"
-				],
-				[
-					"+",
-					"line"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"maybe"
-				],
-				[
-					"+",
-					"between"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"I,"
-				],
-				[
-					"+",
-					"two"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"David,"
-				],
-				[
-					"+",
-					"categories,"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"just"
-				],
-				[
-					"+",
-					"and"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"need"
-				],
-				[
-					"+",
-					"in"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"to"
-				],
-				[
-					"+",
-					"those"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"get"
-				],
-				[
-					"+",
-					"cases,"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"better"
-				],
-				[
-					"+",
-					"we"
-				],
-				[
-					"=",
-					" "
-				],
-				[
-					"-",
-					"at"
-				],
-				[
-					"+",
-					"had"
+					"looking"
 				],
 				[
 					"=",
@@ -8295,6 +7432,114 @@
 				],
 				[
 					"+",
+					"for"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"failed"
+				],
+				[
+					"+",
+					"exceptions."
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"to"
+				],
+				[
+					"+",
+					"We"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"cluster"
+				],
+				[
+					"+",
+					"combed"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"it"
+				],
+				[
+					"+",
+					"through"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"with"
+				],
+				[
+					"+",
+					"labeled"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"other"
+				],
+				[
+					"+",
+					"songs"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"such"
+				],
+				[
+					"+",
+					"by"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"songs"
+				],
+				[
+					"+",
+					"hand"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"because"
+				],
+				[
+					"+",
 					"to"
 				],
 				[
@@ -8303,7 +7548,619 @@
 				],
 				[
 					"-",
+					"it"
+				],
+				[
+					"+",
+					"see"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"consists"
+				],
+				[
+					"+",
+					"how"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"largely"
+				],
+				[
+					"+",
+					"much"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"of"
+				],
+				[
+					"+",
+					"we"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"innuendo"
+				],
+				[
+					"+",
+					"agreed,"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"(eg"
+				],
+				[
+					"+",
 					"and"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"“That’s"
+				],
+				[
+					"+",
+					"the"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"why"
+				],
+				[
+					"+",
+					"disagreements"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"you"
+				],
+				[
+					"+",
+					"produced"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"call"
+				],
+				[
+					"+",
+					"new"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"me"
+				],
+				[
+					"+",
+					"insights."
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"in"
+				],
+				[
+					"+",
+					"Ultimately,"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"the"
+				],
+				[
+					"+",
+					"there"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"middle"
+				],
+				[
+					"+",
+					"is"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"of"
+				],
+				[
+					"+",
+					"no"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"the"
+				],
+				[
+					"+",
+					"perfect"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"night"
+				],
+				[
+					"+",
+					"set"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"/"
+				],
+				[
+					"+",
+					"of"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"You"
+				],
+				[
+					"+",
+					"categories"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"say"
+				],
+				[
+					"+",
+					"that"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"it’s"
+				],
+				[
+					"+",
+					"could"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"urgent”)."
+				],
+				[
+					"+",
+					"capture"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"The"
+				],
+				[
+					"+",
+					"the"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"prevalence"
+				],
+				[
+					"+",
+					"nuance"
+				],
+				[
+					"=",
+					" of "
+				],
+				[
+					"-",
+					"songs like"
+				],
+				[
+					"+",
+					"every"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"Urgent—which"
+				],
+				[
+					"+",
+					"love"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"are"
+				],
+				[
+					"+",
+					"song,"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"thematically"
+				],
+				[
+					"+",
+					"and"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"related"
+				],
+				[
+					"+",
+					"we"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"but"
+				],
+				[
+					"+",
+					"had"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"textually"
+				],
+				[
+					"+",
+					"to"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"quite"
+				],
+				[
+					"+",
+					"make"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"different"
+				],
+				[
+					"+",
+					"a"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"from"
+				],
+				[
+					"+",
+					"lot"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"other"
+				],
+				[
+					"+",
+					"of"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"songs"
+				],
+				[
+					"+",
+					"interpretive"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"like"
+				],
+				[
+					"+",
+					"leaps."
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"WAP—made"
+				],
+				[
+					"+",
+					"Many"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"LLMs"
+				],
+				[
+					"+",
+					"songs"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"a"
+				],
+				[
+					"+",
+					"straddle"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"better"
+				],
+				[
+					"+",
+					"the"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"choice"
+				],
+				[
+					"+",
+					"line"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"than"
+				],
+				[
+					"+",
+					"between"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"text"
+				],
+				[
+					"+",
+					"two"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"embedding."
+				],
+				[
+					"+",
+					"categories,"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"Or"
+				],
+				[
+					"+",
+					"and"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"maybe"
+				],
+				[
+					"+",
+					"in"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"I,"
+				],
+				[
+					"+",
+					"those"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"David,"
+				],
+				[
+					"+",
+					"cases,"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"just"
+				],
+				[
+					"+",
+					"we"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"need"
+				],
+				[
+					"+",
+					"had"
+				],
+				[
+					"=",
+					" to "
+				],
+				[
+					"-",
+					"get better at embedding and"
 				],
 				[
 					"+",
@@ -8334,7 +8191,7 @@
 					"calls."
 				]
 			],
-			"wordsBefore": 529,
+			"wordsBefore": 517,
 			"wordsAfter": 299
 		},
 		{
@@ -10673,41 +10530,6 @@
 				[
 					"=",
 					" from The Pudding"
-				]
-			]
-		},
-		{
-			"where": "commentText.boomerBobComment",
-			"changed": true,
-			"when": "round",
-			"diff": [
-				[
-					"=",
-					"They "
-				],
-				[
-					"-",
-					"don't"
-				],
-				[
-					"+",
-					"don’t"
-				],
-				[
-					"=",
-					" make love songs like they used to… Nowadays "
-				],
-				[
-					"-",
-					"it's"
-				],
-				[
-					"+",
-					"it’s"
-				],
-				[
-					"=",
-					" just sex, drugs and me me me!!!"
 				]
 			]
 		}

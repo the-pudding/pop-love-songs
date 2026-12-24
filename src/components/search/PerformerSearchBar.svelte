@@ -1,11 +1,8 @@
 <script>
 	import { tick } from "svelte";
 	import { SONG_DATA_COLUMNS_ENUM } from "$data/data-constants";
-	import {
-		curlyQuotes,
-		getArrayOfPerformers,
-		searchable
-	} from "$data/data-utils";
+	import { getArrayOfPerformers } from "$data/data-utils";
+	import { curlyQuotes, searchable } from "$data/typography";
 	import { SONG_SEARCH_INPUT_ID } from "$utils/searchBar";
 	import { visibleSongsData } from "$stores/dataDerivations";
 	import {

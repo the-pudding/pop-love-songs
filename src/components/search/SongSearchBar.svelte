@@ -4,10 +4,10 @@
 		SONG_DATA_COLUMNS_ENUM
 	} from "$data/data-constants";
 	import {
-		curlyQuotes,
 		formatPerformersForDisplay,
 		formatYearForDisplay
 	} from "$data/data-utils";
+	import { curlyQuotes } from "$data/typography";
 	import { SONG_SEARCH_INPUT_ID } from "$utils/searchBar";
 
 	import { selectedSongsData } from "$stores/dataDerivations";

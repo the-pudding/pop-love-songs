@@ -26,6 +26,6 @@ export const fmtSigned = (n, unit = " pts") =>
 
 export const WHEN = {
 	draft: "Changed Dec 20",
-	round: "Changed Dec 21–22",
-	both: "Changed Dec 20 and Dec 21–22"
+	round: "Changed Dec 21–23",
+	both: "Changed Dec 20 and Dec 21–23"
 };

@@ -4,6 +4,7 @@ import {
 } from "./data-constants";
 import { MIN_DATE } from "./songs-data";
 import { wholePercent } from "./rounding";
+import { curlyQuotes } from "./typography";
 
 export const PERFORMER_LIST_DELIMITER = "|";
 // A leader's own band is listed after the leader with this mark: "Kool|& The Gang|" (written by tasks/receive-data.js).
@@ -12,18 +13,6 @@ const listedPerformers = (song) =>
 	(song[SONG_DATA_COLUMNS_ENUM.performers_list_str] || "")
 		.split(PERFORMER_LIST_DELIMITER)
 		.filter((p) => p !== "");
-
-/** Curly quotes and apostrophes, as in the text. The data has straight ones: use this only where a name is shown. */
-export const curlyQuotes = (text = "") =>
-	text
-		.replace(/(^|\s)'(\w{2,})'(?=\s|$)/g, "$1‘$2’") // Oran 'Juice' Jones, but not Rock 'N' Roll
-		.replace(/['`]/g, "’")
-		.replace(/(^|[\s(]|[a-z](?="[A-Z]))"/g, "$1“")
-		.replace(/"/g, "”");
-
-/** Straight quotes and lower case, for matching what someone types (phones type curly ones) with the data. */
-export const searchable = (text = "") =>
-	text.replace(/[‘’`]/g, "'").replace(/[“”]/g, '"').toLowerCase();
 
 /** Every artist on the song, for search and highlighting: ["Kool", "The Gang"]. */
 export const getArrayOfPerformers = (song) =>

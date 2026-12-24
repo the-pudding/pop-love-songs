@@ -1,5 +1,5 @@
 <script>
-	import { searchable } from "$data/data-utils";
+	import { searchable } from "$data/typography";
 
 	export let fullText = "";
 	export let query = "";

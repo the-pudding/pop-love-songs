@@ -10,6 +10,7 @@ import path from "path";
 import { execSync } from "child_process";
 import { fileURLToPath } from "url";
 import { roundDecimals, roundTo, wholePercent } from "../src/data/rounding.js";
+import { typeset } from "../src/data/typography.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ROUTE = path.join(ROOT, "src/routes/dev/2026-update");
@@ -792,12 +793,15 @@ const flat = (o, p = "", out = {}) => {
 		Object.entries(o).forEach(([k, v]) => flat(v, p ? `${p}.${k}` : k, out));
 	return out;
 };
+// Without tags, and in today's punctuation style: a straight quote made curly is not a change to re-read.
 const strip = (s) =>
-	s
-		.replace(/<[^>]+>/g, "")
-		.replace(/&nbsp;/g, " ")
-		.replace(/\s+/g, " ")
-		.trim();
+	typeset(
+		s
+			.replace(/<[^>]+>/g, "")
+			.replace(/&nbsp;/g, " ")
+			.replace(/\s+/g, " ")
+			.trim()
+	);
 const flatBefore = flat(copyBefore);
 const flatDraft = flat(copyDraft);
 const flatMarked = flat(copyMarked);

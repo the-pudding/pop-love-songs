@@ -42,10 +42,13 @@
 		if (a.changes.includes("missing")) bits.push("NOT FOUND in today’s data");
 		return bits.join("; ");
 	};
+	// An example song that only shifts by a year or less: nothing a reader would notice.
+	const barelyMoved = (a) =>
+		a.changes.join() === "year" && Math.abs(a.after.year - a.before.year) <= 1;
 	const stepChanged = (s) =>
 		s.text.changed ||
 		(s.chart && s.chart.changed) ||
-		s.annotations.length ||
+		!s.annotations.every(barelyMoved) ||
 		s.moved;
 	const changedSteps = r.steps.filter(stepChanged);
 
@@ -180,10 +183,11 @@
 		<p class="note">
 			Left: {meta.before.label}. Right: the piece today. In the text,
 			<del>struck-through words</del> were removed and
-			<ins>underlined words</ins> were added. Screenshots are 1280 × 800; click one
-			to open it full size. Steps that look the same in both versions are closed;
-			click one to open it. The bubbles settle in slightly different places on every
-			load, so small differences in their positions mean nothing.
+			<ins>underlined words</ins> were added. Text that is the same in both is gray.
+			Screenshots are 1280 × 800; click one to open it full size. Steps that look
+			the same in both versions, or where an example song only moves by a year or
+			less, are closed; click one to open it. The bubbles settle in slightly different
+			places on every load, so small differences in their positions mean nothing.
 		</p>
 		<p class="jump">
 			<strong>Steps with changes:</strong>
@@ -191,7 +195,7 @@
 		</p>
 
 		{#each r.steps as s}
-			<!-- a step that looks the same in both versions is collapsed until clicked -->
+			<!-- a step that looks the same in both versions (see stepChanged) is collapsed until clicked -->
 			<svelte:element
 				this={stepChanged(s) ? "div" : "details"}
 				class="step"
@@ -210,15 +214,18 @@
 						{#if s.chart && s.chart.changed}<span class="tag pic"
 								>Chart numbers</span
 							>{/if}
-						{#if s.annotations.length}<span class="tag pic">Example songs</span
+						{#if !s.annotations.every(barelyMoved)}<span class="tag pic"
+								>Example songs</span
 							>{/if}
 						{#if s.moved}<span class="tag pic"
 								>Moved: was step {s.numberBefore}</span
 							>{/if}
 						{#if !stepChanged(s)}<span class="tag none"
-								>{s.caption.changed
-									? "Only the screen-reader description changed"
-									: "No change"}</span
+								>{s.annotations.length
+									? "Only an example song’s year changed, by one"
+									: s.caption.changed
+										? "Only the screen-reader description changed"
+										: "No change"}</span
 							><span class="quote"
 								>{s.text.after
 									? `“${firstWords(s.text.after)}”`
@@ -558,7 +565,7 @@
 	.quote {
 		font-family: var(--serif);
 		font-size: 14px;
-		color: var(--color-gray-700);
+		color: var(--color-gray-500);
 	}
 	.tags {
 		display: flex;

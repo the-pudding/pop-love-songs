@@ -1,7 +1,7 @@
 <script>
 	import { performerSearchString } from "$stores/searchAndFilter";
 	import { isEndingSandboxStep } from "$stores/storySteps";
-	import { curlyQuotes } from "$data/data-utils";
+	import { curlyQuotes } from "$data/typography";
 	import SearchResultText from "./SearchResultText.svelte";
 	import SongTypeSparkline from "./SongTypeSparkline.Chart.svelte";
 

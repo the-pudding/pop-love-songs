@@ -18,10 +18,11 @@
 	};
 	$: before = paras("before");
 	$: after = paras("after");
+	$: unchanged = diff.every(([op]) => op === "=");
 	$: emptyBefore = !diff.some(([op, t]) => op !== "+" && t.trim());
 </script>
 
-<div class="diff">
+<div class="diff" class:unchanged>
 	<div class="col">
 		<div class="label">{beforeLabel}</div>
 		{#if emptyBefore}
@@ -53,6 +54,9 @@
 		font-family: var(--serif);
 		font-size: 15px;
 		line-height: 1.5;
+	}
+	.unchanged {
+		color: var(--color-gray-500);
 	}
 	.col {
 		min-width: 0;
