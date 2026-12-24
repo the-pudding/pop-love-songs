@@ -4,7 +4,7 @@
 	import { aSingleLoveSongTypeIsSpotlighted } from "$stores/storySteps";
 	import {
 		getXPositionForYear,
-		getYPositionForPercentage,
+		getRestingYPositionForPercentage,
 		margins
 	} from "$stores/canvasPosition";
 	import { textShadow } from "$utils/styling";
@@ -22,8 +22,8 @@
 	// Calculations for when a single love song type is spotlighted
 	const CENTER_PERCENTAGE = 0.5;
 	const OFFSET_PERCENTAGE = 0.23; // got it juuust right :)
-	$: yCenter = $getYPositionForPercentage(CENTER_PERCENTAGE);
-	$: yBottomOfDashedLine = $getYPositionForPercentage(
+	$: yCenter = $getRestingYPositionForPercentage(CENTER_PERCENTAGE);
+	$: yBottomOfDashedLine = $getRestingYPositionForPercentage(
 		CENTER_PERCENTAGE + OFFSET_PERCENTAGE
 	);
 	$: radiusOutFromCenter = Math.abs(yCenter - yBottomOfDashedLine);

@@ -6,6 +6,7 @@
 		LOVE_SONG_TYPE_TO_DISPLAY_TEXT_MAP
 	} from "$data/data-constants";
 	import { typesTreatedAsNonLoveSongs } from "$stores/searchAndFilter";
+	import { chartIsSliding } from "$stores/canvasPosition";
 	import { isEndingSandboxStep } from "$stores/storySteps";
 	import viewport from "$stores/viewport";
 
@@ -47,7 +48,8 @@
 <li
 	role="button"
 	tabindex={$isEndingSandboxStep ? 0 : -1}
-	class={$isEndingSandboxStep ? "allow-toggle" : ""}
+	class:allow-toggle={$isEndingSandboxStep}
+	class:chart-is-sliding={$chartIsSliding}
 	on:click={toggleLoveSongStatus(loveSongType)}
 	on:keydown={handleKeyDown}
 	style:left={`${x}px`}
@@ -104,6 +106,11 @@
 			top calc(var(--chart-transition-opacity-duration) * 1ms);
 		transition-delay: calc(var(--chart-transition-opacity-duration) * 0.5ms), 0s,
 			0s;
+	}
+
+	/* The label's position already moves with the chart on each frame; a transition on top would make it lag behind */
+	li.chart-is-sliding {
+		transition: none;
 	}
 
 	.label {
