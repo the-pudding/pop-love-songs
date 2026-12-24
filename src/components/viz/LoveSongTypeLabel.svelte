@@ -32,7 +32,7 @@
 			}
 		});
 	};
-	$: _ariaLabel = `${isTreatedAsNonLoveSong ? "Add back" : "Remove"} "${LOVE_SONG_TYPE_TO_DISPLAY_TEXT_MAP[loveSongType]}" ${isTreatedAsNonLoveSong ? "to" : "from"} love song categories`;
+	$: _ariaLabel = `${isTreatedAsNonLoveSong ? "Add back" : "Remove"} “${LOVE_SONG_TYPE_TO_DISPLAY_TEXT_MAP[loveSongType]}” ${isTreatedAsNonLoveSong ? "to" : "from"} love song categories`;
 	$: ariaLabel = $isEndingSandboxStep ? _ariaLabel : "";
 
 	const handleKeyDown = (event) => {

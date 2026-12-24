@@ -12,6 +12,18 @@ const listedPerformers = (song) =>
 		.split(PERFORMER_LIST_DELIMITER)
 		.filter((p) => p !== "");
 
+/** Curly quotes and apostrophes, as in the text. The data has straight ones: use this only where a name is shown. */
+export const curlyQuotes = (text = "") =>
+	text
+		.replace(/(^|\s)'(\w{2,})'(?=\s|$)/g, "$1‘$2’") // Oran 'Juice' Jones, but not Rock 'N' Roll
+		.replace(/['`]/g, "’")
+		.replace(/(^|[\s(]|[a-z](?="[A-Z]))"/g, "$1“")
+		.replace(/"/g, "”");
+
+/** Straight quotes and lower case, for matching what someone types (phones type curly ones) with the data. */
+export const searchable = (text = "") =>
+	text.replace(/[‘’`]/g, "'").replace(/[“”]/g, '"').toLowerCase();
+
 /** Every artist on the song, for search and highlighting: ["Kool", "The Gang"]. */
 export const getArrayOfPerformers = (song) =>
 	listedPerformers(song).map((p) =>
@@ -20,11 +32,13 @@ export const getArrayOfPerformers = (song) =>
 
 /** The song's artists as text, a band joined to its leader: "Stevie Nicks, Tom Petty & The Heartbreakers". */
 export const formatPerformersForDisplay = (song) =>
-	listedPerformers(song)
-		.map((p, index) =>
-			index === 0 ? p : p.startsWith(OWN_BAND_MARK) ? ` ${p}` : `, ${p}`
-		)
-		.join("");
+	curlyQuotes(
+		listedPerformers(song)
+			.map((p, index) =>
+				index === 0 ? p : p.startsWith(OWN_BAND_MARK) ? ` ${p}` : `, ${p}`
+			)
+			.join("")
+	);
 
 export const roundPercentage = (number) => {
 	return number.toFixed(0);
@@ -36,11 +50,11 @@ export const formatYearForDisplay = (year) => {
 
 export const abbreviateYearForDisplay = (year) => {
 	const shortNumber = Math.floor(year % 100);
-	return `'${shortNumber > 9 ? shortNumber : "0" + shortNumber}`;
+	return `’${shortNumber > 9 ? shortNumber : "0" + shortNumber}`;
 };
 
 export const formatSongTitleForDisplay = (title = "") =>
-	title.split("(")[0].trim().split("/")[0].trim(); // songs get super long when they're like "San Francisco (Be Sure to Wear Flowers in Your Hair)"
+	curlyQuotes(title.split("(")[0].trim().split("/")[0].trim()); // songs get super long when they're like "San Francisco (Be Sure to Wear Flowers in Your Hair)"
 
 export const loveSongDecadeChangeAriaLabel = (decade, percentage) =>
 	`The ${decade}s were ${percentage}% love songs.`;

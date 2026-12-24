@@ -250,7 +250,7 @@ const stepsWithoutText = {
 					},
 					{
 						song: "All Too Well (Taylor's Version)",
-						alternateTitle: "All Too Well (Taylor's Version)",
+						alternateTitle: "All Too Well (Taylor’s Version)",
 						year: 2021,
 						rightAlign: true,
 						audioFile: "all-too-well"

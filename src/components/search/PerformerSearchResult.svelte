@@ -1,12 +1,13 @@
 <script>
 	import { performerSearchString } from "$stores/searchAndFilter";
 	import { isEndingSandboxStep } from "$stores/storySteps";
+	import { curlyQuotes } from "$data/data-utils";
 	import SearchResultText from "./SearchResultText.svelte";
 	import SongTypeSparkline from "./SongTypeSparkline.Chart.svelte";
 
 	export let result;
 
-	$: name = result.name;
+	$: name = curlyQuotes(result.name);
 
 	$: songCountByLoveSongType = result.songCountByLoveSongType;
 	$: totalSongCount = result.totalSongCount;

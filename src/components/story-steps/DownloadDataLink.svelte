@@ -13,9 +13,7 @@
 		if (type === LOVE_SONG_TYPE_CONSTANTS.notALoveSong) {
 			return ""; // just make the download a bit smaller
 		}
-		return LOVE_SONG_TYPE_TO_DISPLAY_TEXT_MAP[
-			song[SONG_DATA_COLUMNS_ENUM.love_song_sub_type]
-		];
+		return LOVE_SONG_TYPE_TO_DISPLAY_TEXT_MAP[type].replace("’", "'"); // the CSV keeps straight quotes
 	};
 
 	// Note: these must match the order as the actual data in stringifyDatum

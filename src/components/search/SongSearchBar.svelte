@@ -4,6 +4,7 @@
 		SONG_DATA_COLUMNS_ENUM
 	} from "$data/data-constants";
 	import {
+		curlyQuotes,
 		formatPerformersForDisplay,
 		formatYearForDisplay
 	} from "$data/data-utils";
@@ -27,14 +28,14 @@
 		const userRejectedType =
 			$isEndingSandboxStep &&
 			$typesTreatedAsNonLoveSongs.includes(+result.loveSongType);
-		const songDescription = `"${result.songName}" by ${result.performerNames} (first appeared on the Hot 100 in ${result.year})`;
-		const loveSongTypeDescription = ` of category ${LOVE_SONG_TYPE_TO_DISPLAY_TEXT_MAP[result.loveSongType]}${userRejectedType ? ` originally but now you've removed it from the love song category` : ""}`;
+		const songDescription = `“${result.songName}” by ${result.performerNames} (first appeared on the Hot 100 in ${result.year})`;
+		const loveSongTypeDescription = ` of category ${LOVE_SONG_TYPE_TO_DISPLAY_TEXT_MAP[result.loveSongType]}${userRejectedType ? ` originally but now you’ve removed it from the love song category` : ""}`;
 		return `${songDescription}${$isEndingSandboxStep ? loveSongTypeDescription : ""}`;
 	};
 
 	$: searchResults = $selectedSongsData
 		.map(({ song, songIndex }) => {
-			const songName = song[SONG_DATA_COLUMNS_ENUM.song];
+			const songName = curlyQuotes(song[SONG_DATA_COLUMNS_ENUM.song]);
 			const performerNames = formatPerformersForDisplay(song);
 			const year = formatYearForDisplay(
 				song[SONG_DATA_COLUMNS_ENUM.hot_100_debut_date_as_decimal]
@@ -95,13 +96,15 @@
 
 	$: getPlaceholder = (forAriaLabel = false) => {
 		if ($selectedSong.song) {
-			const songName = $selectedSong.song[SONG_DATA_COLUMNS_ENUM.song];
+			const songName = curlyQuotes(
+				$selectedSong.song[SONG_DATA_COLUMNS_ENUM.song]
+			);
 			return forAriaLabel ? `Selected ${songName}` : songName;
 		} else if ($selectedPerformers.length) {
 			const songCount = $selectedSongsData.length;
-			return `${songCount} song${songCount !== 1 ? "s" : ""} with ${$selectedPerformers[0]}:`;
+			return `${songCount} song${songCount !== 1 ? "s" : ""} with ${curlyQuotes($selectedPerformers[0])}:`;
 		} else {
-			return `${forAriaLabel ? "Search" : "Highlight"} songs...`;
+			return `${forAriaLabel ? "Search" : "Highlight"} songs…`;
 		}
 	};
 

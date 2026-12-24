@@ -4,7 +4,7 @@ import {
 	LOVE_SONG_TYPE_CONSTANTS,
 	SONG_DATA_COLUMNS_ENUM
 } from "$data/data-constants";
-import { getArrayOfPerformers } from "$data/data-utils.js";
+import { getArrayOfPerformers, searchable } from "$data/data-utils.js";
 import {
 	selectedSong,
 	selectedPerformers,
@@ -45,7 +45,7 @@ const performerSelected = derived(
 			const performers = getArrayOfPerformers(song);
 			if ($performerSearchString) {
 				return performers.some((performer) =>
-					performer.toLowerCase().includes($performerSearchString.toLowerCase())
+					searchable(performer).includes(searchable($performerSearchString))
 				);
 			}
 			return (
@@ -74,9 +74,9 @@ const songSelected = derived(
 
 		return songsData.map(({ song }) => {
 			if ($songSearchString) {
-				return song[SONG_DATA_COLUMNS_ENUM.song]
-					.toLowerCase()
-					.includes($songSearchString.toLowerCase());
+				return searchable(song[SONG_DATA_COLUMNS_ENUM.song]).includes(
+					searchable($songSearchString)
+				);
 			}
 			return (
 				selectedSongsWithPlaying.length === 0 ||

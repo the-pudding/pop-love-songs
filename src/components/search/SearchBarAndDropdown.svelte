@@ -3,8 +3,8 @@
 	import { aSearchBarIsFocused, openedDropdown } from "$stores/searchAndFilter";
 	export let inputId;
 	export let dropdownId;
-	export let placeholder = "Search...";
-	export let inputAriaLabel = "Search and select a result...";
+	export let placeholder = "Search…";
+	export let inputAriaLabel = "Search and select a result…";
 	export let dropdownAriaLabel = "Search results";
 	export let searchString = "";
 	export let searchResults = [];
@@ -177,7 +177,7 @@
 		<div class="dropdown-wrapper" tabindex="-1">
 			{#if searchResultsSubsetToRender.length === 0}
 				<div class="no-results">
-					No search results. Try thinking more <i>mainstream</i>...
+					No search results. Try thinking more <i>mainstream</i>…
 				</div>
 			{:else}
 				<ul
@@ -204,8 +204,8 @@
 				{#if searchResults.length > searchResultsSubsetToRender.length}
 					<div aria-hidden="true" class="more-results">
 						<b>{searchResultsSubsetToRender.length}</b> out of
-						<b>{searchResults.length}</b> results wasn't enough for you? Ok, you
-						data-holic, try another filter to explore more...
+						<b>{searchResults.length}</b> results wasn’t enough for you? Ok, you
+						data-holic, try another filter to explore more…
 					</div>
 				{/if}
 			{/if}

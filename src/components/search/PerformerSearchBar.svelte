@@ -1,7 +1,11 @@
 <script>
 	import { tick } from "svelte";
 	import { SONG_DATA_COLUMNS_ENUM } from "$data/data-constants";
-	import { getArrayOfPerformers } from "$data/data-utils";
+	import {
+		curlyQuotes,
+		getArrayOfPerformers,
+		searchable
+	} from "$data/data-utils";
 	import { SONG_SEARCH_INPUT_ID } from "$utils/searchBar";
 	import { visibleSongsData } from "$stores/dataDerivations";
 	import {
@@ -18,8 +22,7 @@
 
 	$: performerSongCountMap = $visibleSongsData.reduce((acc, { song }) => {
 		getArrayOfPerformers(song).forEach((performer) => {
-			const lowerCasePerformer = performer.toLowerCase();
-			if (lowerCasePerformer.includes($performerSearchString.toLowerCase())) {
+			if (searchable(performer).includes(searchable($performerSearchString))) {
 				if (!acc[performer]) {
 					acc[performer] = {};
 				}
@@ -34,7 +37,7 @@
 	}, {});
 
 	const getAriaLabel = ({ name, totalSongCount }) =>
-		`${name} has ${totalSongCount} song credit${totalSongCount !== 1 ? "s" : ""}`;
+		`${curlyQuotes(name)} has ${totalSongCount} song credit${totalSongCount !== 1 ? "s" : ""}`;
 
 	$: searchResults = Object.entries(performerSongCountMap)
 		.map(([name, songCountByLoveSongType]) => {
@@ -99,13 +102,13 @@
 
 	$: getInputAriaLabel = () => {
 		if (hasSelection) {
-			return `Selected ${$selectedPerformers[0]}. Explore their song credits in the adjacent songs dropdown`;
+			return `Selected ${curlyQuotes($selectedPerformers[0])}. Explore their song credits in the adjacent songs dropdown`;
 		} else {
 			return "Search and select an artist. Once selected, you can explore all songs on which they appear in the adjacent songs dropdown";
 		}
 	};
 
-	$: placeholder = $selectedPerformers[0] || "Highlight artists...";
+	$: placeholder = curlyQuotes($selectedPerformers[0]) || "Highlight artists…";
 </script>
 
 <SearchBarAndDropdown

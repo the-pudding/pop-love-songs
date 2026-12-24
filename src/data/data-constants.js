@@ -12,7 +12,7 @@ export const LOVE_SONG_TYPE_TO_DISPLAY_TEXT_MAP = {
 	0: "Non-love song",
 	1: "Serenade",
 	2: "Heartache",
-	3: "It's Complicated",
+	3: "It’s Complicated",
 	4: "Pursuit",
 	5: "Good Riddance",
 	6: "Sexual Confidence",

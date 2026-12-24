@@ -56,7 +56,7 @@ export default {
 				"Given love songs are fundamentally about the romantic dynamics between (at least) two people, the rows ask how the other person feels: you love(d) them, and they either (a) might love you, (b) do love you back, or (c) don’t love you (but might have once). The columns ask how traditional the song’s view of love is. As you can see, the less traditional types refuse to stay in one row.",
 				"In the end, we felt the grid was more confusing than helpful, but it helped us land on our ultimate love song categories.",
 				"I, Michelle, come from a qualitative research background, so from there we used a process called “clustering” to find “themes” in a large volume of qualitative data (in this case, music and lyrics). (Mentally, this is a similar process to what happens when Humanities scholars find the themes in a body of literary or philosophical work!)",
-				"We started with the most obvious song type -- the Serenade -- and slowly expanded towards types that seemed to defy it, until we had a collection of themes that seemed to represent the vast majority, if not all of the songs. This meant going back and forth between our own lived experience of what love songs existed and the actual songs, looking for exceptions. We combed through labeled songs by hand to see how much we agreed, and the disagreements produced new insights.",
+				"We started with the most obvious song type—the Serenade—and slowly expanded towards types that seemed to defy it, until we had a collection of themes that seemed to represent the vast majority, if not all of the songs. This meant going back and forth between our own lived experience of what love songs existed and the actual songs, looking for exceptions. We combed through labeled songs by hand to see how much we agreed, and the disagreements produced new insights.",
 				"Ultimately, there is no perfect set of categories that could capture the nuance of every love song, and we had to make a lot of interpretive leaps. Many songs straddle the line between two categories, and in those cases, we had to make judgement calls."
 			]
 		},
@@ -87,7 +87,7 @@ export default {
 	dataDownloadFileName: `Love song categories for Billboard Top 10 hits, ${f.firstYear} - ${f.lastChartMonth}, from The Pudding`,
 	commentText: {
 		boomerBobComment:
-			"They don't make love songs like they used to… Nowadays it's just sex, drugs and me me me!!!",
+			"They don’t make love songs like they used to… Nowadays it’s just sex, drugs and me me me!!!",
 		alternate:
 			"They don’t make love songs like they used to… No cussing, no nudity, just pure talent!"
 	},
@@ -97,7 +97,7 @@ export default {
 			figCaption: ""
 		},
 		boomerBobSaysLoveSongsAreDying: {
-			copy: "This Baby Boomer-centric sentiment seems to crystallize around one topic in particular: modern pop music’s treatment of love and romance—or the lack thereof. According to Boomer Bob, the love song is dying. But is it true? Let’s investigate...",
+			copy: "This Baby Boomer-centric sentiment seems to crystallize around one topic in particular: modern pop music’s treatment of love and romance—or the lack thereof. According to Boomer Bob, the love song is dying. But is it true? Let’s investigate…",
 			figCaption: ""
 		},
 		titleCard: {
@@ -132,12 +132,12 @@ export default {
 				"Chart of the proportion of songs that are Serenades vs all other songs, where each song is an individual bubble, with three playable Serenade category love songs annotated."
 		},
 		colorInHeartache: {
-			copy: "But what happens if you love them, but they just... don’t? Maybe you broke up, or maybe it’s just unrequited. Let’s call this type of love song <span class=heartache>Heartache</span>.",
+			copy: "But what happens if you love them, but they just… don’t? Maybe you broke up, or maybe it’s just unrequited. Let’s call this type of love song <span class=heartache>Heartache</span>.",
 			figCaption:
 				"Chart of the proportion of songs that are Serenades vs all other songs, where each song is an individual bubble, but Heartache songs have been highlighted within the non-Serenade songs. Three playable Heartache category love songs are annotated."
 		},
 		introducingHeartache: {
-			copy: "<span class=performer>Taylor Swift and The Supremes, ever the love-lorn crooners, top the <span class=heartache>Heartache</span> category. <span class=desktop-only>(Explore all the artists with the search bar, where they’re sorted by how many of their songs fall in this category.)</span>",
+			copy: "<span class=performer>Taylor Swift and Mariah Carey, ever the love-lorn crooners, top the <span class=heartache>Heartache</span> category. <span class=desktop-only>(Explore all the artists with the search bar, where they’re sorted by how many of their songs fall in this category.)</span>",
 			figCaption: `All ${f.heartacheSongsWords} Heartache category love songs spread across a horizontal timeline from ${f.firstYear} to ${f.lastYear}, thinning out in the 2000s before picking up again. Three playable songs are labeled.`
 		},
 		heartacheComparedToSerenade: {
@@ -151,7 +151,7 @@ export default {
 				"Chart of the proportion of love songs (with Heartache included) vs all other songs, where the total popularity of all love songs decreases from SIXTIES_PERCENT% in the 60s to MODERN_PERCENT% in the 2020s, dropping most sharply after the 1990s."
 		},
 		introducingPursuit: {
-			copy: "But we’re just getting started... How about when you love someone, and it  <i>might </i> become something more? You just spotted someone, your heart is beating fast, and who KNOWS where this thing might lead? It might be time for a little <span class=pursuit>Pursuit</span>.",
+			copy: "But we’re just getting started… How about when you love someone, and it  <i>might </i> become something more? You just spotted someone, your heart is beating fast, and who KNOWS where this thing might lead? It might be time for a little <span class=pursuit>Pursuit</span>.",
 			figCaption: `All ${f.pursuitSongsWords} Pursuit category love songs spread across a horizontal timeline from ${f.firstYear} to ${f.lastYear}, appearing to remain fairly constant in popularity over time. Three playable songs are labeled.`
 		},
 		pursuitHasNoEffect: {
@@ -160,7 +160,7 @@ export default {
 				"Chart of the proportion of love songs (with Pursuit included) vs all other songs, where the total popularity of all love songs decreases from SIXTIES_PERCENT% in the 60s to MODERN_PERCENT% in the 2020s, dropping most sharply after the 1990s."
 		},
 		introducingItsComplicated: {
-			copy: "From our perspective: a lot, if you’re willing to explore the messier side of romance. What about when a relationship isn’t clearly good <i>or</i> bad? Maybe you fight constantly. Maybe they’re unfaithful. But you still try to make it work, because... well, <span class=its-complicated>It's Complicated</span>!",
+			copy: "From our perspective: a lot, if you’re willing to explore the messier side of romance. What about when a relationship isn’t clearly good <i>or</i> bad? Maybe you fight constantly. Maybe they’re unfaithful. But you still try to make it work, because… well, <span class=its-complicated>It’s Complicated</span>!",
 			figCaption: `All ${f.itsComplicatedSongsWords} It’s Complicated category love songs spread across a horizontal timeline from ${f.firstYear} to ${f.lastYear}, generally more popular since the 1980s. Three playable songs are labeled.`
 		},
 		itsComplicatedDoesNotTipTheScales: {
@@ -169,20 +169,20 @@ export default {
 				"Chart of the proportion of love songs (with It’s Complicated included) vs all other songs, where the total popularity of all love songs decreases from SIXTIES_PERCENT% in the 60s to MODERN_PERCENT% in the 2020s."
 		},
 		introducingGoodRiddance: {
-			copy: "What about those songs where the relationship  <i>is </i> clearly over, but the songwriter’s heartbreak has resurrected into... righteous power? They’re not crying, they’re yelling “<span class=good-riddance>Good Riddance</span>!”",
+			copy: "What about those songs where the relationship  <i>is </i> clearly over, but the songwriter’s heartbreak has resurrected into… righteous power? They’re not crying, they’re yelling “<span class=good-riddance>Good Riddance</span>!”",
 			figCaption: `All ${f.goodRiddanceSongsWords} Good Riddance category love songs spread across a horizontal timeline from ${f.firstYear} to ${f.lastYear}, largely increasing in popularity starting in the 2000s. Three playable songs are labeled.`
 		},
 		goodRiddanceDoesNotTipTheScale: {
-			copy: "With the predominantly modern <span class=good-riddance>Good Riddance</span> love song added to the mix, maybe love is not dead -- it’s just a little wounded.",
+			copy: "With the predominantly modern <span class=good-riddance>Good Riddance</span> love song added to the mix, maybe love is not dead—it’s just a little wounded.",
 			figCaption:
 				"Chart of the proportion of love songs (with Good Riddance included) vs all other songs, where the total popularity of all love songs decreases from SIXTIES_PERCENT% in the 60s to MODERN_PERCENT% in the 2020s."
 		},
 		introducingLoveSongForTheSelf: {
-			copy: "We’ve ventured  <i>very</i> far from the <span class=serenade>Serenade</span>. Far enough to find its reincarnation: songs where heartbreak turns love back onto the OG, yourself. “You don't love me? That’s ok, because I do! In fact, I’ll buy <i>myself</i> flowers…”",
+			copy: "We’ve ventured  <i>very</i> far from the <span class=serenade>Serenade</span>. Far enough to find its reincarnation: songs where heartbreak turns love back onto the OG, yourself. “You don’t love me? That’s ok, because I do! In fact, I’ll buy <i>myself</i> flowers…”",
 			figCaption: `All ${f.loveSongForTheSelfSongsWords} Love Song for the Self category love songs spread across a horizontal timeline from ${f.firstYear} to ${f.lastYear}, generally sparse until the 2000s. Three playable songs are labeled.`
 		},
 		loveSongForTheSelfInContext: {
-			copy: `This women-pioneered <span class=love-song-for-the-self>Love Song for the Self</span> is the most modern of all the genres. And while it’s not written <i>to</i> a lover, it’s often written in <i>reaction to</i> romantic rejection. Count it, and we’re neck and neck with Boomer Bob’s day: <b>${f.withLoveSongForTheSelfShare1960s}</b> then, <b>${f.withLoveSongForTheSelfShare2020s}</b> now. But there’s one kind of love song we’ve been saving for last...`,
+			copy: `This women-pioneered <span class=love-song-for-the-self>Love Song for the Self</span> is the most modern of all the genres. And while it’s not written <i>to</i> a lover, it’s often written in <i>reaction to</i> romantic rejection. Count it, and we’re neck and neck with Boomer Bob’s day: <b>${f.withLoveSongForTheSelfShare1960s}</b> then, <b>${f.withLoveSongForTheSelfShare2020s}</b> now. But there’s one kind of love song we’ve been saving for last…`,
 			figCaption:
 				"Chart of the proportion of love songs (with Love Song for the Self included) vs all other songs, where the total popularity of all love songs is about the same in the 60s, at SIXTIES_PERCENT%, and in the 2020s, at MODERN_PERCENT%, after a low point in the 2010s. Love Song for the Self is the least popular category in almost every decade, with barely any songs before the 2000s."
 		},
