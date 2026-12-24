@@ -15,7 +15,7 @@
 		},
 		"after": {
 			"label": "the piece today",
-			"sourceCommit": "6420971"
+			"sourceCommit": "430d744"
 		},
 		"types": [
 			{
@@ -5694,11 +5694,11 @@
 				],
 				[
 					"+",
-					" Labeling for the data update through 2026 AI has gotten wildly better. The state-of-the-art model from when we published our piece is now so far behind the new ones that I wouldn’t even consider using it for this second round! Not to mention the improvement of harnesses like Claude Code… This update added more data, but also brought in much more rigorous methods: I, David, had agents scrape and clean the lyrics for every song in the dataset. I had multiple agents label a batch of songs, compared their judgments against our hand-labeled songs, then iterated on the approach and the prompt. Once I was happy, we labeled all 5,311 songs from scratch with Claude Sonnet 5.5, including the ones from 2024 (so some numbers differ from the first release). When the model wasn’t sure about a song, fresh agents read it again, up to three more times. How accurate is it? On 80 songs with a label from us, the model picked the same category 79% of the time, and agreed on whether it was a love song at all 93% of the time. Most disagreements are songs that straddle two categories."
+					" Labeling for the data update through 2026 AI has gotten wildly better. The state-of-the-art model from when we published our piece is now so far behind the new ones that I wouldn’t even consider using it for this second round! Not to mention the improvement of harnesses like Claude Code… This update added more data, but also brought in much more rigorous methods: I, David, had agents scrape and clean the lyrics for every song in the dataset. I had multiple agents label a batch of songs, compared their judgments against our hand-labeled songs, then iterated on the approach and the prompt. Once I was happy, we labeled all 5,311 songs from scratch with Claude Sonnet 5.5, including the ones from 2024. When the model wasn’t sure about a song, fresh agents read it again, up to three more times. While relabeling did change the data a bit, the general trends and the conclusion of the piece ultimately stayed the same. How accurate is it? On 80 songs with a label from us, the model picked the same category 79% of the time, and agreed on whether it was a love song at all 93% of the time. Most disagreements are songs that straddle two categories."
 				]
 			],
 			"wordsBefore": 188,
-			"wordsAfter": 421
+			"wordsAfter": 434
 		},
 		{
 			"title": "Besides what you did by hand and with an LLM, where did you get your data?",
@@ -11306,7 +11306,7 @@
 				"before": [],
 				"draft": [],
 				"places": [
-					"dataMethods[2].paragraphs[9]"
+					"dataMethods[2].paragraphs[10]"
 				],
 				"changed": true
 			},
@@ -11316,7 +11316,7 @@
 				"before": [],
 				"draft": [],
 				"places": [
-					"dataMethods[2].paragraphs[9]"
+					"dataMethods[2].paragraphs[10]"
 				],
 				"changed": true
 			},
@@ -11326,7 +11326,7 @@
 				"before": [],
 				"draft": [],
 				"places": [
-					"dataMethods[2].paragraphs[9]"
+					"dataMethods[2].paragraphs[10]"
 				],
 				"changed": true
 			},
