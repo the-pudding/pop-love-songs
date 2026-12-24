@@ -9957,6 +9957,48 @@
 				]
 			}
 		],
+		"songsByType": [
+			{
+				"type": 0,
+				"before": 1798,
+				"after": 1756
+			},
+			{
+				"type": 1,
+				"before": 1042,
+				"after": 892
+			},
+			{
+				"type": 2,
+				"before": 827,
+				"after": 1072
+			},
+			{
+				"type": 3,
+				"before": 484,
+				"after": 353
+			},
+			{
+				"type": 4,
+				"before": 445,
+				"after": 571
+			},
+			{
+				"type": 5,
+				"before": 125,
+				"after": 179
+			},
+			{
+				"type": 6,
+				"before": 315,
+				"after": 403
+			},
+			{
+				"type": 7,
+				"before": 105,
+				"after": 85
+			}
+		],
 		"relabelMatrix": [
 			[
 				1472,

@@ -179,10 +179,12 @@
 	const mMax = Math.max(
 		...songs.relabelMatrix.flatMap((row, i) => row.filter((_, j) => j !== i))
 	);
-	const offDiag = songs.relabelMatrix
-		.flatMap((row, i) => row.map((v, j) => ({ v, i, j })))
-		.filter((c) => c.i !== c.j)
-		.sort((a, b) => b.v - a.v);
+	const typeCounts = [
+		...songs.songsByType,
+		{ before: h.songsBefore, after: h.songsAfter }
+	];
+	const fmtSignedInt = (n) =>
+		`${n > 0 ? "+" : n < 0 ? "−" : ""}${fmtInt(Math.abs(n))}`;
 	const cellColor = (v, i, j) => {
 		if (i === j) return "transparent";
 		const a = v / mMax;
@@ -907,61 +909,93 @@
 			merges above came with the December 20 data.
 		</p>
 
-		<h3 class="chart-title">
-			Relabelling moved songs in every direction; the biggest flows were {offDiag
-				.slice(0, 3)
-				.map((c) => `${types[c.i].name} → ${types[c.j].name} (${c.v})`)
-				.join(", ")}
-		</h3>
-		<p class="note">
-			Songs in both versions, by 2024 type (rows) and today’s type (columns).
-			Darker cells hold more songs; the diagonal (same type) is left blank with
-			its count in gray.
-		</p>
+		<h3>Songs of each type</h3>
 		<div class="table-wrap">
-			<table class="matrix">
-				<thead>
-					<tr
-						><th class="corner">2024 ↓ · now →</th>{#each types as t}<th
-								><span
-									class="dot"
-									style="background:{t.color}; border-color:{darken(
-										t.color,
-										0.45
-									)}"
-								/>{t.name}</th
-							>{/each}</tr
-					>
-				</thead>
+			<table class="num">
+				<thead
+					><tr
+						><th>Type</th><th>2024</th><th>2026</th><th>Change</th><th
+							>% change</th
+						></tr
+					></thead
+				>
 				<tbody>
-					{#each songs.relabelMatrix as row, i}
+					{#each typeCounts as t}
 						<tr>
-							<th class="rowh"
-								><span
-									class="dot"
-									style="background:{types[i].color}; border-color:{darken(
-										types[i].color,
-										0.45
-									)}"
-								/>{types[i].name}</th
+							<td class="left"
+								>{#if t.type != null}<span
+										class="dot"
+										style="background:{color(t.type)}; border-color:{darken(
+											color(t.type),
+											0.45
+										)}"
+									/>{name(t.type)}{:else}<strong>All songs</strong>{/if}</td
 							>
-							{#each row as v, j}
-								<td
-									style="background:{cellColor(v, i, j)}; color:{i !== j &&
-									v / mMax > 0.5
-										? '#fff'
-										: i === j
-											? 'var(--color-gray-500)'
-											: 'var(--color-gray-900)'}"
-									title="{types[i].name} → {types[j].name}: {v} songs"
-									>{v || ""}</td
-								>
-							{/each}
+							<td>{fmtInt(t.before)}</td>
+							<td>{fmtInt(t.after)}</td>
+							<td>{fmtSignedInt(t.after - t.before)}</td>
+							<td>{fmtSigned((100 * (t.after - t.before)) / t.before, "%")}</td>
 						</tr>
 					{/each}
 				</tbody>
 			</table>
 		</div>
+		<p class="note">
+			All songs in each version, so 2026 includes the {fmtInt(h.added)} added songs.
+			Most of the change comes from relabelling.
+		</p>
+		<details>
+			<summary>Which type songs moved from and to</summary>
+			<p class="note">
+				Songs in both versions, by 2024 type (rows) and today’s type (columns).
+				Darker cells hold more songs; the diagonal (same type) is left blank
+				with its count in gray.
+			</p>
+			<div class="table-wrap">
+				<table class="matrix">
+					<thead>
+						<tr
+							><th class="corner">2024 ↓ · now →</th>{#each types as t}<th
+									><span
+										class="dot"
+										style="background:{t.color}; border-color:{darken(
+											t.color,
+											0.45
+										)}"
+									/>{t.name}</th
+								>{/each}</tr
+						>
+					</thead>
+					<tbody>
+						{#each songs.relabelMatrix as row, i}
+							<tr>
+								<th class="rowh"
+									><span
+										class="dot"
+										style="background:{types[i].color}; border-color:{darken(
+											types[i].color,
+											0.45
+										)}"
+									/>{types[i].name}</th
+								>
+								{#each row as v, j}
+									<td
+										style="background:{cellColor(v, i, j)}; color:{i !== j &&
+										v / mMax > 0.5
+											? '#fff'
+											: i === j
+												? 'var(--color-gray-500)'
+												: 'var(--color-gray-900)'}"
+										title="{types[i].name} → {types[j].name}: {v} songs"
+										>{v || ""}</td
+									>
+								{/each}
+							</tr>
+						{/each}
+					</tbody>
+				</table>
+			</div>
+		</details>
 		<details>
 			<summary
 				>The {songs.biggestRelabelled.length} relabelled songs with the most Top

@@ -465,6 +465,13 @@ const relabelMatrix = TYPES.map((from) =>
 				.length
 	)
 );
+// every song of each version, new ones included
+const songsByType = TYPES.map((t) => {
+	const [b, a] = [before, after].map(
+		(rows) => rows.filter((s) => s[TYPE] === t.code).length
+	);
+	return { type: t.code, before: b, after: a };
+});
 const relabelled = pairs.filter((p) => p.b[TYPE] !== p.a[TYPE]);
 const relabelledWeeks = sum(relabelled.map((p) => p.a[WEEKS]));
 const pairsWeeks = sum(pairs.map((p) => p.a[WEEKS]));
@@ -1406,6 +1413,7 @@ const report = {
 		renamed,
 		artistNames,
 		split,
+		songsByType,
 		relabelMatrix,
 		biggestRelabelled,
 		relabelledThisRound,
