@@ -93,7 +93,11 @@
 			<a href={meta.before.liveUrl}>pudding.cool</a>
 			({meta.before.label}, {meta.before.date}) on the left and today’s piece on
 			the right. For the song-by-song detail, see the
-			<a href="../">full review report</a>.
+			<a href="../">full review report</a>. David’s discussion notes are in
+			<a
+				href="https://docs.google.com/document/d/1qE1fGSj9MPJk97LRQFmhPmBE_t7GSUcMqYbAPqCYEgw/edit?tab=t.0"
+				>this Google Doc</a
+			>.
 		</p>
 	</header>
 
