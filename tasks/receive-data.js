@@ -28,6 +28,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { csvParse, group, rollup, sum } from "d3";
+import { roundDecimals, roundTo, wholePercent } from "../src/data/rounding.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const UPSTREAM = path.resolve(
@@ -85,15 +86,7 @@ function index(rows, key, name) {
 
 // ---------- numbers and dates ----------
 
-/** Rounds to a whole number, halves to the even one. */
-function roundHalfEven(x) {
-	const floor = Math.floor(x);
-	const rest = x - floor;
-	if (rest !== 0.5) return rest < 0.5 ? floor : floor + 1;
-	return floor % 2 === 0 ? floor : floor + 1;
-}
-const percent = (x) => `${roundHalfEven(x * 100)}%`;
-const nearest = (n, step) => Math.trunc(n / step + 0.5) * step;
+const percent = (x) => `${wholePercent(x)}%`;
 const thousands = (n) => n.toLocaleString("en-US");
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -115,7 +108,7 @@ const monthName = (date) =>
 function decimalYear(date) {
 	const year = date.getUTCFullYear();
 	const dayOfYear = (date.getTime() - Date.UTC(year, 0, 1)) / DAY + 1;
-	return roundHalfEven((year + dayOfYear / 365) * 100) / 100;
+	return roundDecimals(year + dayOfYear / 365, 2);
 }
 
 const ONES =
@@ -369,7 +362,7 @@ function figures(songs) {
 	);
 	const about = (code) => {
 		const n = perType.get(code) ?? stop(`no song has label code ${code}`);
-		return n < 100 ? n : nearest(n, 10);
+		return n < 100 ? n : roundTo(n, 10);
 	};
 	const share = (codes, inPeriod) => {
 		const theirs = songs.filter((d) => inPeriod(Math.trunc(d.date)));
@@ -389,9 +382,9 @@ function figures(songs) {
 
 	const out = {
 		songs: thousands(songs.length),
-		songsRounded: thousands(nearest(songs.length, 100)),
-		songsRoundedWords: words(nearest(songs.length, 100)),
-		songsThousandsWords: words(nearest(songs.length, 1000)),
+		songsRounded: thousands(roundTo(songs.length, 100)),
+		songsRoundedWords: words(roundTo(songs.length, 100)),
+		songsThousandsWords: words(roundTo(songs.length, 1000)),
 		loveSongTypesWords: words(new Set(CODES.values()).size - 1),
 		firstYear: String(Math.trunc(songs[0].date)),
 		lastYear: String(Math.trunc(songs.at(-1).date)),

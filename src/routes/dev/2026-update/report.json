@@ -15,7 +15,7 @@
 		},
 		"after": {
 			"label": "the piece today",
-			"sourceCommit": "7b18d22"
+			"sourceCommit": "0616738"
 		},
 		"types": [
 			{
@@ -3310,7 +3310,7 @@
 				"sixtiesBefore": "45",
 				"sixtiesAfter": "44",
 				"modernBefore": "27",
-				"modernAfter": "35",
+				"modernAfter": "34",
 				"byPeriodBefore": [
 					44.7,
 					36.9,
@@ -10305,7 +10305,7 @@
 				],
 				[
 					"+",
-					"was a love song at all 92% of the time. Most disagreements are songs that straddle two categories."
+					"was a love song at all 93% of the time. Most disagreements are songs that straddle two categories."
 				]
 			],
 			"wordsBefore": 188,
@@ -10985,7 +10985,7 @@
 				"performers": "Dean Martin",
 				"oldMonth": "Jan 2021",
 				"newMonth": "Dec 2018",
-				"years": -2,
+				"years": -2.1,
 				"weeks": 9,
 				"type": 1,
 				"oldPeriod": "2020s",
@@ -15963,7 +15963,7 @@
 			},
 			{
 				"key": "labelAccuracyLoveOrNot",
-				"after": "92%",
+				"after": "93%",
 				"before": [],
 				"draft": [
 					"93%"
@@ -16286,9 +16286,9 @@
 				"key": "withHeartacheShare2020s",
 				"period": "2020s",
 				"text": "34%",
-				"chart": "35%",
+				"chart": "34%",
 				"exact": 34.5,
-				"agrees": false,
+				"agrees": true,
 				"stepNumber": 13
 			},
 			{

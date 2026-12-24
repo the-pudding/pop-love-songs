@@ -228,7 +228,7 @@
 	const check = Object.fromEntries(figures.checks.map((c) => [c.key, c]));
 	const mismatches = figures.textVsChart.filter((x) => !x.agrees);
 	const mismatchText = (x) =>
-		`the text says ${x.text} for the ${x.period}, but the chart prints ${x.chart} (the exact share is ${x.exact}%; the chart adds a sliver for empty bands, which tips it over the rounding line)`;
+		`the text says ${x.text} for the ${x.period}, but the chart prints ${x.chart} (the exact share is ${x.exact}%)`;
 </script>
 
 <svelte:head>
@@ -1141,9 +1141,7 @@
 			</li>
 			{#each mismatches as x}<li>
 					<strong>Step {x.stepNumber}: text and chart disagree.</strong>
-					{mismatchText(x)[0].toUpperCase() + mismatchText(x).slice(1)}. The
-					chart’s labels have been computed this way since 2024; the fix is to
-					round the text from the same value, or drop the sliver.
+					{mismatchText(x)[0].toUpperCase() + mismatchText(x).slice(1)}.
 				</li>{/each}
 			<li>
 				The number of Serenades in step 5 is rounded: the text says {check

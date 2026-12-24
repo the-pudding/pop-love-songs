@@ -9,6 +9,7 @@ import fs from "fs";
 import path from "path";
 import { execSync } from "child_process";
 import { fileURLToPath } from "url";
+import { roundDecimals, roundTo, wholePercent } from "../src/data/rounding.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ROUTE = path.join(ROOT, "src/routes/dev/2026-update");
@@ -177,7 +178,7 @@ const overridesCsv = read(path.join(ROOT, "src/data/date-overrides.csv"));
 
 // ---------- helpers ----------
 const sum = (a) => a.reduce((s, x) => s + x, 0);
-const round = (x, d = 1) => Math.round(x * 10 ** d) / 10 ** d;
+const round = (x, d = 1) => roundDecimals(x, d);
 const pct = (x) => round(100 * x, 1);
 const norm = (s) =>
 	s
@@ -706,19 +707,10 @@ const leftOutByOldRule = (() => {
 	};
 })();
 
-// love-song share on each aggregate step, as the chart labels it (whole percent, see displayLoveSongPercentage)
-const display = (x) => (100 * x).toFixed(0);
+// love-song share on each aggregate step, as the chart labels it (whole percent, both use src/data/rounding.js)
+const display = (x) => String(wholePercent(x));
 const loveShare = (bands, types, p) =>
 	sum(types.map((c) => bands.weeks[p][c])) / bands.totals[p];
-// What the chart itself prints. aggregateSnakeChartPositions.js gives every love-song type with no weeks in the band
-// (including types the step counts as non-love) 0.1 weeks so its band exists, then centres the stack; that lifts the
-// printed love-song share by 0.05 weeks per such type over the period's total (see LoveSongChangeAnnotation.svelte).
-const chartShare = (bands, types, p) => {
-	const missing = LOVE_TYPES.filter(
-		(c) => !types.includes(c) || bands.weeks[p][c] === 0
-	).length;
-	return loveShare(bands, types, p) + (0.1 * missing) / 2 / bands.totals[p];
-};
 const stepShares = (bands, steps) =>
 	Object.fromEntries(
 		steps.map(([k, types]) => [
@@ -726,8 +718,8 @@ const stepShares = (bands, steps) =>
 			{
 				types,
 				byPeriod: PERIODS.map((_, p) => pct(loveShare(bands, types, p))),
-				sixties: display(chartShare(bands, types, 0)),
-				modern: display(chartShare(bands, types, PERIODS.length - 1)),
+				sixties: display(loveShare(bands, types, 0)),
+				modern: display(loveShare(bands, types, PERIODS.length - 1)),
 				sixtiesExact: round(100 * loveShare(bands, types, 0), 2),
 				modernExact: round(100 * loveShare(bands, types, PERIODS.length - 1), 2)
 			}
@@ -901,7 +893,7 @@ const figureChecks = [
 	["songs", String(recomputed.songs.toLocaleString("en-US")), figures.songs],
 	[
 		"serenadeSongs",
-		String(Math.round(recomputed.serenadeSongs / 10) * 10),
+		String(roundTo(recomputed.serenadeSongs, 10)),
 		figures.serenadeSongs,
 		`${recomputed.serenadeSongs}, which the text rounds to the nearest ten`
 	],

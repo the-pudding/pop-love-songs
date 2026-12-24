@@ -2,8 +2,7 @@
 	import {
 		displayLoveSongPercentage,
 		getModernYScreenPercentage,
-		getSixtiesYScreenPercentage,
-		roundPercentage
+		getSixtiesYScreenPercentage
 	} from "$data/data-utils";
 
 	import { currentStoryStep } from "$stores/storySteps";
@@ -65,11 +64,9 @@
 				{x}
 				{decade}
 				isLarge={$currentStoryStep.largeLabelDecades?.includes(decade)}
-				percentage={roundPercentage(
-					100 *
-						(1 -
-							($svgCoordsForSnakeChartOutline.find(({ x }) => x === decade).y1 -
-								UPPER_PADDING))
+				percentage={displayLoveSongPercentage(
+					$svgCoordsForSnakeChartOutline.find(({ x }) => x === decade).y1 -
+						UPPER_PADDING
 				)}
 			/>
 		{/each}

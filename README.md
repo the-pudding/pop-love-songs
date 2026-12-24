@@ -59,7 +59,7 @@ This reads a clone of [foundational-billboard-hits-data](https://github.com/davi
 
 It stops, writing nothing, if a song has no artists in the data repo (run `make artists` there) or if the data no longer supports a claim in the text.
 
-Every figure in the text comes from `src/data/copy-figures.json`, written beside the data by the same command, already rounded as the text shows it.
+Every figure in the text comes from `src/data/copy-figures.json`, written beside the data by the same command, already rounded as the text shows it. All rounding, in the text and on the chart, goes through `src/data/rounding.js` (halves go up).
 
 ### Things to know about the data
 

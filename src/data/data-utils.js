@@ -3,6 +3,7 @@ import {
 	SONG_DATA_COLUMNS_ENUM
 } from "./data-constants";
 import { MIN_DATE } from "./songs-data";
+import { wholePercent } from "./rounding";
 
 export const PERFORMER_LIST_DELIMITER = "|";
 // A leader's own band is listed after the leader with this mark: "Kool|& The Gang|" (written by tasks/receive-data.js).
@@ -39,10 +40,6 @@ export const formatPerformersForDisplay = (song) =>
 			)
 			.join("")
 	);
-
-export const roundPercentage = (number) => {
-	return number.toFixed(0);
-};
 
 export const formatYearForDisplay = (year) => {
 	return Math.floor(year);
@@ -119,8 +116,9 @@ export const getModernYScreenPercentage = (coordsForLoveTypes) => {
 		.svgCoords.at(-1).y0;
 };
 
-export const displayLoveSongPercentage = (percentage) =>
-	roundPercentage(100 * (1 - percentage));
+/** From a height on the chart (0 is the top) to the love-song share it marks, as a whole percentage. */
+export const displayLoveSongPercentage = (yScreenPercentage) =>
+	wholePercent(1 - yScreenPercentage);
 
 // A region's start and stop are the first and last YEARS it covers, while songs are dated with decimals.
 // So a song from mid-1969 (1969.5) belongs to the region that stops in 1969.

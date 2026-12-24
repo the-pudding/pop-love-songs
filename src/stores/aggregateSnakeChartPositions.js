@@ -44,7 +44,8 @@ const getAggregatePercentageByLoveSongType = (
 	);
 
 	// HANDLE EDGE CASE: if there are no songs in a love song type in the time region, insert it with a value of 0
-	const DEFAULT_VALUE_IF_NO_SONGS = 0.1;
+	// (in weeks, and tiny: 0.1 was enough to tip a percentage label over a rounding line)
+	const DEFAULT_VALUE_IF_NO_SONGS = 1e-6;
 	LOVE_SONG_TYPES.forEach((loveSongType) => {
 		if (!popularitySumByType[loveSongType]) {
 			popularitySumByType[loveSongType] = DEFAULT_VALUE_IF_NO_SONGS;
