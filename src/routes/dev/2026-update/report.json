@@ -15,7 +15,7 @@
 		},
 		"after": {
 			"label": "the piece today",
-			"sourceCommit": "5698095"
+			"sourceCommit": "6420971"
 		},
 		"types": [
 			{
@@ -5642,7 +5642,55 @@
 				],
 				[
 					"=",
-					" and a lot of examples, we wrote a prompt and used GPT4o to label the rest. We iterated a lot on that prompt until it became pretty accurate. By the end, we found GPT made very few mistakes, and most mistakes we did find were simply songs that would have been genuinely ambiguous for a human labeler, as well. I, David, was honestly very surprised by how accurate GPT4o ended up being, after a lot of experimentation. Eventually, we found that model accuracy was most improved by: (a) in the output, having the model first write a justification before making its final categorization and (b) in the prompt, providing a lot of examples with justifications. The explanation for this seems related to how LLMs work: since they generate outputs token by token, giving the model space to first “think through” a justification results in a more accurate classification. And, naturally, more examples increased the model’s clarity on our classification system."
+					" and a lot of examples, we wrote a prompt and used GPT4o to label the rest. We iterated a lot on that prompt until it became pretty accurate. "
+				],
+				[
+					"-",
+					"By the end, we found GPT made very few mistakes,"
+				],
+				[
+					"+",
+					"Most"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"and"
+				],
+				[
+					"+",
+					"of"
+				],
+				[
+					"=",
+					" "
+				],
+				[
+					"-",
+					"most"
+				],
+				[
+					"+",
+					"the"
+				],
+				[
+					"=",
+					" mistakes we "
+				],
+				[
+					"-",
+					"did find"
+				],
+				[
+					"+",
+					"found"
+				],
+				[
+					"=",
+					" were simply songs that would have been genuinely ambiguous for a human labeler, as well. I, David, was honestly very surprised by how accurate GPT4o ended up being, after a lot of experimentation. Eventually, we found that model accuracy was most improved by: (a) in the output, having the model first write a justification before making its final categorization and (b) in the prompt, providing a lot of examples with justifications. The explanation for this seems related to how LLMs work: since they generate outputs token by token, giving the model space to first “think through” a justification results in a more accurate classification. And, naturally, more examples increased the model’s clarity on our classification system."
 				],
 				[
 					"+",
@@ -5650,7 +5698,7 @@
 				]
 			],
 			"wordsBefore": 188,
-			"wordsAfter": 431
+			"wordsAfter": 421
 		},
 		{
 			"title": "Besides what you did by hand and with an LLM, where did you get your data?",
