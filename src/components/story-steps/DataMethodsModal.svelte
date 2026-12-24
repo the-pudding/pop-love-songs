@@ -27,6 +27,8 @@
 					<DownloadDataLink>
 						{@html paragraph.replace(copy.dataDownloadButtonFlag, "").trim()}
 					</DownloadDataLink>
+				{:else if /^<(h3|ol)>/.test(paragraph)}
+					{@html paragraph}
 				{:else}
 					<p>{@html paragraph}</p>
 				{/if}
@@ -59,6 +61,23 @@
 
 	p {
 		font-size: 16px;
+	}
+
+	details :global(h3) {
+		margin: 20px 0 4px;
+		font-size: 18px;
+		font-weight: bold;
+	}
+
+	details :global(ol) {
+		margin: 12px 0;
+		padding-left: 24px;
+		list-style: decimal;
+		font-size: 16px;
+	}
+
+	details :global(li) {
+		margin-bottom: 8px;
 	}
 
 	h2 + p {
