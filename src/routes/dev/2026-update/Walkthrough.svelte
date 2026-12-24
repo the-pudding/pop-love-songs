@@ -149,10 +149,12 @@
 				)} duplicates merged, none removed.
 			</li>
 			<li>
-				<strong>Labels.</strong> Every song was relabelled with a newer AI
-				model. {fmtInt(h.relabelled)} of the {fmtInt(h.compared)} songs in both versions
-				({h.relabelledPct}%) got a different type; for {fmtInt(h.loveFlip)} the change
-				was between love song and not.
+				<strong>Labels.</strong> Every song was relabelled from scratch with
+				Claude Sonnet 5.5 (2024: GPT4o). {fmtInt(h.relabelled)} of the {fmtInt(
+					h.compared
+				)} songs in both versions ({h.relabelledPct}%) got a different type; for {fmtInt(
+					h.loveFlip
+				)} the change was between love song and not.
 			</li>
 			<li>
 				<strong>Dates.</strong> Each song now sits at its first week anywhere on
@@ -168,6 +170,14 @@
 				{h.stepsTextChanged} steps have new wording, mostly new numbers; {h.methodsChanged}
 				of {r.methods.length} methods sections changed. Every figure in the text
 				is now computed from the data.
+			</li>
+			<li>
+				<strong>Methods.</strong> How we came up with the seven types reads as
+				it did in 2024, with only typos fixed. The labeling section now covers
+				two phases: the 2024 release (nearly the original text) and the 2026
+				update (new). The data-source section covers the new sources and dates.
+				See
+				<a href="#methods">Methods text</a>.
 			</li>
 			<li>
 				<strong>Artists.</strong> Artists come from the shared data repo under

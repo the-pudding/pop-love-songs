@@ -1184,8 +1184,20 @@ const stepCards = ORDER_AFTER.filter((k) => k !== "footer").map((k, idx) => {
 	};
 });
 // methods: pair each current section with the 2024 section whose title shares the most words
+// (one block per paragraph, and per numbered step of a list)
 const sectionText = (s) =>
-	strip(s.paragraphs.filter((p) => !/\.png$/.test(p)).join("\n\n"));
+	s.paragraphs
+		.filter((p) => !/\.png$/.test(p))
+		.flatMap((p) =>
+			p.startsWith("<ol>")
+				? p
+						.split("<li>")
+						.slice(1)
+						.map((li, i) => `${i + 1}. ${li}`)
+				: [p]
+		)
+		.map(strip)
+		.join("\n\n");
 const methods = copyAfter.dataMethods.map((s, i) => {
 	const tt = tokens(s.title);
 	const scored = copyBefore.dataMethods.map((o, j) => ({
