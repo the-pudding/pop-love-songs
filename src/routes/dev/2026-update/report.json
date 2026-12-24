@@ -15,7 +15,7 @@
 		},
 		"after": {
 			"label": "the piece today",
-			"sourceCommit": "430d744"
+			"sourceCommit": "c4c8d85"
 		},
 		"types": [
 			{
@@ -5980,7 +5980,7 @@
 				],
 				[
 					"+",
-					"Each sits on the timeline at the week it first appeared on the Hot 100. A song that re-entered the chart years later, such as a Christmas standard, sits at its original debut, with all its Top 10 weeks. Just one song breaks that rule: Blinding Lights, which debuted in the last weeks of December 2019, is placed at the first chart week of 2020. Those still in the Top 10 in December 2026 will keep adding weeks. "
+					"Each song sits on the timeline at the week it first appeared on the Hot 100. A song that re-entered the chart years later, such as a Christmas standard, sits at its original debut, with all its Top 10 weeks. Just one song breaks that rule: Blinding Lights, which debuted in the last weeks of December 2019, is placed at the first chart week of 2020. Those still in the Top 10 in December 2026 will keep adding weeks. "
 				],
 				[
 					"=",
@@ -6016,7 +6016,7 @@
 				]
 			],
 			"wordsBefore": 90,
-			"wordsAfter": 186
+			"wordsAfter": 187
 		},
 		{
 			"title": "Could I just download all the data?",
@@ -11128,7 +11128,7 @@
 				"key": "songs",
 				"after": "5,311",
 				"before": [
-					"5,141"
+					"5,141 unique"
 				],
 				"draft": [
 					"5,313"
@@ -11257,7 +11257,7 @@
 					"December 2026"
 				],
 				"places": [
-					"dataMethods[3].paragraphs[0]",
+					"dataMethods[3].paragraphs[1]",
 					"dataDownloadFileName",
 					"stepText.allTheBillboardHitsInAMonoChromeCluster.copy",
 					"stepText.allTheBillboardHitsInAMonoChromeCluster.figCaption"
