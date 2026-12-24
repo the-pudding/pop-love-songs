@@ -15,7 +15,7 @@
 		},
 		"after": {
 			"label": "the piece today",
-			"sourceCommit": "8033f9f"
+			"sourceCommit": "e2e7090"
 		},
 		"types": [
 			{
@@ -4616,21 +4616,13 @@
 			"text": {
 				"field": "copy",
 				"changed": true,
-				"when": "draft",
+				"when": "both",
 				"before": "What about songs that get a little steamy? Think artists like Nicki Minaj and Drake, who dominate this category that’s all about getting into bed with someone. Ah, the Sexual Confidence!",
-				"after": "What about songs that get a little steamy? Think artists like Ludacris, Nicki Minaj and Drake, who top this category that’s all about getting into bed with someone. Ah, the Sexual Confidence!",
+				"after": "What about songs that get a little steamy? Think artists like Nicki Minaj and Drake, who top this category that’s all about getting into bed with someone. Ah, the Sexual Confidence!",
 				"diff": [
 					[
 						"=",
-						"What about songs that get a little steamy? Think artists like "
-					],
-					[
-						"+",
-						"Ludacris, "
-					],
-					[
-						"=",
-						"Nicki Minaj and Drake, who "
+						"What about songs that get a little steamy? Think artists like Nicki Minaj and Drake, who "
 					],
 					[
 						"-",

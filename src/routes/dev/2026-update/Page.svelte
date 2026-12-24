@@ -116,8 +116,8 @@
 		},
 		{
 			where: "Sexual Confidence intro",
-			text: "“artists like Ludacris, Nicki Minaj and Drake, who top this category”",
-			holds: ["Ludacris", "Nicki Minaj", "Drake"].every((n) =>
+			text: "“artists like Nicki Minaj and Drake, who top this category”",
+			holds: ["Nicki Minaj", "Drake"].every((n) =>
 				ca.topSexualConfidence.slice(0, 3).some((p) => p.name === n)
 			),
 			evidence: `Most Sexual Confidence songs: ${tops(ca.topSexualConfidence, 4)}.`

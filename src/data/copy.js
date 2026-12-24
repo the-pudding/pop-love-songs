@@ -187,7 +187,7 @@ export default {
 				"Chart of the proportion of love songs (with Love Song for the Self included) vs all other songs, where the total popularity of all love songs is about the same in the 60s, at SIXTIES_PERCENT%, and in the 2020s, at MODERN_PERCENT%, after a low point in the 2010s. Love Song for the Self is the least popular category in almost every decade, with barely any songs before the 2000s."
 		},
 		introducingSexualConfidence: {
-			copy: "What about songs that get a little steamy? Think artists like Ludacris, Nicki Minaj and Drake, who top this category that’s all about getting into bed with someone. Ah, the <span class=sexual-confidence>Sexual Confidence</span>!",
+			copy: "What about songs that get a little steamy? Think artists like Nicki Minaj and Drake, who top this category that’s all about getting into bed with someone. Ah, the <span class=sexual-confidence>Sexual Confidence</span>!",
 			figCaption: `All ${f.sexualConfidenceSongsWords} Sexual Confidence category love songs spread across a horizontal timeline from ${f.firstYear} to ${f.lastYear}, generally increasing from the 1970s, with a peak in the 2000s. Three playable songs are labeled.`
 		},
 		didSexualConfidenceTipTheScales: {
