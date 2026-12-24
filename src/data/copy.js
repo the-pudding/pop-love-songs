@@ -155,7 +155,7 @@ export default {
 			figCaption: `All ${f.pursuitSongsWords} Pursuit category love songs spread across a horizontal timeline from ${f.firstYear} to ${f.lastYear}, appearing to remain fairly constant in popularity over time. Three playable songs are labeled.`
 		},
 		pursuitHasNoEffect: {
-			copy: "These <span class=pursuit>Pursuit</span> songs remain fairly steady over time, so the love song is still in decline and Boomer Bob remains right. I mean, what aspects of love could you sing about beyond <span class=pursuit>new love</span>, <span class=serenade>true love</span>, and <span class=heartache>heartbreak</span>? Note: for each decade, love song types are sorted vertically by popularity (which is why <span class=pursuit>Pursuit</span> edges above <span class=serenade>Serenades</span> in the 2010s).",
+			copy: "These <span class=pursuit>Pursuit</span> songs remain fairly steady over time, so the love song is still in decline and Boomer Bob remains right. I mean, what aspects of love could you sing about beyond <span class=pursuit>new love</span>, <span class=serenade>true love</span>, and <span class=heartache>heartbreak</span>? <span class=side-note>Note: for each decade, love song types are sorted vertically by popularity (which is why <span class=pursuit>Pursuit</span> edges above <span class=serenade>Serenades</span> in the 2010s).</span>",
 			figCaption:
 				"Chart of the proportion of love songs (with Pursuit included) vs all other songs, where the total popularity of all love songs decreases from SIXTIES_PERCENT% in the 60s to MODERN_PERCENT% in the 2020s, dropping most sharply after the 1990s."
 		},

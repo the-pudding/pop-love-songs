@@ -111,6 +111,17 @@ dialog .song-title {
 	text-transform: uppercase;
 }
 
+/* An aside under the main text of a step: smaller and lighter */
+.story-text .side-note {
+	display: block;
+	margin-top: 4px;
+	font-size: max(0.75em, 11px);
+	color: var(--color-gray-600);
+}
+.story-text .side-note span {
+	font-weight: normal;
+}
+
 /* Styling the spans highlighting specific love song types in the text (coming from copy.js), see StoryStepNavigationAndText.svelte */
 .not-a-love-song,
 .serenade,
