@@ -48,6 +48,7 @@
 
 	const updateSource = () => {
 		loaded = false;
+		stopTrackingProgress(); // so a new song doesn't start with the last one's progress
 		const src = `${base}/assets/audio/${audioFile}.mp3`;
 		audioEl.src = src;
 		audioEl.load();

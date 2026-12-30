@@ -63,6 +63,14 @@
 			style:left={`${-outset}px`}
 			style:top={`${-outset}px`}
 		>
+			<!-- Unfilled track, which the progress path fills in. Dark, so it stays visible over the pale bubbles -->
+			<path
+				class="track"
+				d={progressPath}
+				fill="none"
+				stroke={backgroundColor}
+				stroke-width={STROKE}
+			/>
 			<path
 				d={progressPath}
 				pathLength="1"
@@ -91,6 +99,10 @@
 		position: absolute;
 		overflow: visible;
 		pointer-events: none;
+	}
+
+	.track {
+		stroke-opacity: 0.4;
 	}
 
 	button:hover {
